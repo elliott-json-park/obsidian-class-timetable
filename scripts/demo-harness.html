@@ -250,6 +250,7 @@ input[type="text"], input[type="number"], select {
   P.addClass = function (c) { this.classList.add(c); return this; };
   P.removeClass = function (c) { this.classList.remove(c); return this; };
   P.toggleClass = function (c, on) { this.classList.toggle(c, on); return this; };
+  P.hasClass = function (c) { return this.classList.contains(c); };
   P.setText = function (t) { this.textContent = t; return this; };
   P.setAttr = function (k, v) { this.setAttribute(k, v); return this; };
 
