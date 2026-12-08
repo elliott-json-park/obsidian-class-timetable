@@ -1,7 +1,7 @@
 {
   "id": "class-timetable",
   "name": "Class Timetable",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "minAppVersion": "1.4.0",
   "description": "Weekly class schedule for students, with exams, assignments and memos in your sidebar. Paste your timetable or import .ics, open lecture notes in one click. Desktop and mobile.",
   "author": "Elliott Park",

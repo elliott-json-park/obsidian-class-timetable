@@ -3220,7 +3220,4 @@
 .ctt-trow-grip:active { cursor: grabbing; }
 .ctt-trow-grip .svg-icon { width: 14px; height: 14px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .ctt-widget, .ctt-widget-more, .ctt-memo-new-more, .ctt-exadd-more, .ctt-memo-chev, .ctt-exlist .ctt-trow { transition: opacity 150ms ease !important; }
-  .ctt-widget-dot, .ctt-memo-more > div { animation: none !important; }
-}
+/* 모션 줄이기는 위쪽 공통 규칙(:is(.ctt-root, .ctf-root, .ctt-modal) 안의 애니메이션과 전환을 모두 끔)이 3.0 요소까지 맡는다 */
