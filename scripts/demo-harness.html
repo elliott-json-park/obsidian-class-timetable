@@ -538,9 +538,27 @@ function setIcon(el, name) {
   el.innerHTML = '<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
 }
 
+// 메모 본문용 아주 작은 마크다운 그리개 (굵게 · 기울임 · 목록 · 문단만). 실제 옵시디언은 자기 것을 쓴다.
+const MarkdownRenderer = {
+  render(app, md, el) {
+    const esc = (x) => x.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const inline = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/`(.+?)`/g, '<code>$1</code>');
+    let html = '', list = false;
+    for (const line of String(md).split('\n')) {
+      const li = /^\s*[-*]\s+(.*)$/.exec(line);
+      if (li) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + inline(li[1]) + '</li>'; continue; }
+      if (list) { html += '</ul>'; list = false; }
+      if (line.trim()) html += '<p>' + inline(line) + '</p>';
+    }
+    if (list) html += '</ul>';
+    el.innerHTML = html;
+    return Promise.resolve();
+  },
+};
+
 const OBSIDIAN = {
   Plugin, ItemView, Modal, SuggestModal, Setting, PluginSettingTab,
-  Notice, Menu, TFolder, TFile, normalizePath, debounce, setIcon,
+  Notice, Menu, TFolder, TFile, normalizePath, debounce, setIcon, MarkdownRenderer,
 };
 
 window.require = function (name) {
@@ -748,19 +766,11 @@ function buildVault() {
   hub('Linear Algebra').exam = [inDays(8) + ' 13:00-15:00 Midterm'];
   hub('Statistics').due = [inDays(2) + ' Problem set 2'];
   hub('Intro to Psychology').cancelled = [ymd(dateOfWeekday(2))];
-  // 과제 노트가 스스로 마감일을 갖는 경우 — 수업 폴더 안에 있으면 그 수업의 마감으로 잡힌다
-  files['Semester/raw/Statistics/assignments/Term project brief.md'].fm.due = inDays(12);
-  // 지난 마감 하나(안 끝냄)와 끝낸 마감 하나 — 할 일 탭의 "지난 것"과 줄 그은 기록이 보이게
-  files['Semester/raw/Organic Chemistry/assignments/Problem set 1.md'].fm.due = inDays(-2);
+  // 3.0: 시험/과제는 수업 노트의 exam: · due: 에만 적힌다. 지난 과제 하나(안 끝냄)와 끝낸 과제 하나도 둔다.
+  hub('Statistics').due.push(inDays(12) + ' Term project brief');
+  hub('Statistics').exam = [inDays(0) + ' 16:00 Quiz 3'];
+  hub('Organic Chemistry').due = [inDays(-2) + ' Problem set 1'];
   hub('Creative Writing').due = [inDays(-1) + ' Story draft ✓'];
-  // 수업에 묶인 할 일 (수업 노트의 todo:)
-  hub('Statistics').todo = [inDays(0) + ' Review sampling slides', 'Ask about the term project data'];
-  hub('Linear Algebra').todo = [inDays(3) + ' Redo problem 4'];
-  // 필기하다 적은 체크박스 — 할 일 탭의 "노트 속 할 일"에 모인다
-  files['Semester/raw/Linear Algebra/lectures/0914(Mon)lecture.md'].content =
-    '# Eigenvalues\n\n- [ ] Read section 5.2 before Wednesday\n- [x] Copy the board notes\n- [ ] Try the 3x3 example by hand\n';
-  files['Semester/raw/Statistics/lectures/0915(Tue)lecture.md'].content =
-    '# Sampling\n\n- [ ] Email the TA about lab access\n';
 }
 buildVault();
 
@@ -775,16 +785,17 @@ function showHint() {
   viewHost.empty();
   const h = viewHost.createDiv({ cls: 'pv-hint' });
   h.createDiv({ text: 'This is the note pane.' });
-  h.createDiv({ text: 'The sidebar has three tabs: Today (your day, top to bottom, with the class in progress on a card), Week (the grid) and To-do.' });
-  h.createDiv({ text: 'To-do gathers deadlines, your own to-dos and the - [ ] checkboxes written in lecture notes. Type a to-do and press Enter; tick one and it is crossed out.' });
-  h.createDiv({ text: 'The plus button adds anything — a class, a whole timetable pasted from your school portal or an .ics file, a to-do, an exam, a plan.' });
-  h.createDiv({ text: 'Click a class block on the right and that course’s shelves open here, with its notes record, deadlines and to-dos beside them.' });
+  h.createDiv({ text: 'The sidebar has three tabs: Today, Week and Exams.' });
+  h.createDiv({ text: 'Today starts with a widget: the class in progress, or the next one. Click it for that class’s note and shelves. Click a class row to open or create that day’s note. Memos at the bottom stay in the plugin, not in your vault; a memo written during a class is tagged with it.' });
+  h.createDiv({ text: 'Exams lists every exam and assignment by class. Add one at the top (class, date, exam or assignment, title), drag the handle to reorder, tick it when done. They show up on Week and Today by themselves.' });
+  h.createDiv({ text: 'The plus button adds a class, a whole timetable pasted from your school portal or an .ics file, or a plan.' });
+  h.createDiv({ text: 'Click a class block on the right and that course’s shelves open here, with its exams and assignments and recent notes beside them.' });
   h.createDiv({ text: 'Click a shelf header to enter the folder; square cards are folders, wide cards are files.' });
   h.createDiv({ text: 'Right-click a block for today’s note, shortcuts and settings — or press “Today’s note” on its shelves.' });
   h.createDiv({ text: 'Pencil unlocks editing — drag to move or resize a class, in 15-minute steps.' });
   h.createDiv({ text: 'Plus adds a plan: a block with no file behind it. “Study group” is one-time and removes itself once it has passed.' });
   h.createDiv({ text: 'The arrows above the grid step through weeks. Right-click a class to mark that one day as cancelled — Wednesday’s Intro to Psychology already is.' });
-  h.createDiv({ text: 'Exams and deadlines come from exam: and due: in your notes. They sit under the day they fall on, and the next ones are listed above the grid.' });
+  h.createDiv({ text: 'Exams and assignments are stored as exam: and due: lines in the class note. They sit under the day they fall on, and the next one is shown above the grid.' });
   h.createDiv({ text: 'Friday’s “Language exchange” is a plain note with nothing but schedule: in its frontmatter — no folder note needed.' });
   h.createDiv({ text: 'Thursday 11:00 Thesis Seminar is there to show what an overlap looks like.' });
   h.createDiv({ text: 'Everything here is invented. Drop the plugin in your own vault to see yours.' });
@@ -936,9 +947,13 @@ plugin.settings = Object.assign({}, DEFAULT_SETTINGS, {
 plugin.mode = 'view';                 // 생성자를 건너뛰었으니 onload 가 하던 일을 여기서 한다
 plugin.pending = new Map();
 plugin.pendingTimers = new Map();
-plugin.settings.todos = [
-  { id: 'd1', text: 'Renew the library card', date: '', done: false, doneAt: '' },
-  { id: 'd2', text: 'Buy lab goggles', date: ymd(addDays(new Date(), 1)), done: false, doneAt: '' },
+// 메모장 — 볼트에 파일을 만들지 않는다. 수업 중에 쓴 것에는 수업 이름과 시각이 붙어 있다.
+plugin.settings.memos = [
+  { id: 'm1', title: 'Ask about the term project data', body: ['Which **CSV** do we use?', '', '- the 2024 survey', '- or the new one'].join('\n'), at: Date.now() - 3600e3, course: 'Statistics', time: '10:20' },
+  { id: 'm2', title: 'Renew the library card', body: '', at: Date.now() - 86400e3, course: '', time: '' },
+];
+plugin.settings.memoTrash = [
+  { id: 'm0', title: 'Buy lab goggles', body: 'Bookstore, 2nd floor', at: Date.now() - 2 * 86400e3, course: 'Organic Chemistry', time: '09:40', trashedAt: Date.now() - 3600e3 },
 ];
 migrateSettings(plugin.settings);
 plugin.initRuntime();
@@ -995,6 +1010,7 @@ document.getElementById('pv-reset').onclick = () => {
   new Notice('Vault reset to the sample timetable.');
 };
 
+plugin.openSettings = () => document.getElementById('pv-settings').onclick();
 document.getElementById('pv-settings').onclick = () => {
   const m = new Modal(app);
   m.onOpen = () => {

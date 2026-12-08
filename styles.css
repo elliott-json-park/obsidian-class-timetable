@@ -328,9 +328,6 @@
   box-shadow: inset 2px 0 0 var(--ctt-color), 0 0 0 2px var(--background-modifier-border-focus, var(--interactive-accent));
 }
 
-/* 오늘 이미 끝난 수업 — 물러나 있되 읽히게 */
-.ctt-block.is-past { opacity: 0.5; }
-.ctt-block.is-past:hover { opacity: 1; }
 
 /* 지금 수업 — 그림자 없이 가는 테두리 하나, 지나간 만큼은 조금 더 진한 색으로 채운다 */
 .ctt-block.is-live {
@@ -2852,4 +2849,378 @@
 @keyframes star-ask-twinkle { 50% { transform: scale(1.08) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) {
   .modal.star-ask-modal, .star-ask-icon::before, .star-ask-mark { animation: none; }
+}
+
+/* ══════════════════════ 3.0 ══════════════════════
+ * 상단 상태 줄 대신 오늘 탭의 위젯, 메모장, 시험/과제 탭. 움직임은 하나의 스프링(--ctt-spring)으로.
+ */
+.ctt-root, .ctf-root { --ctt-spring: cubic-bezier(.25, 1, .35, 1); }
+.ctt-bar-space { flex: 1 1 auto; min-width: 0; }
+
+/* 주간: 지금 수업만 또렷하게. 지난 수업은 흐리게 하지 않는다. */
+.ctt-block.is-live {
+  box-shadow:
+    inset 3px 0 0 var(--ctt-color),
+    inset 0 0 0 1.5px var(--ctt-color),
+    0 2px 10px color-mix(in srgb, var(--ctt-color) 30%, transparent);
+}
+.ctt-block.is-live .ctt-block-name { font-weight: 700; }
+.ctt-gap.is-short { font-size: 8.5px; }
+
+/* ── 위젯 ── */
+.ctt-root .ctt-widget {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2px 0 10px;
+  padding: 8px 10px 8px 14px;
+  border: none;
+  border-radius: 22px;
+  background: #000;
+  color: #fff;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-radius 420ms var(--ctt-spring), padding 420ms var(--ctt-spring), transform 140ms ease-out;
+}
+.ctt-root .ctt-widget:active { transform: scale(.98); }
+.ctt-root .ctt-widget.is-open { border-radius: 18px; padding: 12px 14px 14px; }
+.ctt-root .ctt-widget.is-enter { animation: ctt-rise 380ms var(--ctt-spring) both; }
+.ctt-root .ctt-widget:disabled { cursor: default; opacity: 1; }
+.ctt-agenda > .ctt-widget { flex: 0 0 auto; width: auto; margin: 2px 10px 10px; }
+
+.ctt-widget-row { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.ctt-widget-dot {
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #30d158;
+  animation: ctt-breathe 2.4s ease-in-out infinite;
+}
+@keyframes ctt-breathe { 50% { opacity: .45; } }
+.ctt-widget-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctt-widget-left { flex: 0 0 auto; font-size: 12px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
+.ctt-widget-ring { flex: 0 0 auto; width: 24px; height: 24px; }
+.ctt-widget-ring-bg { stroke: #2c2c2e; }
+.ctt-widget-ring-fg { stroke: #30d158; transition: stroke-dashoffset 800ms var(--ctt-spring); }
+
+.ctt-widget-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 420ms var(--ctt-spring), opacity 260ms ease;
+}
+.ctt-widget-more > div { overflow: hidden; min-height: 0; }
+.ctt-widget.is-open .ctt-widget-more { grid-template-rows: 1fr; opacity: 1; }
+.ctt-widget-meta { margin: 10px 0 10px; font-size: 12px; color: #aeaeb2; }
+.ctt-widget-sub { margin: -4px 0 12px; font-size: 12px; color: #aeaeb2; }
+.ctt-widget-bar { height: 4px; margin-bottom: 12px; border-radius: 2px; background: #2c2c2e; }
+.ctt-widget-bar > div { height: 4px; border-radius: 2px; background: #30d158; transition: width 800ms var(--ctt-spring); }
+.ctt-widget-actions { display: flex; gap: 8px; }
+.ctt-widget-btn {
+  flex: 1 1 0;
+  padding: 8px 0;
+  border-radius: 10px;
+  background: #2c2c2e;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.ctt-widget-btn:hover { background: #3a3a3c; }
+.ctt-widget-btn:active { transform: scale(.97); }
+
+/* 수업이 없을 때(다음 수업): 밝은 알약, 회색 점 */
+.ctt-root .ctt-widget.is-free {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+}
+.ctt-widget.is-free .ctt-widget-dot { background: var(--ctt-color, var(--text-faint)); animation: none; }
+.ctt-widget.is-free .ctt-widget-left,
+.ctt-widget.is-free .ctt-widget-meta,
+.ctt-widget.is-free .ctt-widget-sub { color: var(--text-muted); }
+.ctt-widget.is-free .ctt-widget-btn { background: var(--background-modifier-hover); }
+.ctt-widget.is-free .ctt-widget-btn:hover { background: var(--background-modifier-active-hover, var(--background-modifier-hover)); }
+.theme-dark .ctt-root .ctt-widget.is-live { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* ── 오늘: 그 날의 시험/과제 칩, 수업 줄 ── */
+.ctt-agenda-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.ctt-agenda-chips .ctt-due { max-width: 100%; }
+.ctt-arow-card { cursor: pointer; }
+.ctt-arow.is-live .ctt-arow-card {
+  background:
+    linear-gradient(to right,
+      color-mix(in srgb, var(--ctt-color) 16%, transparent) var(--ctt-progress, 0%),
+      transparent var(--ctt-progress, 0%)),
+    color-mix(in srgb, var(--ctt-color) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--ctt-color), inset 0 0 0 1.5px var(--ctt-color);
+}
+.ctt-arow.is-live .ctt-arow-name { font-weight: 700; }
+.ctt-arow-now {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ctt-color);
+}
+.ctt-arow.has-note .ctt-arow-name::after {
+  content: '';
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--ctt-color);
+  vertical-align: middle;
+}
+.ctt-agap { margin-left: 46px; }
+.ctt-agap .ctt-agap-line { flex: 1 1 auto; }
+.ctt-agap-text { flex: 0 0 auto; }
+
+/* ── 메모 ── */
+.ctt-memos { margin-top: 18px; }
+.ctt-memo-group {
+  border-radius: 12px;
+  background: var(--background-primary);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  overflow: hidden;
+}
+.ctt-memo-group.is-trash { margin-top: 6px; }
+.ctt-memo-trash { margin-top: 12px; }
+.ctt-memo-new, .ctt-memo { position: relative; }
+.ctt-memo-new + .ctt-memo::before,
+.ctt-memo + .ctt-memo::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 30px; right: 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.ctt-memo-new-line { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 10px 0 12px; }
+.ctt-memo-new:focus-within .ctt-tadd-icon { color: var(--text-accent); }
+
+.ctt-root input.ctt-memo-title-input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.ctt-root input.ctt-memo-title-input.is-edit[type="text"] { width: 100%; margin-bottom: 6px; }
+.ctt-root .ctt-memo-body-input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small, 13px);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.ctt-memo-new-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 360ms var(--ctt-spring), opacity 220ms ease;
+}
+.ctt-memo-new-more > div { min-height: 0; overflow: hidden; padding: 0 10px 0 32px; }
+.ctt-memo-new.is-open .ctt-memo-new-more { grid-template-rows: 1fr; opacity: 1; }
+.ctt-memo-new.is-open .ctt-memo-new-more > div { padding-bottom: 10px; }
+
+.ctt-memo-new-foot, .ctt-memo-foot, .ctt-exadd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ctt-memo-new-foot .ctt-memo-tag { margin-right: auto; }
+
+.ctt-root .ctt-memo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.ctt-root .ctt-memo-btn:active { transform: scale(.96); }
+.ctt-root .ctt-memo-btn.is-primary { color: var(--text-on-accent, #fff); background: var(--interactive-accent, var(--text-accent)); }
+.ctt-root .ctt-memo-btn.is-primary:hover { filter: brightness(1.08); }
+.ctt-root .ctt-memo-btn.is-danger { color: var(--text-error, #e5534b); }
+.ctt-memo-btn-icon { display: inline-flex; }
+.ctt-memo-btn-icon .svg-icon { width: 12px; height: 12px; }
+
+.ctt-memo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.ctt-memo-head:hover { background: var(--background-modifier-hover); }
+.ctt-memo-chev { flex: 0 0 auto; display: inline-flex; color: var(--text-faint); transition: transform 300ms var(--ctt-spring); }
+.ctt-memo-chev .svg-icon { width: 12px; height: 12px; }
+.ctt-memo.is-open .ctt-memo-chev { transform: rotate(90deg); }
+.ctt-memo-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--font-ui-small, 13px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctt-memo-tag {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  font-variant-numeric: tabular-nums;
+}
+.ctt-memo.is-trash .ctt-memo-name { color: var(--text-muted); }
+.ctt-memo-more > div { padding: 0 12px 12px 32px; animation: ctt-rise 300ms var(--ctt-spring) both; }
+.ctt-memo-more > div:empty { display: none; }
+.ctt-memo-body { font-size: var(--font-ui-small, 13px); line-height: 1.55; color: var(--text-normal); overflow-wrap: anywhere; }
+.ctt-memo-body.is-plain { white-space: pre-wrap; }
+.ctt-memo-body > :first-child { margin-top: 0; }
+.ctt-memo-body > :last-child { margin-bottom: 0; }
+.ctt-memo-empty { color: var(--text-faint); }
+
+/* ── 시험/과제 ── */
+.ctt-exams { min-width: 0; }
+.ctt-exams.is-side { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ctt-root.is-embed .ctt-exams { padding: 4px 8px; }
+.ctt-exams.is-enter .ctt-trow,
+.ctt-exams.is-enter .ctt-exgroup-head { animation: ctt-rise 340ms var(--ctt-spring) both; animation-delay: calc(var(--i, 0) * 26ms + 40ms); }
+
+.ctt-exadd {
+  margin-bottom: 14px;
+  padding: 0 6px 0 10px;
+  border-radius: 12px;
+  background: var(--background-primary);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  transition: box-shadow 160ms ease;
+}
+.ctt-exadd:focus-within {
+  box-shadow: inset 0 0 0 1px var(--interactive-accent, var(--text-accent)),
+    0 0 0 3px color-mix(in srgb, var(--interactive-accent, var(--text-accent)) 14%, transparent);
+}
+.ctt-exadd .ctt-tadd-line { display: flex; align-items: center; gap: 7px; min-height: 36px; }
+.ctt-exadd input.ctt-tadd-input[type="text"] {
+  flex: 1 1 auto; min-width: 0; height: 32px; padding: 0;
+  border: none; box-shadow: none; background: transparent;
+  font-size: var(--font-ui-small, 13px); color: var(--text-normal);
+}
+.ctt-exadd-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 380ms var(--ctt-spring), opacity 220ms ease;
+}
+.ctt-exadd-more > div { min-height: 0; overflow: hidden; }
+.ctt-exadd.is-open .ctt-exadd-more { grid-template-rows: 1fr; opacity: 1; }
+.ctt-exadd-form { padding: 0 0 10px 21px; }
+.ctt-exadd-fields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ctt-exadd-fields select, .ctt-exadd-fields input { height: 28px; font-size: var(--font-ui-smaller); border-radius: 8px; }
+.ctt-exadd-fields select { max-width: 12em; }
+.ctt-exadd-fields input.ctt-exadd-date { width: 9.4em; }
+.ctt-exadd-fields input.ctt-exadd-time { width: 7.5em; }
+.ctt-exadd-timewrap.is-hidden { display: none; }
+
+.ctt-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--background-modifier-hover);
+}
+.ctt-root .ctt-seg-btn, .ctt-modal .ctt-seg-btn {
+  height: 24px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: none;
+  background: transparent;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 220ms var(--ctt-spring, ease), color 160ms ease;
+}
+.ctt-root .ctt-seg-btn.is-on, .ctt-modal .ctt-seg-btn.is-on {
+  color: var(--text-normal);
+  background: var(--background-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .06);
+}
+.ctt-modal .ctt-field.is-hidden { display: none; }
+
+.ctt-exgroup + .ctt-exgroup { margin-top: 12px; }
+.ctt-exgroup-head { display: flex; align-items: center; gap: 7px; margin: 0 4px 4px; }
+.ctt-exgroup-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ctt-color); }
+.ctt-exgroup-name { flex: 1 1 auto; min-width: 0; font-size: var(--font-ui-smaller); font-weight: 700; color: var(--text-muted); }
+
+.ctt-exlist .ctt-trow { transition: transform 260ms var(--ctt-spring), background 120ms ease, box-shadow 200ms ease; }
+.ctt-exlist.is-sorting .ctt-trow { pointer-events: none; }
+.ctt-exlist .ctt-trow.is-dragging {
+  position: relative;
+  z-index: 2;
+  transition: none;
+  background: var(--background-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16), inset 0 0 0 1px var(--background-modifier-border);
+  border-radius: 10px;
+}
+/* 놓은 뒤 제자리로 미끄러지는 동안에도 다른 줄 위에 있게 */
+.ctt-exlist .ctt-trow.is-settling { position: relative; z-index: 2; }
+.ctt-trow-grip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  /* 아이콘은 14px 그대로, 누르는 영역만 넓힌다(약 30×34). 음수 여백으로 줄 높이는 그대로 */
+  padding: 10px 8px;
+  margin: -6px -6px -6px -4px;
+  color: var(--text-faint);
+  cursor: grab;
+  touch-action: none;
+  opacity: .5;
+  transition: opacity 120ms ease;
+}
+.ctt-trow:hover .ctt-trow-grip { opacity: 1; }
+@media (pointer: coarse) { .ctt-trow-grip { opacity: .8; } }
+.ctt-trow-grip:active { cursor: grabbing; }
+.ctt-trow-grip .svg-icon { width: 14px; height: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ctt-widget, .ctt-widget-more, .ctt-memo-new-more, .ctt-exadd-more, .ctt-memo-chev, .ctt-exlist .ctt-trow { transition: opacity 150ms ease !important; }
+  .ctt-widget-dot, .ctt-memo-more > div { animation: none !important; }
 }
