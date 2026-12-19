@@ -1499,7 +1499,7 @@ const I18N_V40 = {
     importIntro: 'Paste rows copied from your school portal, a spreadsheet or a note — or pick an .ics file exported from a calendar. You see the result before anything is created.',
     importPaste: 'Paste', importIcs: '.ics file',
     importPastePh: 'Statistics Mon,Wed 10:30-12:00 Room 301\nLinear Algebra Tue 9:00-10:15 @ Hall B\nPsychology | Thu 13:00-15:00 | Room 101',
-    importPasteHint: 'One class per line: name · days · time · room. Days can be Mon/Wed, Mon,Wed or 월수.',
+    importPasteHint: 'One class per line: name · days · time · room. Days can be Mon/Wed, Mon,Wed or MW.',
     importIcsHint: 'Only weekly repeating events become classes. Every-other-week events become odd or even weeks.',
     importPick: 'Choose an .ics file', importWhere: 'Create in', importFolder: 'Classes',
     importWhereHint: 'Each class gets a folder with a folder note and a lecture-notes folder inside. A class that already exists only gets the new times.',
@@ -1964,8 +1964,8 @@ const DEFAULT_SETTINGS = {
 // 끝낸 시험·과제는 그 날짜로부터 이만큼 지나면 목록에서 빠진다 (frontmatter 의 ✓ 기록은 남는다)
 const EXAM_DONE_KEEP_DAYS = 7;
 
-// 3.0.0 에서는 업데이트 뒤 별 요청 창을 띄우지 않는다. 다음 릴리스에서 다시 켠다.
-const STAR_PAUSED = true;
+// 업데이트 뒤 별 요청 창을 잠시 멈추는 스위치. 3.0 에서 멈췄다가 3.1.0 에서 다시 켰다.
+const STAR_PAUSED = false;
 
 // 공강으로 표시할 만큼의 빈 시간(분)
 const GAP_MIN = 30;
@@ -2581,16 +2581,49 @@ function datesInName(name) {
 const CJK_DAYS = { '월': 0, '화': 1, '수': 2, '목': 3, '금': 4, '토': 5, '일': 6, '一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '月': 0, '火': 1, '水': 2, '木': 3, '金': 4, '土': 5 };
 const TIME_RANGE = /^(\d{1,2}(?::\d{2})?|\d{4})[-~–—](\d{1,2}(?::\d{2})?|\d{4})$/;
 
+// MWF · TTh · TuTh · TR · MTWRF · MoWeFr — 미국 학교가 요일을 붙여 쓰는 방식 (R 은 목요일).
+// 대문자로 시작하고 요일이 월→일 순서일 때만 읽는다. 과목 이름 속 약자를 요일로 잘못 읽지 않게.
+const DAY_RUN = /^(?:(?:Mo|M|T[uU]|T[hH]|T|We|W|R|Fr|F|S[aA]|S[uU]){2,}|Mo|We|Fr)$/;
+const DAY_RUN_INDEX = { M: 0, MO: 0, TU: 1, T: 1, W: 2, WE: 2, TH: 3, R: 3, F: 4, FR: 4, SA: 5, SU: 6 };
+function dayRunOf(tok) {
+  if (!DAY_RUN.test(tok)) return null;
+  const days = tok.match(/Mo|We|Fr|T[uU]|T[hH]|S[aA]|S[uU]|[MTWRF]/g).map((d) => DAY_RUN_INDEX[d.toUpperCase()]);
+  return days.every((d, i) => !i || d > days[i - 1]) ? days : null;
+}
+
 function dayListOf(token) {
   const tok = String(token).replace(/^[([（【]+|[)\]）】.:]+$/g, '');
   if (!tok) return null;
   const one = DAY_ALIASES[tok.toLowerCase()];
   if (one !== undefined) return [one];
+  const run = dayRunOf(tok);
+  if (run) return run;
   // 월수 · 화목 · 月水金 — 한 글자 요일을 붙여 쓴 것. 요일요일(월요일수요일)도 읽는다.
   const bare = tok.replace(/요일|曜日|曜|星期|周/g, '');
   if (bare && bare.length <= 7 && [...bare].every((ch) => CJK_DAYS[ch] !== undefined)) return [...bare].map((ch) => CJK_DAYS[ch]);
   if (tok === '日' || tok === '天') return [6];
   return null;
+}
+
+// 12시간제 시각을 24시간제로: "9:00AM - 9:50AM" · "1:30-2:45pm" → "09:00-09:50" · "13:30-14:45"
+// 한쪽에만 am/pm 이 있으면 다른 쪽은 끝이 시작보다 뒤가 되는 쪽으로 맞춘다 (11:30-12:45pm → 11:30-12:45).
+const MERIDIEM_RANGE = /(^|[^\d:])(\d{1,2})(?::?(\d{2}))?\s*([ap]\.?m\.?)?\s*[-~–—]\s*(\d{1,2})(?::?(\d{2}))?\s*([ap]\.?m\.?)?(?![\d:A-Za-z])/gi;
+function to24h(text) {
+  return String(text).replace(MERIDIEM_RANGE, (all, pre, h1, m1, a1, h2, m2, a2) => {
+    if (!a1 && !a2) return all;
+    const at = (h, m, half) => {
+      const hour = Number(h), min = Number(m || 0);
+      if (hour > 23 || min > 59) return null;
+      if (hour > 12 || hour === 0) return hour * 60 + min;         // 13:00 PM 처럼 이미 24시간제인 것
+      return ((hour % 12) + (half === 'p' ? 12 : 0)) * 60 + min;
+    };
+    const p1 = a1 && a1[0].toLowerCase(), p2 = a2 && a2[0].toLowerCase();
+    let start = at(h1, m1, p1 || p2), end = at(h2, m2, p2 || p1);
+    if (start == null || end == null) return all;
+    if (!p1 && start >= end) start = at(h1, m1, 'a');
+    if (!p2 && end <= start) end = at(h2, m2, 'p');
+    return pre + hhmm(start) + '-' + hhmm(end) + ' ';
+  });
 }
 
 function parseImportLine(line) {
@@ -2601,6 +2634,7 @@ function parseImportLine(line) {
   const at = s.indexOf('@');
   if (at >= 0) { room = s.slice(at + 1).replace(/[|\t]/g, ' ').replace(/\s+/g, ' ').trim(); s = s.slice(0, at); }
 
+  s = to24h(s);
   // 칸 나눔과 쉼표는 띄어쓰기로, 시각 사이의 - 는 붙인다: "10:30 - 12:00" → "10:30-12:00"
   s = s.replace(/[|\t,，、;/·]+/g, ' ')
     .replace(/(\d)\s*([-~–—])\s*(\d)/g, '$1$2$3')
@@ -2626,6 +2660,8 @@ function parseImportLine(line) {
       continue;
     }
     const dl = dayListOf(tok);
+    // MWF 는 그 자체로 요일 전부다. 앞에 요일처럼 보인 말(MTH 같은 과목 약자)은 이름으로 돌려놓는다
+    if (dl && days.length && dayRunOf(tok)) giveBack();
     if (dl) { days = days.concat(dl); dayToks.push(tok); continue; }
     if (days.length) giveBack();  // 요일과 시각 사이에 다른 말이 끼면 그 요일은 이름의 일부였다
     const par = PARITY_ALIASES[tok.toLowerCase()];

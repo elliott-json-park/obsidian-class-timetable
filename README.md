@@ -130,7 +130,7 @@ Psychology | Thu 13:00-15:00 | Room 101
 통계학 월수 10:30-12:00 301호
 ```
 
-Days can be `Mon/Wed`, `Mon,Wed`, `월수` or `月水`; times `9-10:30` or `0900-1030`; columns separated by spaces, tabs (a spreadsheet copy) or `|`. You see every class before anything is created, and lines that could not be read are shown in red. A class with the same name as an existing one only gets the new times.
+Days can be `Mon/Wed`, `Mon,Wed`, `MWF`, `TTh`, `MoWeFr`, `월수` or `月水`; times `9-10:30`, `0900-1030` or `1:30-2:45pm`; columns separated by spaces, tabs (a spreadsheet copy) or `|`. You see every class before anything is created, and lines that could not be read are shown in red. A class with the same name as an existing one only gets the new times.
 
 The `.ics` tab reads weekly repeating events from a calendar export; every-other-week events become odd or even weeks. Nothing is fetched; you pick a file.
 
@@ -249,7 +249,7 @@ Something broken, or something your semester needs that is not here? [Report a b
 
 ## One-time message
 
-In earlier versions, after an update, a small window asked you once to star this repository on GitHub. It is switched off in 3.0. There are no other messages or ads.
+After you update Class Timetable, the first time you open the timetable yourself, a small window asks you to star this repository on GitHub if you find the plugin useful. It appears **once**, only for people who updated (never on a fresh install), never at start-up, and never again after that. Its button opens the repository in your browser only when you press it, and nothing in the plugin depends on it. There are no other messages or ads.
 
 ## More from the same author
 
