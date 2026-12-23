@@ -1619,7 +1619,8 @@
   flex: 0 0 auto;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 마지막 탭의 이름이 가장 길다 (Coursework) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
   margin: 0 8px 8px;
   padding: 3px;
   border-radius: 10px;
@@ -1631,7 +1632,7 @@
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: calc((100% - 6px) / 3);
+  width: calc((100% - 6px) / 3.4);
   border-radius: 8px;
   background: var(--background-primary);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 0 0 .5px var(--background-modifier-border);
@@ -1639,7 +1640,12 @@
   pointer-events: none;
 }
 
-.ctt-tabs-pill.is-moving { transition: transform 340ms var(--ctt-ease); }
+.ctt-tabs-pill.is-wide {
+  width: calc((100% - 6px) * 1.4 / 3.4);
+  transform: translateX(calc(200% / 1.4));
+}
+
+.ctt-tabs-pill.is-moving { transition: transform 340ms var(--ctt-ease), width 340ms var(--ctt-ease); }
 
 .ctt-root .ctt-tab {
   position: relative;
@@ -1689,7 +1695,11 @@
 }
 
 /* 아주 좁은 사이드바에서는 아이콘을 접는다 — 글자가 먼저 읽혀야 한다 */
-@container (max-width: 250px) {
+@container (max-width: 330px) {
+  .ctt-tab.has-badge .ctt-tab-icon { display: none; }
+}
+
+@container (max-width: 285px) {
   .ctt-tab-icon { display: none; }
 }
 
@@ -3221,3 +3231,42 @@
 .ctt-trow-grip .svg-icon { width: 14px; height: 14px; }
 
 /* 모션 줄이기는 위쪽 공통 규칙(:is(.ctt-root, .ctf-root, .ctt-modal) 안의 애니메이션과 전환을 모두 끔)이 3.0 요소까지 맡는다 */
+
+/* ────────────────────── 3.2: 시험·과제의 노트, 학기 시작 전 안내 ────────────────────── */
+
+.ctt-notice.is-early {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  white-space: normal;
+  color: var(--text-muted);
+}
+
+.ctt-trow-note {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--text-faint);
+  vertical-align: -1px;
+}
+
+.ctt-trow-note .svg-icon { width: 12px; height: 12px; }
+
+:is(.ctt-root, .ctf-root, .ctt-modal) button.ctt-notepick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+:is(.ctt-root, .ctf-root, .ctt-modal) button.ctt-notepick.is-set { color: var(--text-normal); }
+.ctt-notepick-icon { display: inline-flex; flex: 0 0 auto; }
+.ctt-notepick-icon .svg-icon { width: 13px; height: 13px; }
+.ctt-notepick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ctt-tplline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
