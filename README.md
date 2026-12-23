@@ -25,7 +25,7 @@ Or install **Class Timetable** from Settings → Community plugins.
 - **Today opens with a widget.** The class in progress, with a ring that fills as it goes and the time left, or the next class and how long until it starts (tomorrow's, once today is over). Click it for *Today's note* and *Open shelves*.
 - **Click a class, get today's note.** In the Today tab a class row opens that day's note, or creates it. A new note gets only `course:` and `date:` in its frontmatter; its name still comes from your template.
 - **Memos.** A small pad at the bottom of Today for things that don't deserve a note: a title and a Markdown body, folded into one line until you open it. A memo written during a class is tagged with that class and the time. *Resolve* sends it to the trash, where you can restore it or delete it for good. Memos live in the plugin's `data.json`, not in your vault.
-- **An Exams tab instead of To-do.** Every exam and assignment, grouped by class. Add one at the top (class, date, exam or assignment, title, and a time for exams), drag the handle to reorder, tick it when it's done. They show up as chips on the Week and Today tabs by themselves. Done items stay with a ✓ and drop off the list 7 days after their date.
+- **An Exams tab instead of To-do** (called **Coursework** since 3.2). Every exam and assignment, grouped by class. Add one at the top (class, date, exam or assignment, title, and a time for exams), drag the handle to reorder, tick it when it's done. They show up as chips on the Week and Today tabs by themselves. Done items stay with a ✓ and drop off the list 7 days after their date.
 - **The Week tab says what matters.** Only the class in progress is highlighted; past classes are no longer greyed out. Free periods show their length, and the next exam within 7 days sits above the grid.
 - **One exam panel per class.** A class's shelves list its exams and assignments next to its recent notes.
 - **The gear opens the plugin's settings.** Display options (language, hours, upcoming exams) moved there.
@@ -37,15 +37,15 @@ Nothing is migrated or deleted. Old `todo:` and `checked:` lines stay in your no
 
 **A timetable in the sidebar.** Real clock times on the vertical axis, not period numbers. Overlapping classes split the column instead of hiding each other. The current time is marked, and the class in progress is highlighted.
 
-**Three tabs: Today, Week and Exams.** Today reads your day from top to bottom: the widget, then the classes in order with free periods between them, then your memos. Use the arrows to look at another day.
+**Three tabs: Today, Week and Coursework.** Today reads your day from top to bottom: the widget, then the classes in order with free periods between them, then your memos. Use the arrows to look at another day.
 
 **Click a class, get its shelves.** Obsidian can't "open a folder", so the plugin opens a view of one: the folders belonging to that class, laid out like a bookshelf. Square cards are folders, wide cards are files. Beside them are the class's exams and assignments and its recent notes. Create, rename and delete folders and notes right there; names are typed in place, on the card itself.
 
 ![The shelf view for one course: its folders and notes, and beside them its exams and assignments and recent notes](docs/shelf.png)
 
-**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten.
+**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten, even one made by another tool: a note in the class's notes folder with the day's date in its name counts. Each class can use its own template: *Edit class* → *Note template*.
 
-**Every week is not the same week.** The arrows above the grid step through weeks; the label shows the dates and, once you set a semester start, the week number. Right-click a class to mark that one day as **cancelled**: it stays in place, struck through, and stops counting as your next class. A class that only meets every other week takes `odd` or `even`. Set a **semester end** and the classes stop being drawn after it. List **days without classes** (holidays, exam weeks, reading weeks) and every class on those days is struck through at once.
+**Every week is not the same week.** The arrows above the grid step through weeks; the label shows the dates and, once you set a semester start, the week number. Right-click a class to mark that one day as **cancelled**: it stays in place, struck through, and stops counting as your next class. A class that only meets every other week takes `odd` or `even`. Set a **semester start** and **end** and the classes are only drawn between them. List **days without classes** (holidays, exam weeks, reading weeks) and every class on those days is struck through at once.
 
 **Classes with no set time.** An online class may never meet at a fixed hour. In the class editor, press × on its last time and save: it leaves the grid and sits in a row below it. In frontmatter this is `schedule: []`.
 
@@ -77,7 +77,7 @@ Everything else is optional:
 | `shortcuts` | Files pinned to the top of the right-click menu |
 | `color` | Block color. Omit it and one is picked from the palette |
 | `semester` | Filter, so last term's classes can stay in the vault |
-| `exam` | Exams, one per line: `2026-10-22 13:00-15:00 Midterm` |
+| `exam` | Exams, one per line: `2026-10-22 13:00-15:00 Midterm`. End the line with `[[a note]]` to link one |
 | `due` | Assignments, one per line: `2026-10-15 Problem set 1`. A `✓` at the end marks it done |
 | `cancelled` | Dates this class does not meet: `2026-10-05` |
 | `short` | Short name used when the column is too narrow for the full one |
@@ -95,7 +95,7 @@ schedule:
   - wed 10:30-12:00 odd @ Lab 2     # odd weeks only; `even` for the others
   - 2027-01-08 09:00-17:00 @ Hall C  # a date instead of a day: that day only
 exam:
-  - 2026-10-22 13:00-15:00 Midterm
+  - 2026-10-22 13:00-15:00 Midterm [[Statistics Midterm]]  # the linked note is optional
 due:
   - 2026-10-08 Reading response ✓  # done
   - 2026-10-15 Problem set 1
@@ -104,13 +104,14 @@ cancelled:
 ---
 ```
 
-You rarely type any of this. Add exams and assignments in the **Exams** tab or on a class's shelves, and they are written to that class note's `exam:` and `due:`.
+You rarely type any of this. Add exams and assignments in the **Coursework** tab or on a class's shelves, and they are written to that class note's `exam:` and `due:`.
 
 - **Exam or assignment.** An exam can have a time (`13:00` or `13:00-15:00`); an assignment is a date and a title.
-- **Click one to edit it**, right-click for *Mark as done* and *Delete*. Done adds a `✓` to the end of the line, so the record stays.
+- **Link a note.** Create one or pick an existing one when you add or edit an item, or write `[[the note]]` at the end of the line yourself (a QuickAdd macro can do it too). Clicking the item then opens that note, and renaming the note updates the line. A new note goes where the class's lecture notes go.
+- **Click one to edit it** (if it has a note, *Edit* is in the right-click menu), right-click for *Mark as done* and *Delete*. Done adds a `✓` to the end of the line, so the record stays.
 - **Missed assignments stay.** An unfinished one that has passed stays in red (*2d late*) until you tick it.
 - **Done items step back.** They stay struck through with a ✓, and leave the list 7 days after their date.
-- **The order is yours.** Drag the handle in the Exams tab to reorder a class's items. The order is kept in the plugin's settings, not in your notes.
+- **The order is yours.** Drag the handle in the Coursework tab to reorder a class's items. The order is kept in the plugin's settings, not in your notes.
 - **Odd and even weeks** are counted from the *Semester start* in Settings; that week is week 1. The edit window tells you which kind this week is.
 
 ## Memos
@@ -291,9 +292,11 @@ cancelled:
 
 옮기거나 지우는 것은 없습니다. 노트에 있던 `todo:`와 `checked:` 줄은 그대로 남고, 플러그인이 더 읽지 않을 뿐입니다.
 
+**시험/과제에 노트 연결(3.2).** 추가하거나 고칠 때 새 노트를 만들거나 있는 노트를 고르면, 시간표에서 눌렀을 때 그 노트가 열립니다. 줄 끝에 `[[노트]]`를 직접 적어도 됩니다. 수업마다 다른 노트 템플릿은 **수업 고치기 → 노트 템플릿**에서 정합니다.
+
 처음 켜면 시간표가 오른쪽 사이드바에 열립니다. 먼저 둘러보고 싶다면 빈 시간표의 **예시 시간표 불러오기**를 누르세요. 다섯 과목짜리 예시가 `시간표 예시` 폴더에 만들어지고, 다 보면 **예시 시간표 지우기** 명령으로 한 번에 치울 수 있습니다.
 
-격자 위의 화살표로 지난주와 다음 주를 넘겨 봅니다. 수업을 우클릭하면 **그 날 하루만 휴강**으로 표시할 수 있고, 격주 수업은 시간 뒤에 `odd`(홀수 주)나 `even`(짝수 주)을 붙입니다. 설정에 **학기 시작일과 종료일**을 적으면 주차가 표시되고, 공휴일이나 시험 주간은 **수업 없는 날**에 한 줄씩 적습니다(`2026-10-09 한글날`).
+격자 위의 화살표로 지난주와 다음 주를 넘겨 봅니다. 수업을 우클릭하면 **그 날 하루만 휴강**으로 표시할 수 있고, 격주 수업은 시간 뒤에 `odd`(홀수 주)나 `even`(짝수 주)을 붙입니다. 설정에 **학기 시작일과 종료일**을 적으면 주차가 표시되고 그 사이에만 수업이 보이며, 공휴일이나 시험 주간은 **수업 없는 날**에 한 줄씩 적습니다(`2026-10-09 한글날`).
 
 포털이나 엑셀에 있는 시간표는 **＋ → 시간표 한 번에 등록**에 붙여넣으세요(`통계학 월수 10:30-12:00 301호`). 캘린더의 `.ics` 파일도 읽고, 반대로 학기 시간표와 시험/과제(하루 전 알림)를 `.ics`로 내보낼 수 있습니다.
 

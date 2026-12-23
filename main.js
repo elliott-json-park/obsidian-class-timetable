@@ -1848,6 +1848,48 @@ const I18N_300 = {
 };
 for (const code of Object.keys(I18N_300)) Object.assign(I18N[code], I18N_300[code]);
 
+// 3.2: 학기 시작 전에는 수업을 그리지 않고(#12), 시험·과제에 노트를 이을 수 있다(#13)
+const I18N_320 = {
+  ko: {
+    semesterStartDesc: '이 날 전에는 수업을 그리지 않습니다. {{week}} 와 주차 표시, 격주 수업의 홀수·짝수 주도 이 날부터 셉니다. (YYYY-MM-DD)',
+    semesterNotYet: '학기가 {date} 에 시작합니다. 그 전에는 수업을 그리지 않습니다.', semesterGoStart: '첫 주 보기',
+    exNote: '노트', exNoteNone: '노트 없음', exNoteNew: '새 노트 만들기', exNotePick: '있는 노트 연결…', exNoteOpen: '노트 열기',
+    exNoteUnlink: '노트 연결 끊기', exNoteMissing: '{name} (찾을 수 없음)', exNotePickPh: '연결할 노트 찾기…',
+    exNoteHint: '연결하면 시간표에서 눌렀을 때 그 노트가 열립니다. 고치기는 우클릭 메뉴에 있습니다.',
+    helpTodo: ['---', 'exam:', '  - 2027-04-22 13:00 중간고사 [[통계학 중간고사]]', 'due:', '  - 2027-04-10 3장 레포트 ✓', 'short: 통계', '---'],
+    helpTodoNote: 'exam: 은 시험, due: 는 과제입니다. 시험/과제 탭이나 책장에서 더하면 여기에 적힙니다. 줄 끝에 [[노트]] 를 적으면 눌렀을 때 그 노트가 열립니다. 끝낸 것은 줄 끝에 ✓ 가 붙습니다. short: 는 좁은 칸에서 쓸 짧은 이름입니다. 노트 안에 ```class-timetable 블록을 두고 view: assignments 로 학기 전체 시험/과제를 볼 수 있습니다 (course: 이름 으로 한 수업만).',
+  },
+  en: {
+    tabTodo: 'Coursework', seeAllTodo: 'See all in Coursework',
+    semesterStartDesc: 'Classes are not drawn before this date. {{week}}, the week number and odd/even weeks for biweekly classes are counted from it too. (YYYY-MM-DD)',
+    semesterNotYet: 'The semester starts on {date}. No classes are drawn before then.', semesterGoStart: 'Go to the first week',
+    exNote: 'Note', exNoteNone: 'No note', exNoteNew: 'Create a new note', exNotePick: 'Link an existing note…', exNoteOpen: 'Open note',
+    exNoteUnlink: 'Unlink note', exNoteMissing: '{name} (not found)', exNotePickPh: 'Find a note to link…',
+    exNoteHint: 'With a note linked, clicking the item opens it. Edit is in the right-click menu.',
+    helpTodo: ['---', 'exam:', '  - 2027-04-22 13:00 Midterm [[Statistics Midterm]]', 'due:', '  - 2027-04-10 Chapter 3 report ✓', 'short: Stats', '---'],
+    helpTodoNote: 'exam: holds exams and due: holds assignments. Adding one in the Coursework tab or on the class page writes it here. End a line with [[a note]] and clicking the item opens that note. Finished ones end with ✓. short: is the name used in narrow columns. Put a ```class-timetable block in a note with view: assignments to see the whole semester (add course: Name for one class).',
+  },
+  zh: {
+    semesterStartDesc: '在这一天之前不显示课程。{{week}}、周次显示以及单双周课程也从这一天算起。(YYYY-MM-DD)',
+    semesterNotYet: '学期从 {date} 开始，在此之前不显示课程。', semesterGoStart: '查看第一周',
+    exNote: '笔记', exNoteNone: '无笔记', exNoteNew: '新建笔记', exNotePick: '关联已有笔记…', exNoteOpen: '打开笔记',
+    exNoteUnlink: '取消关联笔记', exNoteMissing: '{name}（未找到）', exNotePickPh: '查找要关联的笔记…',
+    exNoteHint: '关联后，点击该项会打开这篇笔记。编辑在右键菜单中。',
+    helpTodo: ['---', 'exam:', '  - 2027-04-22 13:00 期中考试 [[统计学 期中考试]]', 'due:', '  - 2027-04-10 第3章报告 ✓', 'short: 统计', '---'],
+    helpTodoNote: 'exam: 是考试，due: 是作业。在考试/作业或课程页添加时会写在这里。在行末写上 [[笔记]]，点击该项就会打开那篇笔记。完成的项目在行末加 ✓。short: 是栏位较窄时使用的简称。在笔记中放一个 ```class-timetable 代码块并写 view: assignments，即可查看整个学期的考试和作业（加 course: 名称 只看一门课）。',
+  },
+  ja: {
+    semesterStartDesc: 'この日より前には授業を表示しません。{{week}}、週番号、隔週の授業の奇数週・偶数週もこの日から数えます。(YYYY-MM-DD)',
+    semesterNotYet: '学期は {date} に始まります。それまでは授業を表示しません。', semesterGoStart: '最初の週を見る',
+    exNote: 'ノート', exNoteNone: 'ノートなし', exNoteNew: '新しいノートを作る', exNotePick: '既存のノートをつなぐ…', exNoteOpen: 'ノートを開く',
+    exNoteUnlink: 'ノートのつながりを外す', exNoteMissing: '{name}（見つかりません）', exNotePickPh: 'つなぐノートを探す…',
+    exNoteHint: 'つなぐと、クリックしたときにそのノートが開きます。編集は右クリックメニューにあります。',
+    helpTodo: ['---', 'exam:', '  - 2027-04-22 13:00 中間試験 [[統計学 中間試験]]', 'due:', '  - 2027-04-10 3章レポート ✓', 'short: 統計', '---'],
+    helpTodoNote: 'exam: は試験、due: は課題です。試験/課題タブや授業ページで追加するとここに書かれます。行末に [[ノート]] と書くと、クリックしたときにそのノートが開きます。終えたものは行末に ✓ が付きます。short: は狭い欄で使う短い名前です。ノートに ```class-timetable ブロックを置き view: assignments と書くと学期全体の試験と課題が見られます（course: 名前 で一つの授業だけ）。',
+  },
+};
+for (const code of Object.keys(I18N_320)) Object.assign(I18N[code], I18N_320[code]);
+
 
 
 
@@ -2359,6 +2401,12 @@ function courseOpenOn(course, date) {
   return true;
 }
 
+// 학기 시작일보다 앞선 날인가 (#12). 시작일을 안 정했으면 늘 아니다.
+function beforeSemester(settings, date) {
+  const start = parseYmd(settings && settings.semesterStart);
+  return !!start && dayDiff(date, start) < 0;
+}
+
 // 두 수업의 기간이 하루라도 겹치는가 (기간이 없으면 학기 내내)
 function rangesMeet(a, b) {
   if (a.until && b.from && dayDiff(a.until, b.from) < 0) return false;
@@ -2366,9 +2414,10 @@ function rangesMeet(a, b) {
   return true;
 }
 
-// 그 날짜에 이 시간이 실제로 열리는가: 학기가 끝났거나, 수업 기간 밖이거나, 격주가 아닌 주면 아니다
+// 그 날짜에 이 시간이 실제로 열리는가: 학기 시작 전이거나 끝난 뒤, 수업 기간 밖, 격주가 아닌 주면 아니다
 function slotRuns(settings, slot, date, course) {
   if (slot.date) return ymd(date) === slot.date;
+  if (beforeSemester(settings, date)) return false;
   const end = parseYmd(settings && settings.semesterEnd);
   if (end && dayDiff(date, end) > 0) return false;
   if (!courseOpenOn(course, date)) return false;
@@ -2437,8 +2486,28 @@ function normCancelled(v) {
  * 한 줄에 하나:  2026-10-22 13:00-15:00 중간고사
  * 날짜만 있어도 되고, 시각과 이름은 있으면 읽는다.
  * 끝낸 것은 줄 끝에 ✓:      2026-10-15 과제 1 ✓
+ * 노트를 이으려면 줄 끝에:    2026-10-22 중간고사 [[통계학 중간고사]]   (#13)
  */
 const DONE_MARK = /\s*[✓✔]\s*$/;
+const NOTE_LINK = /\s*\[\[([^[\]]+)\]\]\s*$/;
+
+// [[경로#제목|보일 이름]] 을 나눈다
+function splitLink(link) {
+  const s = String(link || '');
+  const bar = s.indexOf('|');
+  const target = (bar === -1 ? s : s.slice(0, bar)).trim();
+  const hash = target.indexOf('#');
+  const path = (hash === -1 ? target : target.slice(0, hash)).trim();
+  const alias = bar === -1 ? '' : s.slice(bar + 1).trim();
+  return { target, path, sub: hash === -1 ? '' : target.slice(hash), name: alias || path.split('/').pop().replace(/\.md$/i, '') };
+}
+
+// 링크에 적힌 길이 이 파일을 가리키는가. 옵시디언처럼 이름만 적거나 길의 뒷부분만 적어도 된다.
+function linkFits(linkPath, filePath) {
+  const a = String(linkPath || '').replace(/^\/+/, '').replace(/\.md$/i, '').toLowerCase();
+  const b = String(filePath || '').replace(/\.md$/i, '').toLowerCase();
+  return !!a && (a === b || b.endsWith('/' + a));
+}
 
 function parseDeadline(raw) {
   if (raw == null || raw === '') return null;
@@ -2446,7 +2515,7 @@ function parseDeadline(raw) {
     if (isNaN(raw.getTime())) return null;
     // YAML 이 날짜로 읽어 준 값은 UTC 자정이다
     const date = raw.getUTCFullYear() + '-' + pad2(raw.getUTCMonth() + 1) + '-' + pad2(raw.getUTCDate());
-    return { date, time: null, end: null, title: '', done: false };
+    return { date, time: null, end: null, title: '', link: '', done: false };
   }
   let s = String(raw).trim();
   const done = DONE_MARK.test(s);
@@ -2457,11 +2526,14 @@ function parseDeadline(raw) {
   if (!d) return null;
   const time = m[2] ? parseTime(m[2]) : null;
   const end = m[3] ? parseTime(m[3]) : null;
+  const text = (m[4] || '').trim();
+  const link = NOTE_LINK.exec(text);
   return {
     date: ymd(d),
     time,
     end: time != null && end != null && end > time ? end : null,
-    title: (m[4] || '').trim(),
+    title: link ? text.slice(0, link.index).trim() : text,
+    link: link ? link[1].trim() : '',
     done,
   };
 }
@@ -2470,12 +2542,19 @@ function formatDeadline(d) {
   let out = d.date;
   if (d.time != null) out += ' ' + hhmm(d.time) + (d.end != null ? '-' + hhmm(d.end) : '');
   if (d.title) out += ' ' + d.title;
+  if (d.link) out += ' [[' + d.link + ']]';
   return d.done ? out + ' ✓' : out;
 }
 
 // 시험·과제 하나를 가리키는 이름. 끌어 정한 순서를 기억할 때 쓴다 (완료 표시가 바뀌어도 같다).
 function deadlineId(kind, d) {
-  return [kind, d.date, d.time == null ? '' : d.time, d.title || ''].join('|');
+  return [kind, d.date, d.time == null ? '' : d.time, d.title || (d.link ? splitLink(d.link).name : '')].join('|');
+}
+
+// 수업 노트의 이 줄이 그 시험·과제인가. 노트만 적고 제목은 비운 줄끼리는 링크로 가른다.
+function sameDeadline(raw, dl) {
+  const d = parseDeadline(raw);
+  return !!d && d.date === dl.date && d.time === dl.time && d.title === dl.rawTitle && (d.title !== '' || d.link === dl.link);
 }
 
 // 줄 하나의 완료 표시만 바꾼다. 사람이 쓴 모양은 되도록 그대로 둔다.
@@ -2961,12 +3040,13 @@ function buildItems(courses, plans) {
 // 격주 수업은 맞는 주에만, 일회성 일정은 그 날짜가 든 주에만, 학기가 끝난 뒤의 수업은 없다.
 // 휴강은 빼지 않고 표시만 한다 — 원래 그 자리에 수업이 있다는 것은 보여야 한다.
 // 수업 없는 날(설정)도 휴강과 같이 그리되, 이름을 붙인다.
-function buildWeek(settings, courses, plans, monday) {
+// 학기 시작 전의 수업도 없다. 다만 시간표를 고치는 중(all)에는 그린다 — 학기 전에 미리 짜 두는 사람이 많다.
+function buildWeek(settings, courses, plans, monday, all) {
   const dates = weekDates(monday);
   const byDay = [[], [], [], [], [], [], []];
   const end = parseYmd(settings && settings.semesterEnd);
   const holidays = dates.map((date) => holidayOf(settings, date));
-  let ended = false;
+  let ended = false, early = false;
 
   for (const c of courses) {
     for (const s of c.slots) {
@@ -2974,6 +3054,7 @@ function buildWeek(settings, courses, plans, monday) {
       if (s.date) {
         if (ymd(date) !== s.date) continue;   // 날짜로 적은 시간은 그 날짜가 든 주에만
       } else {
+        if (!all && beforeSemester(settings, date)) { early = true; continue; }
         if (end && dayDiff(date, end) > 0) { ended = true; continue; }
         if (s.parity && s.parity !== weekParity(settings, date)) continue;
         if (!courseOpenOn(c, date)) continue;   // 수업 기간 밖 — 학기가 끝난 것은 아니다
@@ -2998,7 +3079,7 @@ function buildWeek(settings, courses, plans, monday) {
     });
   }
   markConflicts(byDay);
-  return { byDay, dates, holidays, monday: dates[0], ended };
+  return { byDay, dates, holidays, monday: dates[0], ended, early };
 }
 
 /* ────────────────────────────── 플러그인 ────────────────────────────── */
@@ -3065,6 +3146,7 @@ class ClassTimetablePlugin extends Plugin {
     const refresh = debounce(() => this.refreshAll(), 400, true);
     this.registerEvent(this.app.metadataCache.on('changed', refresh));
     this.registerEvent(this.app.vault.on('rename', (item, oldPath) => this.followRename(item, oldPath)));
+    this.registerEvent(this.app.vault.on('rename', (item, oldPath) => this.followLinkedNote(item, oldPath)));
     this.registerEvent(this.app.vault.on('rename', refresh));
     this.registerEvent(this.app.vault.on('delete', refresh));
     this.registerEvent(this.app.vault.on('create', refresh));
@@ -3731,7 +3813,7 @@ class ClassTimetablePlugin extends Plugin {
   /* ── 시험 · 과제 ──
    *
    * 3.0 부터 한 군데에서만 읽는다: 수업 노트의 exam: · due: 목록. "2026-10-22 13:00 중간고사" 처럼 한 줄에 하나.
-   * 시험·과제는 일정일 뿐 어떤 노트와도 잇지 않는다 (과제 노트·노트 속 체크박스는 읽지 않는다).
+   * 줄 끝의 [[노트]] 는 그 시험·과제의 노트다 (3.2, #13). 과제 노트의 속성이나 노트 속 체크박스는 읽지 않는다.
    * 끝낸 것(줄 끝 ✓)도 읽어 둔다. 그 날짜 칸에는 줄 그어 남고, 다가오는 목록에서만 빠진다.
    */
   collectDeadlines(courses) {
@@ -3744,7 +3826,8 @@ class ClassTimetablePlugin extends Plugin {
         id: deadlineId(kind, d),
         date: d.date, time: d.time, end: d.end,
         rawTitle: d.title,
-        title: d.title || t(kind === 'exam' ? 'examKind' : 'dueKind'),
+        link: d.link,
+        title: d.title || (d.link ? splitLink(d.link).name : t(kind === 'exam' ? 'examKind' : 'dueKind')),
         done: d.done,
       });
     };
@@ -3790,14 +3873,95 @@ class ClassTimetablePlugin extends Plugin {
     this.refreshAll();
   }
 
+  /* ── 시험·과제의 노트 (#13) ── */
+
+  // 이어 둔 노트 파일. 안 이었거나 못 찾으면 null.
+  deadlineNote(dl) {
+    if (!dl || !dl.link) return null;
+    const f = this.app.metadataCache.getFirstLinkpathDest(splitLink(dl.link).path, dl.file ? dl.file.path : '');
+    return f instanceof TFile ? f : null;
+  }
+
+  async openDeadlineNote(dl, newTab) {
+    const file = this.deadlineNote(dl);
+    if (!file) return;
+    const { target, sub } = splitLink(dl.link);
+    if (sub) await this.app.workspace.openLinkText(target, dl.file.path, newTab ? 'tab' : false);
+    else await this.openNote(file, newTab);
+  }
+
+  // 수업 노트에 적을 링크 글자. 이름이 겹치면 옵시디언이 길까지 적어 준다.
+  linkTo(file, course) {
+    return this.app.metadataCache.fileToLinktext(file, course.file.path, true);
+  }
+
+  // 시험·과제의 새 노트를 필기 노트와 같은 폴더에 만든다. 같은 이름이 있으면 그것을 쓴다.
+  // 이름에 수업 이름을 넣는다 — "중간고사" 만으로는 수업마다 겹친다.
+  async createDeadlineNote(course, entry) {
+    const folder = this.notesFolder(course);
+    if (!folder) { new Notice(t('notesUnset')); return null; }
+    const base = course.baseName || course.name;
+    const safe = (base + ' ' + (entry.title || entry.date)).replace(/[\\/:*?"<>|#^[\]]/g, '').replace(/\s+/g, ' ').trim();
+    const path = normalizePath((folder.path === '/' ? '' : folder.path + '/') + safe + '.md');
+    const old = this.app.vault.getAbstractFileByPath(path);
+    if (old instanceof TFile) return old;
+    try {
+      const file = await this.app.vault.create(path, '');
+      await this.app.fileManager.processFrontMatter(file, (fm) => { fm.course = course.name; fm.date = entry.date; });
+      return file;
+    } catch (e) {
+      failNotice('errNote', { name: safe }, e);
+      return null;
+    }
+  }
+
+  // 양식에서 고른 것(note: { make } 또는 { link })을 줄에 적을 링크로 바꾼다
+  async resolveNoteChoice(course, entry, note) {
+    if (!note) return '';
+    if (!note.make) return note.link || '';
+    const file = await this.createDeadlineNote(course, entry);
+    return file ? this.linkTo(file, course) : '';
+  }
+
+  // 이어 둔 노트의 이름이나 자리가 바뀌면 줄의 링크도 고친다.
+  // 옵시디언은 속성 값 전체가 링크일 때만 따라 고치는데, 이 줄에는 날짜와 제목이 같이 있다.
+  async followLinkedNote(item, oldPath) {
+    if (!(item instanceof TFile) || !oldPath || oldPath === item.path) return;
+    const fix = (raw) => {
+      const d = parseDeadline(raw);
+      if (typeof raw !== 'string' || !d || !d.link) return raw;
+      const { path } = splitLink(d.link);
+      return linkFits(path, oldPath) && !linkFits(path, item.path) ? path : raw;
+    };
+    for (const c of this.getCourses().courses) {
+      const hits = c.examRaw.concat(c.dueRaw).filter((x) => fix(x) !== x);
+      if (!c.file || !hits.length) continue;
+      // 같은 이름의 다른 노트를 가리키던 링크면 그대로 둔다
+      const other = this.app.metadataCache.getFirstLinkpathDest(fix(hits[0]), c.file.path);
+      if (other instanceof TFile && other !== item) continue;
+      const to = this.linkTo(item, c);
+      try {
+        await this.app.fileManager.processFrontMatter(c.file, (fm) => {
+          for (const k of ['exam', 'exams', 'due']) {
+            if (fm[k] == null) continue;
+            const next = listOf(fm[k]).map((raw) => {
+              const from = fix(raw);
+              if (from === raw) return raw;
+              const at = raw.lastIndexOf('[[') + 2;
+              return raw.slice(0, at) + raw.slice(at).replace(from, () => to);
+            });
+            fm[k] = Array.isArray(fm[k]) ? next : next[0];
+          }
+        });
+      } catch (e) { failNotice('errSaveCourse', {}, e); }
+    }
+  }
+
   // 끝냈다고 적거나 되돌린다. 수업 노트의 줄이면 줄 끝 ✓, 과제 노트면 done: true.
   // 지우지 않으므로 무엇을 언제 냈는지가 남는다.
   async setDeadlineDone(dl, done) {
     if (!dl || !dl.file) return;
-    const same = (x) => {
-      const d = parseDeadline(x);
-      return !!d && d.date === dl.date && d.time === dl.time && d.title === dl.rawTitle;
-    };
+    const same = (x) => sameDeadline(x, dl);
     if (dl.own) {
       const key = dl.kind === 'exam' ? 'exam' : 'due';
       const next = (dl.kind === 'exam' ? dl.course.examRaw : dl.course.dueRaw).slice();
@@ -3833,10 +3997,7 @@ class ClassTimetablePlugin extends Plugin {
         if (!dl.own) { fm.done = true; return; }
         const name = dl.kind === 'exam' ? (fm.exam != null ? 'exam' : 'exams') : 'due';
         const list = listOf(fm[name]).slice();
-        const i = list.findIndex((x) => {
-          const d = parseDeadline(x);
-          return !!d && d.date === dl.date && d.time === dl.time && d.title === dl.rawTitle;
-        });
+        const i = list.findIndex((x) => sameDeadline(x, dl));
         if (i === -1) return;
         list.splice(i, 1);
         if (list.length) fm[name] = list; else delete fm[name];
@@ -3855,6 +4016,7 @@ class ClassTimetablePlugin extends Plugin {
       time: next.time !== undefined ? next.time : dl.time,
       end: next.end !== undefined ? next.end : dl.end,
       title: next.title != null ? String(next.title).replace(/\s+/g, ' ').trim() : dl.rawTitle,
+      link: next.link !== undefined ? next.link : dl.link,
       done: dl.done,
     };
     if (kind !== 'exam') { entry.time = null; entry.end = null; }
@@ -3866,10 +4028,7 @@ class ClassTimetablePlugin extends Plugin {
       await this.addDeadline(course, kind, entry);
     } else {
       const line = formatDeadline(entry);
-      const same = (x) => {
-        const d = parseDeadline(x);
-        return !!d && d.date === dl.date && d.time === dl.time && d.title === dl.rawTitle;
-      };
+      const same = (x) => sameDeadline(x, dl);
       const key = kind === 'exam' ? 'exam' : 'due';
       const list = (kind === 'exam' ? course.examRaw : course.dueRaw).slice();
       const i = list.findIndex(same);
@@ -4041,6 +4200,33 @@ class ClassTimetablePlugin extends Plugin {
     return raw.replace(/[\\/:*?"<>|#^[\]]/g, '').trim().replace(/\.md$/i, '');
   }
 
+  // 이름에 그 날짜가 든 노트가 정말 이 수업의 필기인가 (#14).
+  // 여러 수업이 한 폴더를 같이 쓰거나 폴더가 볼트 전체이면 다른 수업의 노트나 일일 노트가 섞여 있다.
+  isNoteOf(course, slot, date, file, folder, others) {
+    const cache = this.app.metadataCache.getFileCache(file);
+    const fm = (cache && cache.frontmatter) || {};
+    if (fm.schedule != null) return false;   // 수업 노트 자체는 필기가 아니다
+    const low = (v) => String(v == null ? '' : v).trim().toLowerCase();
+    const names = (c) => [c.name, c.baseName].map(low).filter(Boolean);
+    const name = low(file.basename || file.name.replace(/\.md$/i, ''));
+    // 하루에 두 번 있는 수업의 다른 시간 것
+    for (const s of course.slots) {
+      if (slot && s !== slot && s.day === slot.day && low(this.noteNameFor(course, s, date)) === name
+        && name !== low(this.noteNameFor(course, slot, date))) return false;
+    }
+    // 시험·과제에 이어 둔 노트
+    if (course.examRaw.concat(course.dueRaw).some((raw) => {
+      const d = parseDeadline(raw);
+      return !!d && !!d.link && linkFits(splitLink(d.link).path, file.path);
+    })) return false;
+
+    if (!others.length && folder.path !== '/') return true;
+    const said = fm.course != null ? low(String(listOf(fm.course)[0]).replace(NOTE_LINK, (m, x) => splitLink(x).name)) : '';
+    if (said && names(course).includes(said)) return true;
+    if (said && others.some((c) => names(c).includes(said))) return false;
+    return names(course).some((n) => name.includes(n));
+  }
+
   // 그 날의 필기 노트 파일. 없으면 null.
   noteFileOn(course, slot, date) {
     const folder = this.notesFolder(course);
@@ -4049,8 +4235,16 @@ class ClassTimetablePlugin extends Plugin {
     const f = this.app.vault.getAbstractFileByPath(normalizePath((folder.path === '/' ? '' : folder.path + '/') + name + '.md'));
     if (f instanceof TFile) return f;
     const key = ymd(date);
+    let others = null;   // 이 폴더를 같이 쓰는 다른 수업. 날짜가 맞는 노트가 나왔을 때만 센다.
     for (const x of this.markdownFiles(folder).slice(0, 1500)) {
-      if (datesInName(x.basename || x.name).includes(key)) return x;
+      if (!datesInName(x.basename || x.name).includes(key)) continue;
+      if (!others) {
+        others = this.getCourses().courses.filter((c) => {
+          const f = c.key !== course.key && this.notesFolder(c);
+          return !!f && (f.path === folder.path || folder.path === '/' || f.path.startsWith(folder.path + '/'));
+        });
+      }
+      if (this.isNoteOf(course, slot, date, x, folder, others)) return x;
     }
     return null;
   }
@@ -4403,6 +4597,13 @@ class ClassTimetablePlugin extends Plugin {
     const folder = this.notesFolder(course);
     if (!folder) { new Notice(t('notesUnset')); return null; }
 
+    // 템플릿을 콕 집어 고른 것이 아니면, 그 날의 노트가 이미 있는지 먼저 본다 (#14).
+    // 다른 도구(QuickAdd · Templater)로 만들어 이름이 달라도 날짜로 알아본다.
+    if (!templateId) {
+      const have = this.noteFileOn(course, slot, date instanceof Date ? date : new Date());
+      if (have) { await this.openNote(have, false); return have; }
+    }
+
     const tpl = templateId ? this.template(templateId) : this.courseTemplate(course);
     if (!tpl) return null;
 
@@ -4672,8 +4873,9 @@ function renderTimetableNow(plugin, containerEl, opts) {
   const todayOnly = false;
   const offset = tab === 'week' ? (nav.weekOffset || 0) : 0;
   const thisMonday = mondayOf(new Date());
-  const thisWeek = buildWeek(settings, courses, plans, thisMonday);
-  const week = offset ? buildWeek(settings, courses, plans, addDays(thisMonday, offset * 7)) : thisWeek;
+  const editing = mode !== 'view';
+  const thisWeek = buildWeek(settings, courses, plans, thisMonday, editing);
+  const week = offset ? buildWeek(settings, courses, plans, addDays(thisMonday, offset * 7), editing) : thisWeek;
   const byDay = week.byDay;
 
   // 오늘부터 d 일 뒤에 실제로 있는 것들. 휴강은 없는 것으로 친다. 주를 넘어가면 다음 주를 짓는다.
@@ -4777,8 +4979,9 @@ function renderTimetableNow(plugin, containerEl, opts) {
   }
 
   /* ── 주 넘기기 ── */
+  let goWeek = null;
   {
-    const go = (delta) => {
+    const go = goWeek = (delta) => {
       nav.weekOffset = delta === 0 ? 0 : offset + delta;
       nav.navAt = Date.now();
       if (plugin.ui && !embed) plugin.ui.anim = delta === 0 ? 'week-back' : (delta > 0 ? 'week-next' : 'week-prev');
@@ -4821,6 +5024,10 @@ function renderTimetableNow(plugin, containerEl, opts) {
   if (week.ended) {
     const end = parseYmd(settings.semesterEnd);
     containerEl.createDiv({ cls: 'ctt-notice', text: t('semesterOver', { date: end ? ymd(end) : '' }) });
+  }
+  if (week.early && beforeSemester(settings, week.dates[6])) {
+    const start = parseYmd(settings.semesterStart);
+    renderNotYet(containerEl, start, () => goWeek(Math.round(dayDiff(mondayOf(start), week.monday) / 7)));
   }
 
   /* ── 요일 · 시간 범위 ──
@@ -4967,6 +5174,15 @@ function renderTimetableNow(plugin, containerEl, opts) {
   }
 }
 
+// 학기 시작 전이라 비어 있다는 것을 알리고, 첫 주로 데려간다. 빈 격자만 보이면 시간표가 사라진 줄 안다.
+function renderNotYet(parent, start, onGo) {
+  const box = parent.createDiv({ cls: 'ctt-notice is-early' });
+  box.createSpan({ text: t('semesterNotYet', { date: ymd(start) }) });
+  if (!onGo) return;
+  const b = box.createEl('button', { cls: 'ctt-weekback', text: t('semesterGoStart') });
+  b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); onGo(); };
+}
+
 function renderNoTimeRow(plugin, parent, list, mode) {
   const row = parent.createDiv({ cls: 'ctt-notime' });
   row.createSpan({ cls: 'ctt-notime-label', text: t('noSetTime') });
@@ -5017,16 +5233,31 @@ function upcomingHorizon(settings) {
 /* ── 시험 · 마감 ── */
 
 function deadlineTip(dl) {
-  return [t(dl.kind === 'exam' ? 'examKind' : 'dueKind') + ' · ' + dl.course.name, dl.title, deadlineWhen(dl)].join('\n');
+  const lines = [t(dl.kind === 'exam' ? 'examKind' : 'dueKind') + ' · ' + dl.course.name, dl.title, deadlineWhen(dl)];
+  if (dl.link) lines.push(t('exNote') + ' · ' + splitLink(dl.link).name);
+  return lines.join('\n');
 }
 
-// 3.0: 시험·과제는 일정일 뿐 노트와 잇지 않는다. 우클릭은 끝냄 · 고치기 · 지우기.
+// 우클릭은 (노트 열기 ·) 끝냄 · 고치기 · 노트 잇기 · 지우기.
 function deadlineMenu(plugin, dl) {
   const menu = new Menu();
+  if (plugin.deadlineNote(dl)) {
+    menu.addItem((i) => i.setTitle(t('exNoteOpen')).setIcon('file-text')
+      .onClick(() => plugin.openDeadlineNote(dl, false)));
+  }
   menu.addItem((i) => i.setTitle(t(dl.done ? 'deadlineUndone' : 'deadlineDone')).setIcon(dl.done ? 'rotate-ccw' : 'check')
     .onClick(() => plugin.setDeadlineDone(dl, !dl.done)));
   menu.addItem((i) => i.setTitle(t('exEdit')).setIcon('pencil')
     .onClick(() => new DeadlineModal(plugin, { dl }).open()));
+  menu.addSeparator();
+  const setNote = async (note) => plugin.updateDeadline(dl, { link: await plugin.resolveNoteChoice(dl.course, { title: dl.rawTitle, date: dl.date }, note) });
+  if (dl.link) {
+    menu.addItem((i) => i.setTitle(t('exNoteUnlink')).setIcon('unlink').onClick(() => setNote(null)));
+  } else {
+    menu.addItem((i) => i.setTitle(t('exNoteNew')).setIcon('file-plus').onClick(() => setNote({ make: true })));
+    menu.addItem((i) => i.setTitle(t('exNotePick')).setIcon('link')
+      .onClick(() => pickNote(plugin, dl.course, (link) => setNote({ link }))));
+  }
   menu.addSeparator();
   menu.addItem((i) => i.setTitle(t('deadlineRemove')).setIcon('trash')
     .onClick(() => new ConfirmModal(plugin.app, {
@@ -5038,7 +5269,55 @@ function deadlineMenu(plugin, dl) {
   return menu;
 }
 
-// 누르면 고치는 창, 우클릭하면 메뉴. 칩과 목록 줄이 같은 규칙을 쓴다.
+// 이을 노트를 고른다. 그 수업 폴더의 노트가 위에 온다.
+function pickNote(plugin, course, onPick) {
+  new FilePickModal(plugin, {
+    notesOnly: true,
+    placeholder: t('exNotePickPh'),
+    prefer: (course ? course.spaces || [] : []).map((f) => f.path),
+    onPick: (path) => {
+      const f = plugin.app.vault.getAbstractFileByPath(path);
+      if (f instanceof TFile) onPick(course ? plugin.linkTo(f, course) : f.path.replace(/\.md$/i, ''));
+    },
+  }).open();
+}
+
+// 시험·과제 양식의 노트 칸: 지금 고른 것을 보여 주는 버튼 하나. 누르면 없음 · 새로 만들기 · 있는 것 연결.
+// st.note 는 null(없음) · { make: true } · { link }.
+function noteChoice(plugin, parent, st, getCourse, onChange) {
+  const b = parent.createEl('button', { cls: 'ctt-notepick' });
+  icon(b.createSpan({ cls: 'ctt-notepick-icon' }), 'file-text', '·');
+  const label = b.createSpan({ cls: 'ctt-notepick-name' });
+  const paint = () => {
+    const n = st.note;
+    let text = t('exNoteNone');
+    if (n && n.make) text = t('exNoteNew');
+    else if (n && n.link) {
+      const c = getCourse();
+      const { path, name } = splitLink(n.link);
+      const found = plugin.app.metadataCache.getFirstLinkpathDest(path, c && c.file ? c.file.path : '');
+      text = found ? name : t('exNoteMissing', { name });
+    }
+    label.setText(text);
+    b.setAttr('aria-label', t('exNote') + ' · ' + text);
+    b.toggleClass('is-set', !!n);
+  };
+  const set = (n) => { st.note = n; paint(); if (onChange) onChange(); };
+  b.onmousedown = (e) => e.preventDefault();   // 적던 제목 칸의 초점을 빼앗지 않는다
+  b.onclick = (e) => {
+    e.preventDefault();
+    const menu = new Menu();
+    menu.addItem((i) => i.setTitle(t('exNoteNone')).setIcon('x').onClick(() => set(null)));
+    menu.addItem((i) => i.setTitle(t('exNoteNew')).setIcon('file-plus').onClick(() => set({ make: true })));
+    menu.addItem((i) => i.setTitle(t('exNotePick')).setIcon('link')
+      .onClick(() => pickNote(plugin, getCourse(), (link) => set({ link }))));
+    menu.showAtMouseEvent(e);
+  };
+  paint();
+  return b;
+}
+
+// 노트를 이어 두었으면 그 노트를 열고, 아니면 고치는 창. 우클릭하면 메뉴. 칩과 목록 줄이 같은 규칙을 쓴다.
 function bindDeadline(plugin, el, dl) {
   el.setAttr('title', deadlineTip(dl));
   el.setAttr('aria-label', deadlineTip(dl));
@@ -5046,7 +5325,8 @@ function bindDeadline(plugin, el, dl) {
   el.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    new DeadlineModal(plugin, { dl }).open();
+    if (plugin.deadlineNote(dl)) plugin.openDeadlineNote(dl, e.ctrlKey || e.metaKey);
+    else new DeadlineModal(plugin, { dl }).open();
   });
   el.addEventListener('contextmenu', (e) => {
     e.preventDefault();
@@ -5177,7 +5457,7 @@ function renderTabs(plugin, parent, tab, badge, animate) {
   const labels = { today: t('tabToday'), week: t('tabWeek'), todo: t('tabTodo') };
   const icons = { today: 'sun', week: 'calendar-days', todo: 'calendar-check' };
   for (const id of TABS) {
-    const b = wrap.createEl('button', { cls: 'ctt-tab' + (id === tab ? ' is-active' : '') });
+    const b = wrap.createEl('button', { cls: 'ctt-tab' + (id === tab ? ' is-active' : '') + (id === 'todo' && badge ? ' has-badge' : '') });
     b.setAttr('role', 'tab');
     b.setAttr('aria-selected', id === tab ? 'true' : 'false');
     icon(b.createSpan({ cls: 'ctt-tab-icon' }), icons[id], '');
@@ -5191,10 +5471,12 @@ function renderTabs(plugin, parent, tab, badge, animate) {
   const prev = plugin.ui ? TABS.indexOf(plugin.ui.lastTab) : -1;
   if (animate && prev >= 0 && prev !== idx) {
     pill.style.setProperty('--i', String(prev));
+    pill.toggleClass('is-wide', prev === TABS.length - 1);
     void pill.offsetWidth;              // 옛 자리에서 한 번 그려야 새 자리로 미끄러진다
     pill.addClass('is-moving');
   }
   pill.style.setProperty('--i', String(idx));
+  pill.toggleClass('is-wide', idx === TABS.length - 1);
   if (plugin.ui) plugin.ui.lastTab = tab;
 }
 
@@ -5306,6 +5588,14 @@ function renderAgenda(plugin, parent, o) {
   if (week.ended && !items.some((it) => it.kind === 'course')) {
     const end = parseYmd(settings.semesterEnd);
     body.createDiv({ cls: 'ctt-notice', text: t('semesterOver', { date: end ? ymd(end) : '' }) });
+  }
+  if (week.early && beforeSemester(settings, date)) {
+    const start = parseYmd(settings.semesterStart);
+    renderNotYet(body, start, o.embed ? null : () => {
+      plugin.nav.weekOffset = Math.round(dayDiff(mondayOf(start), mondayOf(today)) / 7);
+      plugin.nav.navAt = Date.now();
+      plugin.setTab('week');
+    });
   }
 
   const running = (it) => !it.cancelled && now >= it.slot.start && now < it.slot.end;
@@ -5740,7 +6030,7 @@ function renderExamInput(plugin, parent, o) {
   if (!ui.examDraft || ui.examDraft.ctx !== ctx) {
     const hit = plugin.classNow();
     ui.examDraft = {
-      ctx, open: false, kind: 'due', title: '', date: ymd(new Date()), time: '',
+      ctx, open: false, kind: 'due', title: '', date: ymd(new Date()), time: '', note: null,
       courseKey: o.course ? o.course.key : (hit && hit.gap < 0 ? hit.course.key : ''),
     };
   }
@@ -5791,6 +6081,8 @@ function renderExamInput(plugin, parent, o) {
   time.value = st.time;
   time.setAttr('aria-label', t('deadlineTime'));
   time.oninput = () => { st.time = time.value; };
+  // 고르는 창이 떠 있는 사이 목록이 다시 그려졌을 수 있다
+  noteChoice(plugin, fields, st, () => plugin.courseByKey(st.courseKey), () => plugin.refreshAll());
 
   const foot = form.createDiv({ cls: 'ctt-exadd-foot' });
   const cancel = foot.createEl('button', { cls: 'ctt-memo-btn', text: t('cancel') });
@@ -5800,7 +6092,7 @@ function renderExamInput(plugin, parent, o) {
   const openUp = () => { if (!st.open) { st.open = true; box.addClass('is-open'); } };
   title.addEventListener('focus', openUp);
   title.addEventListener('input', () => { st.title = title.value; openUp(); });
-  cancel.onclick = () => { st.open = false; st.title = ''; st.time = ''; releaseFocus(); plugin.refreshAll(); };
+  cancel.onclick = () => { st.open = false; st.title = ''; st.time = ''; st.note = null; releaseFocus(); plugin.refreshAll(); };
 
   const submit = async () => {
     const course = plugin.courseByKey(st.courseKey);
@@ -5817,11 +6109,15 @@ function renderExamInput(plugin, parent, o) {
     }
     const tt = String(st.title || '').replace(/\s+/g, ' ').trim();
     if (!tt) { title.focus(); return; }
-    // 이어서 같은 수업 · 같은 종류를 적기 쉽게 그것은 남기고, 제목과 시각만 비운다
+    // 이어서 같은 수업 · 같은 종류를 적기 쉽게 그것은 남기고, 제목과 시각, 노트만 비운다
+    const note = st.note, kind = st.kind;
     st.title = '';
     st.time = '';
+    st.note = null;
     releaseFocus();
-    await plugin.addDeadline(course, st.kind, { date: ymd(d), time: tm, end, title: tt });
+    const entry = { date: ymd(d), time: tm, end, title: tt };
+    entry.link = await plugin.resolveNoteChoice(course, entry, note);
+    await plugin.addDeadline(course, kind, entry);
   };
   add.onclick = submit;
   onKeys(title, { Enter: submit, Escape: () => cancel.onclick() });
@@ -5954,6 +6250,7 @@ function renderDeadlineRow(plugin, list, dl, o) {
   const title = main.createDiv({ cls: 'ctt-trow-text' });
   title.createSpan({ cls: 'ctt-trow-kind', text: t(dl.kind === 'exam' ? 'examKind' : 'dueKind') });
   title.createSpan({ text: dl.title });
+  if (dl.link) icon(title.createSpan({ cls: 'ctt-trow-note' }), 'file-text', '');
   const meta = main.createDiv({ cls: 'ctt-trow-meta' });
   if (!o.hideCourse) { meta.createSpan({ cls: 'ctt-trow-dot' }); meta.createSpan({ text: dl.course.name }); }
   const when = o.full ? deadlineWhen(dl) : (dl.time != null ? hhmm(dl.time) + (dl.end != null ? '–' + hhmm(dl.end) : '') : '');
@@ -6243,7 +6540,7 @@ function courseMenu(plugin, course, slot, date, cancelled, holiday) {
   const preferred = plugin.courseTemplate(course);
   if (preferred) {
     menu.addItem((i) => i.setTitle(isToday ? t('newNoteCreate') : t('newNoteFor', { date: dateLabel(when) })).setIcon('file-plus')
-      .onClick(() => plugin.createFromTemplate(course, slot, preferred.id, when)));
+      .onClick(() => plugin.createFromTemplate(course, slot, undefined, when)));
   }
   menu.addItem((i) => i.setTitle(t('openShelf')).setIcon('library')
     .onClick(() => plugin.openCourseView(course, false)));
@@ -7644,7 +7941,8 @@ class FilePickModal extends SuggestModal {
     this.prefer = opts.prefer || [];
     this.taken = opts.taken || new Set();
     this.onPick = opts.onPick;
-    this.setPlaceholder(t('shortcutAdd'));
+    this.notesOnly = !!opts.notesOnly;
+    this.setPlaceholder(opts.placeholder || t('shortcutAdd'));
   }
 
   allFiles() {
@@ -7652,7 +7950,7 @@ class FilePickModal extends SuggestModal {
     const walk = (f) => {
       for (const c of f.children) {
         if (c instanceof TFolder) walk(c);
-        else out.push(c);
+        else if (!this.notesOnly || /\.md$/i.test(c.name)) out.push(c);
       }
     };
     walk(this.app.vault.getRoot());
@@ -8164,12 +8462,14 @@ class CourseEditModal extends Modal {
     }
     rangeField.createDiv({ cls: 'ctt-field-hint', text: t('courseRangeHint') });
 
-    // 노트 템플릿 — 템플릿이 둘 이상일 때만 고를 것이 있다
-    const tpls = this.plugin.settings.templates || [];
-    if (tpls.length > 1 || this.template) {
-      const tplField = el.createDiv({ cls: 'ctt-field' });
+    // 노트 템플릿 — 하나뿐이어도 보인다. 숨겨 두면 수업마다 다르게 둘 수 있다는 것을 알 길이 없다 (#14)
+    const tplField = el.createDiv({ cls: 'ctt-field' });
+    const drawTemplates = () => {
+      const tpls = this.plugin.settings.templates || [];
+      tplField.empty();
       tplField.createDiv({ cls: 'ctt-field-label', text: t('courseTemplate') });
-      const sel = tplField.createEl('select', { cls: 'dropdown' });
+      const line = tplField.createDiv({ cls: 'ctt-tplline' });
+      const sel = line.createEl('select', { cls: 'dropdown' });
       const def = this.plugin.template(this.plugin.settings.defaultTemplate);
       const none = sel.createEl('option', { text: t('courseTemplateDefault', { name: def ? def.name : '' }) });
       none.value = '';
@@ -8183,8 +8483,10 @@ class CourseEditModal extends Modal {
       // 손으로 적은 이름이 지금 템플릿 목록에 없으면, 지우지 않고 그대로 보여 준다
       if (!matched) { const o = sel.createEl('option', { text: this.template }); o.value = this.template; o.selected = true; }
       sel.onchange = () => { this.template = sel.value; };
+      line.createEl('button', { text: t('editTemplates') }).onclick = () => new TemplateModal(this.plugin, drawTemplates).open();
       tplField.createDiv({ cls: 'ctt-field-hint', text: t('courseTemplateHint') });
-    }
+    };
+    drawTemplates();
 
     const buttons = el.createDiv({ cls: 'ctt-modal-buttons' });
     // 일정 모달과 같은 자리에 같은 모양으로. 우클릭 메뉴에만 있으면 찾기 어렵다.
@@ -8317,6 +8619,7 @@ class DeadlineModal extends Modal {
       title: dl ? dl.rawTitle || '' : '',
       date: dl ? dl.date : ymd(new Date()),
       time,
+      note: dl && dl.link ? { link: dl.link } : null,
     };
   }
 
@@ -8376,6 +8679,11 @@ class DeadlineModal extends Modal {
     time.oninput = () => { this.state.time = time.value; };
     saveOnEnter(time, () => this.trySave());
 
+    const noteField = el.createDiv({ cls: 'ctt-field' });
+    noteField.createDiv({ cls: 'ctt-field-label', text: t('exNote') });
+    noteChoice(this.plugin, noteField, this.state, () => this.plugin.courseByKey(this.courseKey));
+    noteField.createDiv({ cls: 'ctt-field-hint', text: t('exNoteHint') });
+
     const buttons = el.createDiv({ cls: 'ctt-modal-buttons' });
     buttons.createEl('button', { cls: 'mod-cta', text: t('save') }).onclick = () => this.trySave();
     buttons.createEl('button', { text: t('cancel') }).onclick = () => this.close();
@@ -8402,7 +8710,9 @@ class DeadlineModal extends Modal {
     // 줄바꿈이 들어가면 한 줄 표기가 깨진다
     const title = this.state.title.replace(/\s+/g, ' ').trim();
     this.close();
-    await this.plugin.updateDeadline(this.dl, { courseKey: this.courseKey, kind: this.state.kind, date: ymd(d), time, end, title });
+    const course = this.plugin.courseByKey(this.courseKey) || this.dl.course;
+    const link = await this.plugin.resolveNoteChoice(course, { title, date: ymd(d) }, this.state.note);
+    await this.plugin.updateDeadline(this.dl, { courseKey: this.courseKey, kind: this.state.kind, date: ymd(d), time, end, title, link });
   }
 
   onClose() { this.contentEl.empty(); }
@@ -8645,7 +8955,7 @@ class SemesterModal extends Modal {
 const PLACEHOLDERS = ['{{course}}', '{{title}}', '{{sub}}', '{{date}}', '{{date:MMDD}}', '{{dow}}', '{{time}}', '{{start}}', '{{end}}', '{{week}}', '{{folder}}'];
 
 class TemplateModal extends Modal {
-  constructor(plugin) { super(plugin.app); this.plugin = plugin; this.current = plugin.settings.defaultTemplate; }
+  constructor(plugin, onDone) { super(plugin.app); this.plugin = plugin; this.onDone = onDone; this.current = plugin.settings.defaultTemplate; }
 
   onOpen() {
     const { contentEl } = this;
@@ -8756,7 +9066,7 @@ class TemplateModal extends Modal {
     };
   }
 
-  onClose() { this.contentEl.empty(); this.plugin.refreshAll(); }
+  onClose() { this.contentEl.empty(); this.plugin.refreshAll(); if (this.onDone) this.onDone(); }
 }
 
 /* ────────────────────────────── 설정 ────────────────────────────── */
