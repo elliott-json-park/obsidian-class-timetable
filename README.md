@@ -43,7 +43,7 @@ Nothing is migrated or deleted. Old `todo:` and `checked:` lines stay in your no
 
 ![The shelf view for one course: its folders and notes, and beside them its exams and assignments and recent notes](docs/shelf.png)
 
-**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten, even one made by another tool: a note in the class's notes folder with the day's date in its name counts. Each class can use its own template: *Edit class* → *Note template*.
+**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten, even one made by another tool: a note in the class's notes folder with the day's date in its name counts. Each class can use its own template: *Edit class* → *Note template*. The body can also come from a note in your vault (*Edit templates* → *Use a note…*), so a Templater template you already keep works as is.
 
 **Every week is not the same week.** The arrows above the grid step through weeks; the label shows the dates and, once you set a semester start, the week number. Right-click a class to mark that one day as **cancelled**: it stays in place, struck through, and stops counting as your next class. A class that only meets every other week takes `odd` or `even`. Set a **semester start** and **end** and the classes are only drawn between them. List **days without classes** (holidays, exam weeks, reading weeks) and every class on those days is struck through at once.
 
@@ -292,7 +292,7 @@ cancelled:
 
 옮기거나 지우는 것은 없습니다. 노트에 있던 `todo:`와 `checked:` 줄은 그대로 남고, 플러그인이 더 읽지 않을 뿐입니다.
 
-**시험/과제에 노트 연결(3.2).** 추가하거나 고칠 때 새 노트를 만들거나 있는 노트를 고르면, 시간표에서 눌렀을 때 그 노트가 열립니다. 줄 끝에 `[[노트]]`를 직접 적어도 됩니다. 수업마다 다른 노트 템플릿은 **수업 고치기 → 노트 템플릿**에서 정합니다.
+**시험/과제에 노트 연결(3.2).** 추가하거나 고칠 때 새 노트를 만들거나 있는 노트를 고르면, 시간표에서 눌렀을 때 그 노트가 열립니다. 줄 끝에 `[[노트]]`를 직접 적어도 됩니다. 수업마다 다른 노트 템플릿은 **수업 고치기 → 노트 템플릿**에서 정합니다. 템플릿 본문은 볼트의 노트에서 가져올 수도 있습니다(3.3).
 
 처음 켜면 시간표가 오른쪽 사이드바에 열립니다. 먼저 둘러보고 싶다면 빈 시간표의 **예시 시간표 불러오기**를 누르세요. 다섯 과목짜리 예시가 `시간표 예시` 폴더에 만들어지고, 다 보면 **예시 시간표 지우기** 명령으로 한 번에 치울 수 있습니다.
 

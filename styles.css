@@ -1206,10 +1206,13 @@
   border-radius: 8px;
   padding: 4px 8px;
   font-size: var(--font-ui-smaller);
-  background: var(--background-primary);
+  /* background 로 줄여 쓰면 테마의 화살표 그림이 바둑판처럼 반복된다 */
+  background-color: var(--background-primary);
   color: var(--text-normal);
   border: 1px solid var(--background-modifier-border);
 }
+
+select.ctt-select.dropdown { padding-right: 1.8em; }
 
 .ctt-hourrow { display: flex; align-items: center; gap: 8px; }
 .ctt-hoursep { color: var(--text-faint); }
@@ -3270,3 +3273,4 @@
 .ctt-notepick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .ctt-tplline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctt-tpl-file { flex: 1 1 100%; word-break: break-all; font-size: var(--font-ui-smaller); }

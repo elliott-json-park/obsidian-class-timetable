@@ -594,6 +594,7 @@ const I18N_V10 = {
     tplName: '이름',
     tplFilename: '파일명',
     tplBody: '본문',
+    tplFromNote: '노트에서 가져오기…', tplFromNoteOther: '다른 노트 고르기…', tplFromNoteOff: '직접 적기', tplFromNoteHint: '새 노트를 만들 때마다 이 노트의 내용을 그대로 씁니다. {{course}} 같은 자리표시자는 채워집니다.', tplFromNoteMissing: '템플릿 노트를 찾을 수 없습니다: {path}',
     defaultTplName: '수업 필기',
   },
   en: {
@@ -608,6 +609,7 @@ const I18N_V10 = {
     tplName: 'Name',
     tplFilename: 'File name',
     tplBody: 'Body',
+    tplFromNote: 'Use a note…', tplFromNoteOther: 'Choose another note…', tplFromNoteOff: 'Write it here instead', tplFromNoteHint: 'Each new note copies this note as it is at that moment. Placeholders like {{course}} are filled in.', tplFromNoteMissing: 'Template note not found: {path}',
     defaultTplName: 'Class notes',
   },
   zh: {
@@ -622,6 +624,7 @@ const I18N_V10 = {
     tplName: '名称',
     tplFilename: '文件名',
     tplBody: '正文',
+    tplFromNote: '使用笔记…', tplFromNoteOther: '选择其他笔记…', tplFromNoteOff: '改为在此编写', tplFromNoteHint: '每次新建笔记时复制该笔记当时的内容。{{course}} 等占位符会被填入。', tplFromNoteMissing: '找不到模板笔记：{path}',
     defaultTplName: '课堂笔记',
   },
   ja: {
@@ -636,6 +639,7 @@ const I18N_V10 = {
     tplName: '名前',
     tplFilename: 'ファイル名',
     tplBody: '本文',
+    tplFromNote: 'ノートを使う…', tplFromNoteOther: '別のノートを選ぶ…', tplFromNoteOff: 'ここに書く', tplFromNoteHint: '新しいノートを作るたびに、このノートのその時点の内容をコピーします。{{course}} などの差し込みは埋まります。', tplFromNoteMissing: 'テンプレートのノートが見つかりません: {path}',
     defaultTplName: '授業ノート',
   },
 };
@@ -3147,6 +3151,7 @@ class ClassTimetablePlugin extends Plugin {
     this.registerEvent(this.app.metadataCache.on('changed', refresh));
     this.registerEvent(this.app.vault.on('rename', (item, oldPath) => this.followRename(item, oldPath)));
     this.registerEvent(this.app.vault.on('rename', (item, oldPath) => this.followLinkedNote(item, oldPath)));
+    this.registerEvent(this.app.vault.on('rename', (item, oldPath) => this.followTemplateNote(item, oldPath)));
     this.registerEvent(this.app.vault.on('rename', refresh));
     this.registerEvent(this.app.vault.on('delete', refresh));
     this.registerEvent(this.app.vault.on('create', refresh));
@@ -3923,6 +3928,20 @@ class ClassTimetablePlugin extends Plugin {
     return file ? this.linkTo(file, course) : '';
   }
 
+  // 템플릿으로 고른 노트를 옮기거나 이름을 바꾸면 따라간다. 폴더째 옮겨도 같다.
+  async followTemplateNote(item, oldPath) {
+    if (!oldPath) return;
+    let moved = false;
+    for (const tpl of this.settings.templates || []) {
+      if (!tpl.file) continue;
+      if (tpl.file === oldPath) tpl.file = item.path;
+      else if (item instanceof TFolder && tpl.file.startsWith(oldPath + '/')) tpl.file = item.path + tpl.file.slice(oldPath.length);
+      else continue;
+      moved = true;
+    }
+    if (moved) await this.saveSettings();
+  }
+
   // 이어 둔 노트의 이름이나 자리가 바뀌면 줄의 링크도 고친다.
   // 옵시디언은 속성 값 전체가 링크일 때만 따라 고치는데, 이 줄에는 날짜와 제목이 같이 있다.
   async followLinkedNote(item, oldPath) {
@@ -4615,7 +4634,14 @@ class ClassTimetablePlugin extends Plugin {
     let file = this.app.vault.getAbstractFileByPath(path);
     try {
       if (!file) {
-        file = await this.app.vault.create(path, applyTemplate(tpl.body, ctx));
+        // 노트를 템플릿으로 골랐으면 만들 때마다 그 노트를 읽는다 (#14). 없어졌으면 빈 노트를 만들지 않고 알린다.
+        let body = tpl.body;
+        if (tpl.file) {
+          const source = this.app.vault.getAbstractFileByPath(tpl.file);
+          if (!(source instanceof TFile)) { new Notice(t('tplFromNoteMissing', { path: tpl.file })); return null; }
+          body = await this.app.vault.cachedRead(source);
+        }
+        file = await this.app.vault.create(path, applyTemplate(body, ctx));
         // 3.0: 새 필기 노트의 frontmatter 에는 수업 이름과 날짜만 적는다. 이름은 템플릿이 정한 그대로.
         const day = ymd(date instanceof Date ? date : new Date());
         await this.app.fileManager.processFrontMatter(file, (fm) => {
@@ -9034,6 +9060,34 @@ class TemplateModal extends Modal {
 
     const bodyField = el.createDiv({ cls: 'ctt-field' });
     bodyField.createDiv({ cls: 'ctt-field-label', text: t('tplBody') });
+
+    // 본문은 여기에 적거나, 볼트의 노트 하나를 그대로 쓴다 (#14). 적어 둔 본문은 지우지 않는다.
+    const source = bodyField.createDiv({ cls: 'ctt-tplline' });
+    if (tpl.file) source.createSpan({ cls: 'ctt-tpl-file', text: tpl.file });
+    source.createEl('button', { text: t(tpl.file ? 'tplFromNoteOther' : 'tplFromNote') }).onclick = () => {
+      new FilePickModal(this.plugin, {
+        notesOnly: true,
+        placeholder: t('tplFromNote'),
+        onPick: async (path) => { tpl.file = path; await this.plugin.saveSettings(); this.draw(); },
+      }).open();
+    };
+    if (tpl.file) {
+      source.createEl('button', { text: t('tplFromNoteOff') }).onclick = async () => {
+        delete tpl.file;
+        await this.plugin.saveSettings();
+        this.draw();
+      };
+      const found = this.app.vault.getAbstractFileByPath(tpl.file) instanceof TFile;
+      bodyField.createDiv({ cls: 'ctt-field-hint', text: found ? t('tplFromNoteHint') : t('tplFromNoteMissing', { path: tpl.file }) });
+    } else {
+      this.drawBody(el, bodyField, tpl);
+    }
+
+    el.createDiv({ cls: 'ctt-modal-buttons' })
+      .createEl('button', { cls: 'mod-cta', text: t('close') }).onclick = () => this.close();
+  }
+
+  drawBody(el, bodyField, tpl) {
     const ta = bodyField.createEl('textarea', { cls: 'ctt-tpl-body' });
     ta.value = tpl.body || '';
     ta.rows = 10;
@@ -9051,9 +9105,6 @@ class TemplateModal extends Modal {
         ta.selectionStart = ta.selectionEnd = pos + token.length;
       };
     }
-
-    el.createDiv({ cls: 'ctt-modal-buttons' })
-      .createEl('button', { cls: 'mod-cta', text: t('close') }).onclick = () => this.close();
   }
 
   sampleContext() {
