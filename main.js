@@ -2894,6 +2894,11 @@ function hashKey(s) {
   return h.toString(36);
 }
 
+// 템플릿이 자기 frontmatter 로 시작하는지.
+function hasFrontmatter(text) {
+  return /^\uFEFF?---[ \t]*\r?\n(?:[\s\S]*?\r?\n)?---[ \t]*(?:\r?\n|$)/.test(String(text || ''));
+}
+
 function applyTemplate(text, ctx) {
   return String(text || '').replace(/\{\{([^}]+)\}\}/g, (whole, key) => {
     const k = String(key).trim();
@@ -2902,6 +2907,7 @@ function applyTemplate(text, ctx) {
     switch (k) {
       case 'course': return ctx.course;
       case 'title': return ctx.title != null ? ctx.title : ctx.course;
+      case 'short': return ctx.short != null ? ctx.short : '';
       case 'sub': return ctx.sub != null ? ctx.sub : '';
       case 'date': return formatDate(ctx.date, 'YYYY-MM-DD');
       case 'dow': return ctx.dow;
@@ -4576,6 +4582,7 @@ class ClassTimetablePlugin extends Plugin {
     return {
       course: course.baseName || course.name, // 표시 이름을 바꿔도 파일명 계열이 갈리지 않게 고정값을 쓴다
       title: course.name,
+      short: shortName(course), // 시간표 칸의 약칭. short: 를 안 적었으면 자동 약칭
       sub: (course.subtitle != null && course.subtitle !== '') ? course.subtitle : (slot ? slot.location : ''),
       date,
       dow: dayLabel((date.getDay() + 6) % 7), // 파일 이름은 보는 사람의 말로
@@ -4643,10 +4650,11 @@ class ClassTimetablePlugin extends Plugin {
         }
         file = await this.app.vault.create(path, applyTemplate(body, ctx));
         // 3.0: 새 필기 노트의 frontmatter 에는 수업 이름과 날짜만 적는다. 이름은 템플릿이 정한 그대로.
+        // 3.4: 템플릿에 자기 frontmatter 가 있으면 date 는 템플릿에 맡긴다. course 는 폴더를 같이 쓰는 수업을 가리는 데 써서 계속 적는다 (#14).
         const day = ymd(date instanceof Date ? date : new Date());
         await this.app.fileManager.processFrontMatter(file, (fm) => {
           if (fm.course == null) fm.course = course.name;
-          if (fm.date == null) fm.date = day;
+          if (fm.date == null && !hasFrontmatter(body)) fm.date = day;
         });
       }
     } catch (e) {
@@ -8978,7 +8986,7 @@ class SemesterModal extends Modal {
 
 /* ── 템플릿 ── */
 
-const PLACEHOLDERS = ['{{course}}', '{{title}}', '{{sub}}', '{{date}}', '{{date:MMDD}}', '{{dow}}', '{{time}}', '{{start}}', '{{end}}', '{{week}}', '{{folder}}'];
+const PLACEHOLDERS = ['{{course}}', '{{title}}', '{{short}}', '{{sub}}', '{{date}}', '{{date:MMDD}}', '{{dow}}', '{{time}}', '{{start}}', '{{end}}', '{{week}}', '{{folder}}'];
 
 class TemplateModal extends Modal {
   constructor(plugin, onDone) { super(plugin.app); this.plugin = plugin; this.onDone = onDone; this.current = plugin.settings.defaultTemplate; }
@@ -9112,7 +9120,7 @@ class TemplateModal extends Modal {
     const c = courses[0];
     if (c && c.slots.length) return this.plugin.templateContext(c, c.slots[0], this.plugin.notesFolder(c));
     return {
-      course: t('course'), title: t('course'), sub: '', date: new Date(), dow: dayLabel(todayIndex()),
+      course: t('course'), title: t('course'), short: t('course'), sub: '', date: new Date(), dow: dayLabel(todayIndex()),
       time: '10:30~11:50', start: '10:30', end: '11:50', room: '', week: '', folder: '',
     };
   }

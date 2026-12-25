@@ -23,7 +23,7 @@ Or install **Class Timetable** from Settings → Community plugins.
 3.0 is a smaller plugin. It does fewer things, and does them with less in the way.
 
 - **Today opens with a widget.** The class in progress, with a ring that fills as it goes and the time left, or the next class and how long until it starts (tomorrow's, once today is over). Click it for *Today's note* and *Open shelves*.
-- **Click a class, get today's note.** In the Today tab a class row opens that day's note, or creates it. A new note gets only `course:` and `date:` in its frontmatter; its name still comes from your template.
+- **Click a class, get today's note.** In the Today tab a class row opens that day's note, or creates it. A new note gets `course:` and `date:` in its frontmatter (only `course:` if your template has frontmatter of its own); its name still comes from your template.
 - **Memos.** A small pad at the bottom of Today for things that don't deserve a note: a title and a Markdown body, folded into one line until you open it. A memo written during a class is tagged with that class and the time. *Resolve* sends it to the trash, where you can restore it or delete it for good. Memos live in the plugin's `data.json`, not in your vault.
 - **An Exams tab instead of To-do** (called **Coursework** since 3.2). Every exam and assignment, grouped by class. Add one at the top (class, date, exam or assignment, title, and a time for exams), drag the handle to reorder, tick it when it's done. They show up as chips on the Week and Today tabs by themselves. Done items stay with a ✓ and drop off the list 7 days after their date.
 - **The Week tab says what matters.** Only the class in progress is highlighted; past classes are no longer greyed out. Free periods show their length, and the next exam within 7 days sits above the grid.
@@ -43,7 +43,7 @@ Nothing is migrated or deleted. Old `todo:` and `checked:` lines stay in your no
 
 ![The shelf view for one course: its folders and notes, and beside them its exams and assignments and recent notes](docs/shelf.png)
 
-**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten, even one made by another tool: a note in the class's notes folder with the day's date in its name counts. Each class can use its own template: *Edit class* → *Note template*. The body can also come from a note in your vault (*Edit templates* → *Use a note…*), so a Templater template you already keep works as is.
+**Start today's note in one step.** Click the class in the Today tab, press *Today's note* in the widget or on its shelves, right-click a class, or bind a hotkey to *Create today's note for the current class*. The file name and body come from a template you define (`{{course}}`, `{{short}}`, `{{date:MMDD}}`, `{{dow}}`, `{{week}}` …). If today's note already exists, it opens instead of being overwritten, even one made by another tool: a note in the class's notes folder with the day's date in its name counts. Each class can use its own template: *Edit class* → *Note template*. The body can also come from a note in your vault (*Edit templates* → *Use a note…*), so a Templater template you already keep works as is. `{{short}}` is the class's *Short name*, or the automatic abbreviation if you left it empty. A template with its own frontmatter decides its own properties: only `course:` is added, so write `date: {{date}}` there if you want the date.
 
 **Every week is not the same week.** The arrows above the grid step through weeks; the label shows the dates and, once you set a semester start, the week number. Right-click a class to mark that one day as **cancelled**: it stays in place, struck through, and stops counting as your next class. A class that only meets every other week takes `odd` or `even`. Set a **semester start** and **end** and the classes are only drawn between them. List **days without classes** (holidays, exam weeks, reading weeks) and every class on those days is struck through at once.
 
@@ -282,7 +282,7 @@ cancelled:
 **3.0에서 바뀐 것**
 
 - **오늘 탭 맨 위의 위젯.** 지금 듣는 수업(진행 링과 남은 시간)이나 다음 수업(오늘이 끝났으면 내일 수업)이 보입니다. 누르면 **오늘 노트**와 **책장 열기** 버튼이 나옵니다.
-- **수업을 누르면 그날 노트.** 오늘 탭에서 수업 줄을 누르면 그날 노트를 열거나 새로 만듭니다. 새 노트의 frontmatter에는 `course:`와 `date:`만 들어가고, 이름은 지금처럼 템플릿을 따릅니다.
+- **수업을 누르면 그날 노트.** 오늘 탭에서 수업 줄을 누르면 그날 노트를 열거나 새로 만듭니다. 새 노트의 frontmatter에는 `course:`와 `date:`가 들어가고(템플릿에 자체 frontmatter가 있으면 `course:`만), 이름은 지금처럼 템플릿을 따릅니다. 템플릿의 `{{short}}`는 수업의 짧은 이름(비웠으면 자동 약칭)으로 바뀝니다.
 - **메모.** 노트까지는 필요 없는 것을 오늘 탭 아래에 적어 둡니다. 제목과 본문(마크다운)을 쓰고, 평소엔 한 줄로 접혀 있습니다. 수업 중에 쓴 메모에는 "통계학 14:20"처럼 수업과 시각이 붙습니다. **해결**을 누르면 휴지통으로 가고, 거기서 되살리거나 영구 삭제합니다. 메모는 볼트가 아니라 플러그인 설정(`data.json`)에만 저장됩니다.
 - **할 일 탭 대신 시험/과제 탭.** 시험과 과제를 수업별로 모아 봅니다. 맨 위 칸에서 수업, 날짜, 시험/과제, 제목(시험은 시각까지)을 정해 추가하고, 손잡이를 끌어 순서를 바꾸고, 끝나면 체크합니다. 주간과 오늘 탭에는 칩으로 저절로 나옵니다. 끝낸 것은 ✓ 표시로 남았다가 날짜에서 7일이 지나면 목록에서 빠집니다.
 - **주간 탭.** 지난 수업을 회색으로 칠하지 않고 지금 수업만 강조합니다. 공강 길이가 보이고, 7일 안의 시험은 시간표 위에 뜹니다.
