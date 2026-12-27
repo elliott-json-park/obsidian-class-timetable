@@ -1378,6 +1378,14 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 .ctt-daynum { font-size: 0.85em; font-weight: 500; opacity: 0.7; font-variant-numeric: tabular-nums; }
 .ctt-root.is-compact .ctt-daynum { display: none; }
 
+/* Day 순환 — 요일 아래의 Day 번호. 누르면 그 날의 번호를 바꾼다 (#18) */
+.ctt-dayhead.is-cycle { flex-direction: column; align-items: center; border-radius: var(--radius-s); cursor: pointer; }
+.ctt-dayhead.is-cycle:hover { background: var(--background-modifier-hover); }
+.ctt-dayhead.is-cycle:focus-visible { outline: 2px solid var(--background-modifier-border-focus); }
+.ctt-cycletag { font-size: 0.85em; font-weight: 600; line-height: 1.4; color: var(--text-muted); white-space: nowrap; text-align: center; }
+.ctt-dayhead.is-today .ctt-cycletag { color: var(--text-accent); }
+.ctt-root.is-embed .ctt-dayhead { flex-direction: column; align-items: center; }
+
 /* 그 날의 시험·마감 — 요일 머리 아래 한두 줄. 시험은 채운 칩, 마감은 테두리만. */
 .ctt-duecell {
   min-width: 0;
