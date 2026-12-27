@@ -47,6 +47,8 @@ Nothing is migrated or deleted. Old `todo:` and `checked:` lines stay in your no
 
 **Every week is not the same week.** The arrows above the grid step through weeks; the label shows the dates and, once you set a semester start, the week number. Right-click a class to mark that one day as **cancelled**: it stays in place, struck through, and stops counting as your next class. A class that only meets every other week takes `odd` or `even`. Set a **semester start** and **end** and the classes are only drawn between them. List **days without classes** (holidays, exam weeks, reading weeks) and every class on those days is struck through at once.
 
+**Day 1–5 instead of weekdays.** If your school runs on a rotating cycle, set *Timetable repeats* in the settings to 2–10 days and give the date of Day 1. The Week tab shows each date's day number and its classes, and holidays push the rest of the cycle back. [More below](#rotating-day-schedules).
+
 **Classes with no set time.** An online class may never meet at a fixed hour. In the class editor, press × on its last time and save: it leaves the grid and sits in a row below it. In frontmatter this is `schedule: []`.
 
 **Plans, without files.** Some things don't deserve a note: a shift, a study group, a dentist appointment. Add them straight onto the grid. A one-time plan carries the date it disappears on, and removes itself once that time has passed.
@@ -113,6 +115,26 @@ You rarely type any of this. Add exams and assignments in the **Coursework** tab
 - **Done items step back.** They stay struck through with a ✓, and leave the list 7 days after their date.
 - **The order is yours.** Drag the handle in the Coursework tab to reorder a class's items. The order is kept in the plugin's settings, not in your notes.
 - **Odd and even weeks** are counted from the *Semester start* in Settings; that week is week 1. The edit window tells you which kind this week is.
+
+## Rotating day schedules
+
+By default a class repeats by weekday. For a school that runs Day 1, Day 2 … whatever the weekday, choose *Rotating Day 1–5* (2 to 10 days) under Settings → *Timetable repeats* and set the *Date of Day 1*. Classes then go on a day number:
+
+```yaml
+---
+schedule:
+  - day1 09:00-10:00 @ Room 301
+  - day3 13:00-14:00 @ Lab 2
+---
+```
+
+- **The number moves on by itself**, one per school day. Weekends and *Days without classes* are skipped, so a holiday pushes everything after it back by a day.
+- **Snow day, or a number that is off?** Click the day at the top of the Week tab. Mark it as a day without classes, or pick its number, and the following days continue from there. A Saturday you give a number becomes a school day.
+- **Weekday classes still work** next to rotating ones, for a club that is always on Wednesday.
+- **Pasting** works too: `Biology Day 1,3 9:00-10:00 Room 301`.
+- **Calendar export** writes one event per class day, because calendars cannot repeat by day number. Export again after the cycle changes.
+
+The rotation belongs to the semester. A new semester keeps its length and starts counting from the new start date. Separate bell times for shortened days are not supported. For a one-off change, cancel the class on that day and add a time with *On one date*.
 
 ## Memos
 
@@ -291,6 +313,8 @@ cancelled:
 - **뺀 것:** 할 일(할 일 탭, `todo:`, 노트 속 `- [ ]` 모으기, `view: todo`), 수업 기록 점과 `checked:`, 맨 위 카운트다운 줄, 따로 있던 환경설정 창. 꼭 필요하셨다면 이유와 함께 [알려 주세요](https://github.com/elliott-json-park/obsidian-class-timetable/issues/new?template=feature_request.yml).
 
 옮기거나 지우는 것은 없습니다. 노트에 있던 `todo:`와 `checked:` 줄은 그대로 남고, 플러그인이 더 읽지 않을 뿐입니다.
+
+**Day 순환 시간표(3.5).** 요일이 아니라 Day 1~5처럼 수업일마다 돌아가는 학교라면 설정의 **시간표 반복**에서 순환(2~10일)을 고르고 Day 1 날짜를 적으세요. 기본값은 요일입니다. 수업은 `day1 09:00-10:00`처럼 적히고, 주말과 수업 없는 날은 건너뛰어 뒤로 밀립니다. 갑자기 쉬거나 번호가 어긋난 날은 주간 탭의 요일 머리를 눌러 고치면 그 뒤가 이어서 바뀝니다.
 
 **시험/과제에 노트 연결(3.2).** 추가하거나 고칠 때 새 노트를 만들거나 있는 노트를 고르면, 시간표에서 눌렀을 때 그 노트가 열립니다. 줄 끝에 `[[노트]]`를 직접 적어도 됩니다. 수업마다 다른 노트 템플릿은 **수업 고치기 → 노트 템플릿**에서 정합니다. 템플릿 본문은 볼트의 노트에서 가져올 수도 있습니다(3.3).
 

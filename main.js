@@ -1894,6 +1894,59 @@ const I18N_320 = {
 };
 for (const code of Object.keys(I18N_320)) Object.assign(I18N[code], I18N_320[code]);
 
+/* v3.5 — Day 순환 시간표 (#18). 'Day 1' 은 학교가 쓰는 이름 그대로라 옮기지 않는다. */
+const I18N_350 = {
+  ko: {
+    cycleMode: '시간표 반복', cycleWeekly: '요일마다 (기본)', cycleOption: 'Day 1~{n} 순환',
+    cycleModeDesc: '수업이 요일이 아니라 Day 1, Day 2 …를 따라 돌아가는 학교라면 순환을 고르세요. 주말과 «수업 없는 날»은 건너뛰고 다음 수업일로 이어집니다. 노트의 schedule: 에는 day1 09:00-10:00 처럼 적힙니다.',
+    cycleStart: 'Day 1 날짜', cycleStartDesc: 'Day 1 로 시작하는 날. 비워 두면 학기 시작일부터 셉니다. (YYYY-MM-DD)', cycleToday: '오늘은 Day {n} 입니다.',
+    cycleFix: 'Day 번호 고치기', cycleFixDesc: '실제와 어긋난 날의 번호를 한 줄에 하나씩 적으면 그 뒤가 이어서 바뀝니다. 주간 탭에서 요일 머리를 눌러도 됩니다. 토요일을 적으면 그날도 수업일이 됩니다.',
+    cycleEvery: '순환마다', cycleHeadTip: '눌러서 Day 번호를 바꾸거나 수업 없는 날로 표시',
+    cycleSkip: '수업 없는 날로 표시 (뒤로 하루씩 밀림)', cycleUnskip: '수업 있는 날로 되돌리기', cycleUnfix: '직접 고친 번호 지우기',
+    cycleSetDone: '{date}: Day {n}', cycleUnfixDone: '{date}: 직접 고친 번호를 지웠습니다.',
+    cycleSkipDone: '{date}: 수업 없는 날로 표시했습니다.', cycleUnskipDone: '{date}: 수업 있는 날로 되돌렸습니다.',
+    cycleOffWarn: '{name}: 지금 설정에 없는 Day 번호를 씁니다. 눌러서 설정의 «시간표 반복»을 확인하세요.', cycleNoStart: 'Day 1 날짜가 없어 순환 수업을 그릴 수 없습니다. 눌러서 설정하세요.',
+    cycleImportHint: 'Day 순환 수업은 요일 대신 Day 1 또는 Day 1,3 으로 적습니다.',
+  },
+  en: {
+    cycleMode: 'Timetable repeats', cycleWeekly: 'By weekday (default)', cycleOption: 'Rotating Day 1–{n}',
+    cycleModeDesc: 'Choose a rotation if your school runs on Day 1, Day 2 … instead of fixed weekdays. Weekends and days without classes are skipped, and the next school day carries on from there. In your notes it is written under schedule: as day1 09:00-10:00.',
+    cycleStart: 'Date of Day 1', cycleStartDesc: 'The day the rotation starts. Leave empty to count from the semester start. (YYYY-MM-DD)', cycleToday: 'Today is Day {n}.',
+    cycleFix: 'Day number corrections', cycleFixDesc: 'If a date has a different number at your school, write it here, one per line, and the following days continue from it. You can also click a day at the top of the Week tab. A Saturday written here counts as a school day.',
+    cycleEvery: 'Every cycle', cycleHeadTip: 'Click to change the day number or mark a day without classes',
+    cycleSkip: 'No classes this day (the rest move back)', cycleUnskip: 'Classes meet this day after all', cycleUnfix: 'Remove the manual day number',
+    cycleSetDone: '{date}: Day {n}', cycleUnfixDone: '{date}: manual day number removed.',
+    cycleSkipDone: '{date}: marked as a day without classes.', cycleUnskipDone: '{date}: classes meet again.',
+    cycleOffWarn: '{name} uses a day number that is not in your current setup. Click to check "Timetable repeats" in the settings.', cycleNoStart: 'Rotating classes need the date of Day 1. Click to set it.',
+    cycleImportHint: 'For a rotating timetable, write Day 1 or Day 1,3 in place of the weekday.',
+  },
+  zh: {
+    cycleMode: '课程表循环方式', cycleWeekly: '按星期（默认）', cycleOption: 'Day 1–{n} 循环',
+    cycleModeDesc: '如果学校按 Day 1、Day 2 … 循环而不是固定星期，请选择循环。周末和“不上课的日子”会跳过，下一个上课日接着往下排。笔记的 schedule: 中写作 day1 09:00-10:00。',
+    cycleStart: 'Day 1 的日期', cycleStartDesc: '循环从这一天的 Day 1 开始。留空则从学期开始日算起。(YYYY-MM-DD)', cycleToday: '今天是 Day {n}。',
+    cycleFix: '修正 Day 编号', cycleFixDesc: '如果某天的编号与学校不同，每行写一个，之后的日子会接着往下排。也可以在周视图点击顶部的星期。写在这里的周六也算上课日。',
+    cycleEvery: '每个循环', cycleHeadTip: '点击可更改 Day 编号或标记为不上课',
+    cycleSkip: '标记为不上课（之后顺延）', cycleUnskip: '恢复为上课日', cycleUnfix: '删除手动设置的编号',
+    cycleSetDone: '{date}：Day {n}', cycleUnfixDone: '{date}：已删除手动设置的编号。',
+    cycleSkipDone: '{date}：已标记为不上课。', cycleUnskipDone: '{date}：已恢复为上课日。',
+    cycleOffWarn: '{name} 使用了当前设置中没有的 Day 编号。点击检查设置中的“课程表循环方式”。', cycleNoStart: '循环课程需要 Day 1 的日期。点击进行设置。',
+    cycleImportHint: '循环课程表请用 Day 1 或 Day 1,3 代替星期。',
+  },
+  ja: {
+    cycleMode: '時間割のくり返し', cycleWeekly: '曜日ごと（標準）', cycleOption: 'Day 1〜{n} の循環',
+    cycleModeDesc: '授業が曜日ではなく Day 1、Day 2 … の順に回る学校では循環を選んでください。週末と「授業のない日」は飛ばし、次の授業日に続きます。ノートの schedule: には day1 09:00-10:00 のように書かれます。',
+    cycleStart: 'Day 1 の日付', cycleStartDesc: 'Day 1 から始まる日。空欄なら学期開始日から数えます。(YYYY-MM-DD)', cycleToday: '今日は Day {n} です。',
+    cycleFix: 'Day 番号の修正', cycleFixDesc: '実際と違う日の番号を 1 行に 1 つ書くと、その後の日も続けて変わります。週タブの曜日をクリックしても変えられます。ここに書いた土曜日は授業日になります。',
+    cycleEvery: '循環ごと', cycleHeadTip: 'クリックで Day 番号の変更、または授業のない日に設定',
+    cycleSkip: '授業のない日にする（後ろへずれます）', cycleUnskip: '授業のある日に戻す', cycleUnfix: '手動の番号を消す',
+    cycleSetDone: '{date}：Day {n}', cycleUnfixDone: '{date}：手動の番号を消しました。',
+    cycleSkipDone: '{date}：授業のない日にしました。', cycleUnskipDone: '{date}：授業のある日に戻しました。',
+    cycleOffWarn: '{name} は今の設定にない Day 番号を使っています。クリックして設定の「時間割のくり返し」を確認してください。', cycleNoStart: '循環する授業には Day 1 の日付が必要です。クリックして設定してください。',
+    cycleImportHint: '循環する時間割では、曜日の代わりに Day 1 や Day 1,3 と書きます。',
+  },
+};
+for (const code of Object.keys(I18N_350)) Object.assign(I18N[code], I18N_350[code]);
+
 
 
 
@@ -1992,6 +2045,9 @@ const DEFAULT_SETTINGS = {
   semesterEnd: '',                    // 비어 있으면 끝이 없다
   upcomingDays: 7,                    // 다가오는 시험·과제를 며칠 앞까지 보여 줄지. 0 이면 안 보인다
   holidays: '',                       // 모든 수업이 쉬는 날. 한 줄에 날짜 하나나 기간 하나
+  cycleDays: 0,                       // 0 이면 요일마다(기본). 2~10 이면 Day 1~N 이 수업일마다 돌아간다 (#18)
+  cycleStart: '',                     // Day 1 인 날. 비어 있으면 학기 시작일
+  cycleFix: '',                       // 손으로 고친 Day 번호. 한 줄에 '2027-01-12 Day 3'
   templates: [],
   defaultTemplate: '',
   plans: [],                          // 파일이 아닌, 시간표 위에만 있는 일정
@@ -2045,7 +2101,9 @@ function migrateSettings(s) {
 
 function syncSemester(s) {
   const cur = (s.semesters || []).find((x) => x.id === s.semesterId);
-  if (cur) Object.assign(cur, { name: s.currentSemester || '', start: s.semesterStart || '', end: s.semesterEnd || '', holidays: s.holidays || '' });
+  if (!cur) return;
+  Object.assign(cur, { name: s.currentSemester || '', start: s.semesterStart || '', end: s.semesterEnd || '', holidays: s.holidays || '' });
+  Object.assign(cur, { cycleDays: cycleLen(s), cycleStart: s.cycleStart || '', cycleFix: s.cycleFix || '' });
 }
 
 function loadSemester(s, id) {
@@ -2057,6 +2115,9 @@ function loadSemester(s, id) {
   s.semesterStart = next.start || '';
   s.semesterEnd = next.end || '';
   s.holidays = next.holidays || '';
+  s.cycleDays = cycleLen(next);
+  s.cycleStart = next.cycleStart || '';
+  s.cycleFix = next.cycleFix || '';
   return true;
 }
 
@@ -2117,6 +2178,9 @@ function parseSlot(raw) {
     s = s.slice(0, at).trim();
   }
 
+  // Day 1 09:00-10:00 처럼 띄어 써도 읽는다 (#18)
+  s = s.replace(/^day\s+(\d{1,2})(?=\s)/i, 'day$1');
+
   // 시간 뒤에 odd · even 이 붙으면 격주 수업이다
   let parity = '';
   const tail = /^(.*\S)\s+(\S+)$/.exec(s);
@@ -2136,17 +2200,32 @@ function parseSlot(raw) {
     date = m[1];
     day = weekdayOfDate(date);
   }
-  if (day === undefined || day === null) return null;
+  // 요일 대신 day1 이면 순환하는 Day 1 의 수업이다. 요일은 날짜마다 다르므로 비워 둔다 (#18)
+  const cycle = day === undefined ? cycleToken(m[1]) : 0;
+  if (cycle && parity) return null;
+  if (!cycle && (day === undefined || day === null)) return null;
 
   const start = parseTime(m[2]);
   const end = parseTime(m[3]);
   if (start === null || end === null || end <= start) return null;
+  if (cycle) return cycleSlot(cycle, start, end, location);
 
   return date ? { day, start, end, location, parity: '', date } : { day, start, end, location, parity };
 }
 
+function cycleToken(tok) {
+  const m = /^day(\d{1,2})$/i.exec(String(tok));
+  const n = m ? Number(m[1]) : 0;
+  return n >= 1 && n <= CYCLE_MAX ? n : 0;
+}
+
+function cycleSlot(cycle, start, end, location) {
+  return { day: null, start, end, location: location || '', parity: '', cycle };
+}
+
 // 슬롯을 그대로 베낀다 (날짜로 적은 시간이면 날짜까지)
 function copySlot(s) {
+  if (s.cycle) return cycleSlot(s.cycle, s.start, s.end, s.location);
   const out = { day: s.day, start: s.start, end: s.end, location: s.location, parity: s.parity };
   if (s.date) out.date = s.date;
   return out;
@@ -2154,14 +2233,16 @@ function copySlot(s) {
 
 // 파일에 쓰는 표기. 언어와 무관하게 늘 같은 모양이어야 한다.
 function formatSlot(slot) {
-  const base = slot.date
+  const base = slot.cycle ? 'day' + slot.cycle + ' ' + hhmm(slot.start) + '-' + hhmm(slot.end) : slot.date
     ? slot.date + ' ' + hhmm(slot.start) + '-' + hhmm(slot.end)
     : DAY_CANON[slot.day] + ' ' + hhmm(slot.start) + '-' + hhmm(slot.end) + (slot.parity ? ' ' + slot.parity : '');
   return slot.location ? base + ' @ ' + slot.location : base;
 }
 
 // 홀수 주 수업과 짝수 주 수업은 같은 시각이어도 만나지 않는다
+// Day 순환 수업은 같은 Day 끼리만 견준다. 요일 수업과는 만나는 주도 있고 아닌 주도 있다
 function slotsOverlap(a, b) {
+  if (a.cycle || b.cycle) return a.cycle === b.cycle && a.start < b.end && b.start < a.end;
   if (a.parity && b.parity && a.parity !== b.parity) return false;
   if (a.date && b.date && a.date !== b.date) return false;
   return a.day === b.day && a.start < b.end && b.start < a.end;
@@ -2169,6 +2250,7 @@ function slotsOverlap(a, b) {
 
 // 요일 이름. 날짜로 적은 시간이면 1/9(금) 처럼 날짜를 붙인다
 function slotDayLabel(slot) {
+  if (slot.cycle) return cycleName(slot.cycle);
   const d = slot.date && parseYmd(slot.date);
   return d ? shortMD(d) + '(' + dayLabel(slot.day) + ')' : dayLabel(slot.day);
 }
@@ -2206,12 +2288,13 @@ function nextSession(settings, course) {
   const today = today0();
   const now = nowMinutes();
   let best = null;
-  for (let d = 0; d < 14 && !best; d++) {
+  // 순환이 길거나 방학이 끼면 다음 차례가 두 주를 넘길 수 있다
+  const reach = course.slots.some((s) => s.cycle) ? 45 : 14;
+  for (let d = 0; d < reach && !best; d++) {
     const date = addDays(today, d);
     if (holidayOf(settings, date)) continue;
-    const day = (date.getDay() + 6) % 7;
     for (const slot of course.slots) {
-      if (slot.day !== day || !slotRuns(settings, slot, date, course) || isCancelled(course, slot, ymd(date))) continue;
+      if (!meetsOn(settings, slot, date, course) || isCancelled(course, slot, ymd(date))) continue;
       if (d === 0 && now >= slot.start && now < slot.end) {
         return { slot, date, live: true, label: t('liveSession', { time: hhmm(slot.end) }) };
       }
@@ -2230,7 +2313,7 @@ function nextSession(settings, course) {
     }
   }
   if (!best) return null;
-  let when = dayLabel(best.slot.day) + ' ' + hhmm(best.slot.start);
+  let when = dayLabel((best.date.getDay() + 6) % 7) + ' ' + hhmm(best.slot.start);
   if (best.d >= 7) when = shortMD(best.date) + ' ' + when; // 한 주를 건너뛰면 요일만으로는 헷갈린다
   const label = best.d === 0
     ? t('todaySession', { time: hhmm(best.slot.start) })
@@ -2426,7 +2509,13 @@ function slotRuns(settings, slot, date, course) {
   if (end && dayDiff(date, end) > 0) return false;
   if (!courseOpenOn(course, date)) return false;
   if (slot.parity && slot.parity !== weekParity(settings, date)) return false;
+  if (slot.cycle) return cycleDayOf(settings, date) === slot.cycle;
   return true;
+}
+
+// 요일(또는 Day)까지 맞아 그 날짜에 실제로 열리는가
+function meetsOn(settings, slot, date, course) {
+  return (!!slot.cycle || slot.day === (date.getDay() + 6) % 7) && slotRuns(settings, slot, date, course);
 }
 
 /* ── 수업 없는 날 ──
@@ -2468,6 +2557,102 @@ function holidayOf(settings, date) {
     if (dayDiff(date, h.from) >= 0 && dayDiff(date, h.to) <= 0) return { name: h.name };
   }
   return null;
+}
+
+/* ── Day 순환 (#18) ──
+ *
+ * 요일 대신 Day 1 … Day N 이 수업일마다 하나씩 넘어간다. 주말과 "수업 없는 날"은 세지 않으므로
+ * 휴일이 끼면 그 뒤가 저절로 밀린다. 실제와 어긋난 날은 번호를 적어 두면 거기서부터 다시 센다:
+ *   2027-01-12 Day 3
+ */
+const CYCLE_MAX = 10;
+
+function cycleName(n) { return 'Day ' + n; }
+
+function cycleLen(settings) {
+  const n = Math.floor(Number(settings && settings.cycleDays) || 0);
+  return n >= 2 && n <= CYCLE_MAX ? n : 0;
+}
+
+function parseCycleFix(text) {
+  const out = new Map();
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const m = /^(\d{4}[-/.]\d{1,2}[-/.]\d{1,2})[\s:=]+(?:day\s*)?(\d{1,2})$/i.exec(line.trim());
+    const d = m && parseYmd(m[1]);
+    if (d && Number(m[2]) >= 1) out.set(ymd(d), Number(m[2]));
+  }
+  return out;
+}
+
+// 설정이 그대로면 센 것을 다시 쓴다. 기준일마다 그 뒤 날들의 번호를 차례로 쌓아 둔다.
+let cycleMemo = { key: null, len: 0, fixes: new Map(), anchors: [] };
+
+function cycleInfo(settings) {
+  const len = cycleLen(settings);
+  const start = len ? (parseYmd(settings.cycleStart) || parseYmd(settings.semesterStart)) : null;
+  const key = len ? JSON.stringify([len, start ? ymd(start) : '', settings.cycleFix || '', settings.holidays || '']) : '';
+  if (cycleMemo.key === key) return cycleMemo;
+  const fixes = len ? parseCycleFix(settings.cycleFix) : new Map();
+  for (const [day, n] of [...fixes]) if (n > len) fixes.delete(day);
+  const anchors = [...fixes].map(([day, n]) => ({ date: parseYmd(day), n, days: [], count: 0 }));
+  if (start && !fixes.has(ymd(start))) anchors.push({ date: start, n: 1, days: [], count: 0 });
+  anchors.sort((a, b) => a.date - b.date);
+  cycleMemo = { key, len, fixes, anchors };
+  return cycleMemo;
+}
+
+// 그 날짜의 Day 번호. 수업일이 아니거나 아직 순환이 시작하지 않았으면 0.
+// back: 시작일보다 앞선 날도 거꾸로 센다 — 학기 전에 시간표를 짤 때 빈 격자가 되지 않게.
+function cycleDayOf(settings, date, back) {
+  const info = cycleInfo(settings);
+  if (!info.len || !info.anchors.length) return 0;
+  const school = (d) => !holidayOf(settings, d) && (d.getDay() % 6 !== 0 || info.fixes.has(ymd(d)));
+  let from = null;
+  for (const a of info.anchors) if (dayDiff(date, a.date) >= 0) from = a;
+  if (from) {
+    const at = dayDiff(date, from.date);
+    if (at > 3700) return 0;
+    while (from.days.length <= at) {
+      const on = school(addDays(from.date, from.days.length));
+      from.days.push(on ? (from.n - 1 + from.count) % info.len + 1 : 0);
+      if (on) from.count++;
+    }
+    return from.days[at];
+  }
+  const first = info.anchors[0];
+  const gap = dayDiff(first.date, date);
+  if (!back || gap > 400 || !school(date)) return 0;
+  let n = 0;
+  for (let i = 0; i < gap; i++) if (school(addDays(date, i))) n++;
+  return ((first.n - 1 - n) % info.len + info.len) % info.len + 1;
+}
+
+// 오늘부터 그 Day 가 처음 오는 날
+function nextCycleDate(settings, n) {
+  for (let i = 0; i < 60; i++) {
+    const d = addDays(today0(), i);
+    if (cycleDayOf(settings, d) === n) return d;
+  }
+  return today0();
+}
+
+// 순환 수업이 있는데 그릴 수 없으면 왜인지. 말없이 사라지면 고장으로 보인다.
+function cycleProblem(settings, courses) {
+  const len = cycleLen(settings);
+  const lost = courses.find((c) => c.slots.some((s) => s.cycle > len));
+  if (lost) return t('cycleOffWarn', { name: lost.name });
+  if (len && !cycleInfo(settings).anchors.length && courses.some((c) => c.slots.some((s) => s.cycle))) return t('cycleNoStart');
+  return '';
+}
+
+// 공유용 그림에 쓸 한 주: 이번 주에 Day 가 없으면(방학, 학기 전) Day 가 있는 가장 가까운 다음 주
+function cycleWeekDates(settings) {
+  const monday = mondayOf(new Date());
+  for (let w = 0; w < 26; w++) {
+    const dates = weekDates(addDays(monday, w * 7));
+    if (dates.some((d) => cycleDayOf(settings, d))) return dates;
+  }
+  return weekDates(monday);
 }
 
 // cancelled: 에 그 날짜가 있으면 휴강. 하루에 두 번 있는 수업은 '날짜 시:분' 으로 하나만 가리킬 수 있다.
@@ -2679,6 +2864,8 @@ function dayListOf(token) {
   if (!tok) return null;
   const one = DAY_ALIASES[tok.toLowerCase()];
   if (one !== undefined) return [one];
+  const cyc = cycleToken(tok);
+  if (cyc) return [-cyc];                  // Day 순환은 음수로 넘긴다 (#18)
   const run = dayRunOf(tok);
   if (run) return run;
   // 월수 · 화목 · 月水金 — 한 글자 요일을 붙여 쓴 것. 요일요일(월요일수요일)도 읽는다.
@@ -2717,6 +2904,9 @@ function parseImportLine(line) {
   const at = s.indexOf('@');
   if (at >= 0) { room = s.slice(at + 1).replace(/[|\t]/g, ' ').replace(/\s+/g, ' ').trim(); s = s.slice(0, at); }
 
+  // Day 1 · Day 1,3 → day1 · day1 day3. 뒤의 숫자가 시각이면(Day 1, 9:00) 건드리지 않는다
+  s = s.replace(/\bday\s*(\d{1,2})(?![\d:])((?:\s*[,/&]\s*\d{1,2}(?![\d:]|\s*[-~–—]))*)/gi,
+    (all, first, rest) => [first].concat(rest.match(/\d+/g) || []).map((n) => 'day' + n).join(' '));
   s = to24h(s);
   // 칸 나눔과 쉼표는 띄어쓰기로, 시각 사이의 - 는 붙인다: "10:30 - 12:00" → "10:30-12:00"
   s = s.replace(/[|\t,，、;/·]+/g, ' ')
@@ -2735,7 +2925,7 @@ function parseImportLine(line) {
     if (tr) {
       const start = parseTime(tr[1]), end = parseTime(tr[2]);
       if (start == null || end == null || end <= start || !days.length) { giveBack(); (seen ? after : name).push(tok); continue; }
-      for (const day of days) slots.push({ day, start, end, location: '', parity: '' });
+      for (const day of days) slots.push(day < 0 ? cycleSlot(-day, start, end, '') : { day, start, end, location: '', parity: '' });
       days = [];
       dayToks = [];
       seen = true;
@@ -2748,7 +2938,7 @@ function parseImportLine(line) {
     if (dl) { days = days.concat(dl); dayToks.push(tok); continue; }
     if (days.length) giveBack();  // 요일과 시각 사이에 다른 말이 끼면 그 요일은 이름의 일부였다
     const par = PARITY_ALIASES[tok.toLowerCase()];
-    if (par && slots.length) { slots[slots.length - 1].parity = par; continue; }
+    if (par && slots.length && !slots[slots.length - 1].cycle) { slots[slots.length - 1].parity = par; continue; }
     (seen ? after : name).push(tok);
   }
   giveBack();
@@ -3009,7 +3199,10 @@ function markConflicts(byDay) {
       for (let j = i + 1; j < day.length; j++) {
         // 휴강인 시간은 비어 있는 시간이다. 거기에 다른 것이 들어와도 겹침이 아니다.
         if (day[i].cancelled || day[j].cancelled) continue;
-        if (slotsOverlap(day[i].slot, day[j].slot)) {
+        const a = day[i].slot, b = day[j].slot;
+        // 같은 날 칸에 놓인 순환 수업과 요일 수업은 정말로 같은 날이다
+        const mixed = !a.cycle !== !b.cycle && a.start < b.end && b.start < a.end;
+        if (mixed || slotsOverlap(a, b)) {
           day[i].conflicts.push(day[j]);
           day[j].conflicts.push(day[i]);
         }
@@ -3023,12 +3216,20 @@ function markConflicts(byDay) {
 // 수업과 일정을 한 격자에 함께 놓는다. 겹치면 서로 종류를 가리지 않고 폭을 나눈다.
 // 이것은 "보통의 한 주"다 — 격주 수업은 둘 다 넣고, 휴강과 학기 종료는 보지 않는다.
 // 공유용 그림과, 주를 넘겨도 격자 크기가 흔들리지 않게 하는 데 쓴다.
-function buildItems(courses, plans) {
+// 순환 수업에는 "보통의 한 주"가 없다. settings 를 주면 실제 한 주의 Day 번호대로 놓고, 안 주면 뺀다.
+function buildItems(courses, plans, settings) {
   const byDay = [[], [], [], [], [], [], []];
   const dates = weekDates(mondayOf(new Date()));
+  const cycleDates = cycleLen(settings) ? cycleWeekDates(settings) : [];
 
   for (const c of courses) {
     for (const s of c.slots) {
+      if (s.cycle) {
+        cycleDates.forEach((d, i) => {
+          if (slotRuns(settings, s, d, c)) byDay[i].push({ kind: 'course', course: c, slot: Object.assign({}, s, { day: i }), src: s, date: null, cancelled: false, lane: 0, lanes: 1, conflicts: [] });
+        });
+        continue;
+      }
       if (s.date && !dates.some((d) => ymd(d) === s.date)) continue; // 날짜로 적은 시간은 이번 주에 있을 때만
       byDay[s.day].push({ kind: 'course', course: c, slot: s, date: null, cancelled: false, lane: 0, lanes: 1, conflicts: [] });
     }
@@ -3057,9 +3258,26 @@ function buildWeek(settings, courses, plans, monday, all) {
   const end = parseYmd(settings && settings.semesterEnd);
   const holidays = dates.map((date) => holidayOf(settings, date));
   let ended = false, early = false;
+  const isEarly = (date) => !all && beforeSemester(settings, date);
+  const isOver = (date) => !!end && dayDiff(date, end) > 0;
+  const cycle = dates.map((date) => (isEarly(date) || isOver(date) ? 0 : cycleDayOf(settings, date, all)));
 
   for (const c of courses) {
     for (const s of c.slots) {
+      if (s.cycle) {
+        // 이 주에서 그 Day 인 날들에 놓는다. 짧은 순환이면 한 주에 두 번 이상 온다 (#18)
+        dates.forEach((date, i) => {
+          if (isEarly(date)) { early = true; return; }
+          if (isOver(date)) { ended = true; return; }
+          if (cycle[i] !== s.cycle || !courseOpenOn(c, date)) return;
+          byDay[i].push({
+            kind: 'course', course: c, slot: Object.assign({}, s, { day: i }), src: s, date,
+            cancelled: isCancelled(c, s, ymd(date)), holiday: null,
+            lane: 0, lanes: 1, conflicts: [],
+          });
+        });
+        continue;
+      }
       const date = dates[s.day];
       if (s.date) {
         if (ymd(date) !== s.date) continue;   // 날짜로 적은 시간은 그 날짜가 든 주에만
@@ -3089,7 +3307,7 @@ function buildWeek(settings, courses, plans, monday, all) {
     });
   }
   markConflicts(byDay);
-  return { byDay, dates, holidays, monday: dates[0], ended, early };
+  return { byDay, dates, holidays, cycle, monday: dates[0], ended, early };
 }
 
 /* ────────────────────────────── 플러그인 ────────────────────────────── */
@@ -4177,7 +4395,7 @@ class ClassTimetablePlugin extends Plugin {
     const day = ymd(date);
     const exact = day + ' ' + hhmm(slot.start);
     // 같은 날 이 수업이 두 번 있으면 시각까지 적어 하나만 가리킨다
-    const twice = course.slots.filter((s) => s.day === slot.day).length > 1;
+    const twice = course.slots.filter((s) => (s.cycle || slot.cycle ? meetsOn(this.settings, s, date, course) : s.day === slot.day)).length > 1;
     const was = isCancelled(course, slot, day);
     const next = (list) => {
       const norm = normCancelled(list);
@@ -4236,7 +4454,7 @@ class ClassTimetablePlugin extends Plugin {
     const name = low(file.basename || file.name.replace(/\.md$/i, ''));
     // 하루에 두 번 있는 수업의 다른 시간 것
     for (const s of course.slots) {
-      if (slot && s !== slot && s.day === slot.day && low(this.noteNameFor(course, s, date)) === name
+      if (slot && s !== slot && (slot.cycle ? s.cycle === slot.cycle : s.day === slot.day) && low(this.noteNameFor(course, s, date)) === name
         && name !== low(this.noteNameFor(course, slot, date))) return false;
     }
     // 시험·과제에 이어 둔 노트
@@ -4274,6 +4492,36 @@ class ClassTimetablePlugin extends Plugin {
     return null;
   }
 
+  /* ── Day 순환 ── 주간 탭의 요일 머리에서 하루의 번호를 바꾸거나 수업 없는 날로 표시한다 (#18) */
+  async changeCycle(patch, message) {
+    const s = this.settings;
+    const before = {}, sem = s.semesterId;
+    for (const k of Object.keys(patch)) before[k] = s[k];
+    Object.assign(s, patch);
+    await this.saveSettings();
+    this.offerUndo(message, async () => {
+      if (s.semesterId !== sem) return;
+      Object.assign(s, before);
+      await this.saveSettings();
+    });
+  }
+
+  // n 이 0 이면 그 날짜에 손으로 적은 번호를 지운다
+  setCycleDay(date, n) {
+    const day = ymd(date);
+    const lines = String(this.settings.cycleFix || '').split(/\r?\n/).filter((l) => l.trim() && !parseCycleFix(l).has(day));
+    if (n) lines.push(day + ' ' + cycleName(n));
+    return this.changeCycle({ cycleFix: lines.sort().join('\n') }, t(n ? 'cycleSetDone' : 'cycleUnfixDone', { date: dateLabel(date), n }));
+  }
+
+  // 되돌릴 때는 그 날 하루만 적힌 줄을 지운다. 기간의 일부면 메뉴가 설정으로 보낸다.
+  setSchoolDay(date, on) {
+    const lines = String(this.settings.holidays || '').split(/\r?\n/).filter((l) => l.trim());
+    const single = (l) => parseHolidaysRaw(l).some((h) => dayDiff(h.from, h.to) === 0 && dayDiff(h.from, date) === 0);
+    const next = on ? lines.filter((l) => !single(l)) : lines.concat(ymd(date));
+    return this.changeCycle({ holidays: next.join('\n') }, t(on ? 'cycleUnskipDone' : 'cycleSkipDone', { date: dateLabel(date) }));
+  }
+
   /* ── 학기 ── */
   async switchSemester(id) {
     if (id === this.settings.semesterId) return;
@@ -4294,7 +4542,7 @@ class ClassTimetablePlugin extends Plugin {
       }
     }
     syncSemester(s);
-    const entry = { id: 's' + Date.now().toString(36), name: o.name, start: o.start || '', end: o.end || '', holidays: '' };
+    const entry = { id: 's' + Date.now().toString(36), name: o.name, start: o.start || '', end: o.end || '', holidays: '', cycleDays: cycleLen(s) };
     s.semesters.push(entry);
     loadSemester(s, entry.id);
     await this.saveSettings();
@@ -4578,7 +4826,7 @@ class ClassTimetablePlugin extends Plugin {
   // 날짜는 부르는 쪽이 정한다: "오늘 노트"면 오늘, 시간표에서 고른 칸이면 그 칸의 날짜.
   // 안 주면 옛 규칙대로 그 요일의 이번 주 날짜를 쓴다 (템플릿 미리보기).
   templateContext(course, slot, folder, when) {
-    const date = when || (slot ? dateOfWeekday(slot.day) : new Date());
+    const date = when || (!slot ? new Date() : slot.cycle ? nextCycleDate(this.settings, slot.cycle) : dateOfWeekday(slot.day));
     return {
       course: course.baseName || course.name, // 표시 이름을 바꿔도 파일명 계열이 갈리지 않게 고정값을 쓴다
       title: course.name,
@@ -4673,6 +4921,7 @@ class ClassTimetablePlugin extends Plugin {
     if (idx === -1) return;
 
     const moveTo = (s) => {
+      if (s.cycle) return cycleSlot(next.cycle || s.cycle, next.start, next.end, s.location);
       if (!s.date) return { day: next.day, start: next.start, end: next.end, location: s.location, parity: s.parity };
       // 날짜로 적은 시간은 보고 있는 주의 그 요일로 날짜도 옮긴다. 주를 모르면 시각만 바꾼다
       const date = next.date || s.date;
@@ -4696,7 +4945,7 @@ class ClassTimetablePlugin extends Plugin {
     const file = course.file;
     const save = async () => {
       await this.saveCourse({ file }, slots);
-      this.offerUndo(t('movedClass', { name: course.name, v: dayLabel(slots[idx].day) + ' ' + hhmm(slots[idx].start) }),
+      this.offerUndo(t('movedClass', { name: course.name, v: (slots[idx].cycle ? cycleName(slots[idx].cycle) : dayLabel(slots[idx].day)) + ' ' + hhmm(slots[idx].start) }),
         () => this.saveCourse({ file }, before));
     };
 
@@ -4982,6 +5231,9 @@ function renderTimetableNow(plugin, containerEl, opts) {
     w.onclick = () => plugin.openNote(bad[0].file, false);
   }
 
+  const lost = cycleProblem(settings, courses);
+  if (lost) containerEl.createDiv({ cls: 'ctt-notice is-warn', text: lost }).onclick = () => plugin.openSettings();
+
   // 아무것도 없으면 빈 격자 대신 무엇을 하면 되는지를 보여 준다.
   // 편집·일정 모드에서는 격자가 있어야 끌어서 만들 수 있으므로 그대로 그린다.
   if (tab === 'todo') {
@@ -5069,6 +5321,8 @@ function renderTimetableNow(plugin, containerEl, opts) {
    * 주를 넘길 때마다 격자 크기가 달라지면 눈이 자리를 잃는다. */
   const span = buildItems(courses, plans).map((list, d) => list.concat(byDay[d]));
   const days = weekDays(span);
+  // 순환 수업은 주마다 다른 요일에 온다. 시간 범위만은 모든 Day 를 넣고 잰다.
+  if (cycleLen(settings)) for (const c of courses) for (const sl of c.slots) if (sl.cycle) span[0].push({ slot: sl });
   const { startHour, endHour } = hourRange(plugin, span, days);
 
   const colW = ((containerEl.clientWidth || 320) - 24) / days.length;
@@ -5096,6 +5350,7 @@ function renderTimetableNow(plugin, containerEl, opts) {
     pill.createSpan({ cls: 'ctt-daynum', text: String(week.dates[d].getDate()) });
     if (!offset && d === ti) h.addClass('is-today');
     if (week.holidays[d]) h.addClass('is-holiday');
+    if (cycleLen(settings)) renderCycleHead(plugin, h, week.dates[d], week.cycle[d], embed);
   }
 
   // 그 날의 시험·마감은 요일 머리 바로 아래에 얹는다. 시간 칸을 차지하지 않는다.
@@ -5206,6 +5461,47 @@ function renderTimetableNow(plugin, containerEl, opts) {
       || (c.slots.length && c.slots.every((s) => s.date) && !c.slots.some((s) => days.includes(s.date))));
     if (loose.length) renderNoTimeRow(plugin, containerEl, loose, mode);
   }
+}
+
+// 요일 머리 아래의 Day 번호. 사이드바에서는 누르면 그 날의 메뉴가 열린다 (#18)
+function renderCycleHead(plugin, head, date, n, embed) {
+  if (n) head.createDiv({ cls: 'ctt-cycletag', text: cycleName(n) });
+  if (embed) return;
+  head.addClass('is-cycle');
+  head.setAttr('role', 'button');
+  head.setAttr('tabindex', '0');
+  head.setAttr('title', t('cycleHeadTip'));
+  head.setAttr('aria-label', [dateLabel(date), n ? cycleName(n) : '', t('cycleHeadTip')].filter(Boolean).join(' · '));
+  head.onclick = (e) => cycleMenu(plugin, date, n).showAtMouseEvent(e);
+  head.onkeydown = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const r = head.getBoundingClientRect();
+    cycleMenu(plugin, date, n).showAtPosition({ x: r.left, y: r.bottom });
+  };
+}
+
+function cycleMenu(plugin, date, current) {
+  const s = plugin.settings;
+  const menu = new Menu();
+  const holiday = holidayOf(s, date);
+  menu.addItem((i) => i.setTitle(dateLabel(date) + (holiday ? ' · ' + (holiday.name || t('noClassDay')) : '')).setDisabled(true));
+  menu.addSeparator();
+  if (holiday) {
+    const inRange = parseHolidays(s.holidays).some((h) => dayDiff(h.from, h.to) !== 0 && dayDiff(date, h.from) >= 0 && dayDiff(date, h.to) <= 0);
+    if (inRange) menu.addItem((i) => i.setTitle(t('settingsOpen')).setIcon('settings').onClick(() => plugin.openSettings()));
+    else menu.addItem((i) => i.setTitle(t('cycleUnskip')).setIcon('rotate-ccw').onClick(() => plugin.setSchoolDay(date, true)));
+    return menu;
+  }
+  for (let n = 1; n <= cycleLen(s); n++) {
+    menu.addItem((i) => i.setTitle(cycleName(n)).setChecked(n === current).onClick(() => { if (n !== current) plugin.setCycleDay(date, n); }));
+  }
+  menu.addSeparator();
+  if (parseCycleFix(s.cycleFix).has(ymd(date))) {
+    menu.addItem((i) => i.setTitle(t('cycleUnfix')).setIcon('rotate-ccw').onClick(() => plugin.setCycleDay(date, 0)));
+  }
+  if (current) menu.addItem((i) => i.setTitle(t('cycleSkip')).setIcon('calendar-off').onClick(() => plugin.setSchoolDay(date, false)));
+  return menu;
 }
 
 // 학기 시작 전이라 비어 있다는 것을 알리고, 첫 주로 데려간다. 빈 격자만 보이면 시간표가 사라진 줄 안다.
@@ -5590,6 +5886,7 @@ function renderAgenda(plugin, parent, o) {
   const label = head.createEl('button', { cls: 'ctt-daylabel' });
   label.createSpan({ cls: 'ctt-daylabel-date', text: todayHeadLabel(date, wd) });
   if (rel) label.createSpan({ cls: 'ctt-daylabel-rel', text: rel });
+  if (week.cycle[wd]) label.createSpan({ cls: 'ctt-daylabel-rel', text: cycleName(week.cycle[wd]) });
   const weekNo = weekNumber(settings.semesterStart, date, settings.semesterEnd);
   if (weekNo) label.createSpan({ cls: 'ctt-daylabel-week', text: t('weekNo', { n: weekNo }) });
   if (offset) { label.setAttr('title', t('backToday')); label.onclick = () => go(0); } else label.disabled = true;
@@ -5826,11 +6123,10 @@ function nextAfter(plugin, courses, date) {
   for (let d = 1; d <= 14; d++) {
     const day = addDays(date, d);
     if (holidayOf(s, day)) continue;
-    const wd = (day.getDay() + 6) % 7;
     let best = null;
     for (const c of courses) {
       for (const slot of c.slots) {
-        if (slot.day !== wd || !slotRuns(s, slot, day, c) || isCancelled(c, slot, ymd(day))) continue;
+        if (!meetsOn(s, slot, day, c) || isCancelled(c, slot, ymd(day))) continue;
         if (!best || slot.start < best.slot.start) best = { c, slot };
       }
     }
@@ -6819,7 +7115,9 @@ function attachBlockDrag(plugin, el, item, geo) {
       } else {
         const next = Object.assign({}, cur);
         if (item.slot.date && geo.week) next.date = ymd(geo.week.dates[cur.day]);
-        plugin.moveSlot(item.course, item.slot, next);
+        // 순환 수업은 놓은 칸의 Day 로 옮긴다. Day 가 없는 칸이면 시각만 바꾼다.
+        if (item.slot.cycle && geo.week) next.cycle = geo.week.cycle[cur.day];
+        plugin.moveSlot(item.course, item.src || item.slot, next);
       }
     };
 
@@ -6868,7 +7166,7 @@ function attachDragCreate(plugin, col, day, geo) {
       if (end > 24 * 60) { end = 24 * 60; start = Math.min(start, end - 30); }
 
       if (geo.mode === 'plan') new PlanEditModal(plugin, { prefill: { day, start, end, date: geo.week ? ymd(geo.week.dates[day]) : '' } }).open();
-      else new CourseEditModal(plugin, { prefill: { day, start, end } }).open();
+      else new CourseEditModal(plugin, { prefill: { day, start, end, cycle: geo.week ? geo.week.cycle[day] : 0 } }).open();
     };
     document.addEventListener('pointermove', move);
     document.addEventListener('pointerup', up);
@@ -6969,7 +7267,8 @@ function drawTimetableImage(plugin) {
   const plans = plugin.plans();
   if (!courses.length && !plans.length) return null;
 
-  const byDay = buildItems(courses, plans);
+  const byDay = buildItems(courses, plans, plugin.settings);
+  const cycle = cycleLen(plugin.settings) ? cycleWeekDates(plugin.settings).map((d) => cycleDayOf(plugin.settings, d)) : [];
   const days = weekDays(byDay);
   const { startHour, endHour } = hourRange(plugin, byDay, days);
   const hours = endHour - startHour;
@@ -7018,7 +7317,7 @@ function drawTimetableImage(plugin) {
   setFont(700, 13);
   ctx.textAlign = 'center';
   ctx.fillStyle = muted;
-  days.forEach((d, i) => ctx.fillText(dayLabel(d), gridLeft + colW * (i + 0.5), gridTop - 14));
+  days.forEach((d, i) => ctx.fillText(dayLabel(d) + (cycle[d] ? ' · ' + cycleName(cycle[d]) : ''), gridLeft + colW * (i + 0.5), gridTop - 14));
 
   /* 시간 선과 눈금 */
   ctx.textAlign = 'right';
@@ -7139,6 +7438,19 @@ function buildIcs(plugin) {
     const cFrom = c.from && dayDiff(c.from, from) > 0 ? c.from : from;
     const cUntil = c.until && dayDiff(until, c.until) > 0 ? c.until : until;
     c.slots.forEach((slot, i) => {
+      if (slot.cycle) {
+        // 순환 수업은 매주 반복으로 적을 수 없다. 열리는 날마다 일정 하나씩 (#18)
+        for (let d = cFrom; dayDiff(cUntil, d) >= 0; d = addDays(d, 1)) {
+          if (!meetsOn(s, slot, d, c) || isCancelled(c, slot, ymd(d))) continue;
+          out.push('BEGIN:VEVENT',
+            'UID:ctt-' + hashKey(c.key + '|' + i + '|' + formatSlot(slot) + '|' + ymd(d)) + '@class-timetable',
+            'DTSTAMP:' + stamp, 'DTSTART:' + icsLocal(d, slot.start), 'DTEND:' + icsLocal(d, slot.end),
+            'SUMMARY:' + icsEscape(c.name));
+          if (slot.location) out.push('LOCATION:' + icsEscape(slot.location));
+          out.push('DESCRIPTION:' + icsEscape(cycleName(slot.cycle) + (c.subtitle ? '\n' + c.subtitle : '')), 'END:VEVENT');
+        }
+        return;
+      }
       const head = ['BEGIN:VEVENT',
         'UID:ctt-' + hashKey(c.key + '|' + i + '|' + formatSlot(slot)) + '@class-timetable',
         'DTSTAMP:' + stamp];
@@ -8281,13 +8593,22 @@ class CourseEditModal extends Modal {
     this.color = c && c.hasColor ? c.color : ''; // 빈 값 = 자동
 
     if (c) {
-      this.rows = c.slots.map((s) => ({ day: s.day, start: hhmm(s.start), end: hhmm(s.end), location: s.location, parity: s.parity || '', date: s.date || '' }));
+      this.rows = c.slots.map((s) => ({ day: s.day, start: hhmm(s.start), end: hhmm(s.end), location: s.location, parity: s.parity || '', date: s.date || '', cycle: s.cycle || 0 }));
     } else if (this.opts.prefill) {
       const p = this.opts.prefill;
-      this.rows = [{ day: p.day, start: hhmm(p.start), end: hhmm(p.end), location: '', parity: '' }];
+      this.rows = [{ day: p.day, start: hhmm(p.start), end: hhmm(p.end), location: '', parity: '', cycle: p.cycle || 0 }];
     } else {
-      this.rows = [{ day: Math.min(todayIndex(), 4), start: '09:00', end: '10:15', location: '', parity: '' }];
+      this.rows = [this.blankRow()];
     }
+  }
+
+  // 첫 줄의 기본값. 순환 시간표면 오늘의 Day, 아니면 오늘 요일.
+  blankRow() {
+    const st = this.plugin.settings;
+    return {
+      day: Math.min(todayIndex(), 4), start: '09:00', end: '10:15', location: '', parity: '',
+      cycle: cycleLen(st) ? (cycleDayOf(st, new Date()) || 1) : 0,
+    };
   }
 
   targetLabel() {
@@ -8394,8 +8715,12 @@ class CourseEditModal extends Modal {
     let parityHint = null;
     const paintParity = () => {
       if (!parityHint) return;
-      if (!this.rows.some((x) => x.parity)) { parityHint.setText(''); return; }
       const st = this.plugin.settings;
+      if (!this.rows.some((x) => x.parity)) {
+        const today = this.rows.some((x) => x.cycle && !x.date) ? cycleDayOf(st, new Date()) : 0;
+        parityHint.setText(today ? t('cycleToday', { n: today }) : '');
+        return;
+      }
       const n = weekIndex(st.semesterStart, new Date());
       const label = t(weekParity(st, new Date()) === 'odd' ? 'thisWeekOdd' : 'thisWeekEven');
       parityHint.setText(n != null && n > 0 ? t('parityHint', { n, p: label }) : t('parityHintNoStart', { p: label }));
@@ -8417,12 +8742,24 @@ class CourseEditModal extends Modal {
         };
       } else {
         const day = r.createEl('select', { cls: 'dropdown' });
+        // 순환 시간표면 Day 가 먼저. 설정을 껐어도 이미 적힌 Day 는 지우지 않고 보여 준다 (#18)
+        const len = Math.max(cycleLen(this.plugin.settings), row.cycle || 0);
+        for (let n = 1; n <= len; n++) {
+          const o = day.createEl('option', { text: cycleName(n) });
+          o.value = 'c' + n;
+          if (n === row.cycle) o.selected = true;
+        }
         DAY_CANON.forEach((_, i) => {
           const o = day.createEl('option', { text: dayLabel(i) });
           o.value = String(i);
-          if (i === row.day) o.selected = true;
+          if (!row.cycle && i === row.day) o.selected = true;
         });
-        day.onchange = () => { row.day = Number(day.value); };
+        day.onchange = () => {
+          const was = !!row.cycle;
+          row.cycle = day.value[0] === 'c' ? Number(day.value.slice(1)) : 0;
+          if (row.cycle) row.parity = ''; else row.day = Number(day.value);
+          if (was !== !!row.cycle) this.draw();
+        };
       }
 
       const start = r.createEl('input', { type: 'text', cls: 'ctt-time-input' });
@@ -8438,7 +8775,10 @@ class CourseEditModal extends Modal {
       // 매주 · 홀수 주 · 짝수 주
       const every = r.createEl('select', { cls: 'dropdown ctt-parity' });
       const cur = row.date ? 'date' : (row.parity || '');
-      for (const [v, text] of [['', t('repeatEvery')], ['odd', t('repeatOdd')], ['even', t('repeatEven')], ['date', t('repeatOnce')]]) {
+      const repeats = row.cycle
+        ? [['', t('cycleEvery')], ['date', t('repeatOnce')]]
+        : [['', t('repeatEvery')], ['odd', t('repeatOdd')], ['even', t('repeatEven')], ['date', t('repeatOnce')]];
+      for (const [v, text] of repeats) {
         const o = every.createEl('option', { text });
         o.value = v;
         if (v === cur) o.selected = true;
@@ -8447,7 +8787,8 @@ class CourseEditModal extends Modal {
         const was = !!row.date;
         if (every.value === 'date') {
           // 이번 주의 그 요일을 먼저 넣어 둔다
-          row.date = row.date || ymd(dateOfWeekday(row.day));
+          row.date = row.date || ymd(row.cycle ? nextCycleDate(this.plugin.settings, row.cycle) : dateOfWeekday(row.day));
+          row.day = weekdayOfDate(row.date);
           row.parity = '';
         } else {
           row.date = '';
@@ -8474,8 +8815,9 @@ class CourseEditModal extends Modal {
       this.rows.push(last
         ? (nextDate
           ? { day: weekdayOfDate(nextDate), start: last.start, end: last.end, location: last.location, parity: '', date: nextDate }
+          : last.cycle ? Object.assign({}, last, { cycle: this.nextCycle(last.cycle) })
           : { day: (last.day + 2) % 7, start: last.start, end: last.end, location: last.location, parity: last.parity || '' })
-        : { day: Math.min(todayIndex(), 4), start: '09:00', end: '10:15', location: '', parity: '' });
+        : this.blankRow());
       this.draw();
     };
     parityHint = timeField.createDiv({ cls: 'ctt-field-hint' });
@@ -8541,6 +8883,12 @@ class CourseEditModal extends Modal {
     buttons.createEl('button', { text: t('cancel') }).onclick = () => this.close();
   }
 
+  // 시간 더하기: 요일처럼 하나 걸러 다음 Day. 이틀 순환이면 바로 다음 Day.
+  nextCycle(n) {
+    const len = cycleLen(this.plugin.settings) || CYCLE_MAX;
+    return (n - 1 + (len > 2 ? 2 : 1)) % len + 1;
+  }
+
   collectSlots() {
     const slots = [];
     for (const row of this.rows) {
@@ -8557,6 +8905,7 @@ class CourseEditModal extends Modal {
         slots.push({ day: weekdayOfDate(date), start, end, location: (row.location || '').trim(), parity: '', date });
         continue;
       }
+      if (row.cycle) { slots.push(cycleSlot(row.cycle, start, end, (row.location || '').trim())); continue; }
       slots.push({ day: row.day, start, end, location: (row.location || '').trim(), parity: row.parity || '' });
     }
     return slots;
@@ -8814,7 +9163,7 @@ class ImportModal extends Modal {
       ta.placeholder = t('importPastePh');
       ta.value = this.text;
       ta.oninput = () => { this.text = ta.value; this.parsed = parseImportText(this.text); this.paintPreview(); };
-      el.createDiv({ cls: 'ctt-field-hint', text: t('importPasteHint') });
+      el.createDiv({ cls: 'ctt-field-hint', text: t('importPasteHint') + (cycleLen(this.plugin.settings) ? ' ' + t('cycleImportHint') : '') });
       this.parsed = parseImportText(this.text);
       window.setTimeout(() => ta.focus(), 0);
     } else {
@@ -9245,6 +9594,41 @@ class TimetableSettingTab extends PluginSettingTab {
         x.setPlaceholder(t('holidaysPh')).setValue(s.holidays || '')
           .onChange((v) => { s.holidays = v; save(); });
       });
+
+    // Day 순환 (#18) — 기본은 요일. 고른 사람에게만 나머지 두 칸이 보인다.
+    new Setting(containerEl)
+      .setName(t('cycleMode'))
+      .setDesc(t('cycleModeDesc'))
+      .addDropdown((d) => {
+        d.addOption('0', t('cycleWeekly'));
+        for (let n = 2; n <= CYCLE_MAX; n++) d.addOption(String(n), t('cycleOption', { n }));
+        d.setValue(String(cycleLen(s))).onChange(async (v) => {
+          s.cycleDays = Number(v);
+          // 셀 기준이 하나도 없으면 이번 주 월요일을 Day 1 로 넣어 둔다. 바로 아래 칸에서 고친다.
+          if (s.cycleDays && !parseYmd(s.cycleStart) && !parseYmd(s.semesterStart)) s.cycleStart = ymd(mondayOf(new Date()));
+          await save();
+          this.display();
+        });
+      });
+    if (cycleLen(s)) {
+      const start = new Setting(containerEl).setName(t('cycleStart'));
+      const describe = () => {
+        const n = cycleDayOf(s, new Date());
+        start.setDesc(t('cycleStartDesc') + (n ? ' ' + t('cycleToday', { n }) : ''));
+      };
+      describe();
+      start.addText((x) => x.setPlaceholder(s.semesterStart || 'YYYY-MM-DD').setValue(s.cycleStart || '')
+        .onChange((v) => { s.cycleStart = v.trim(); save(); describe(); }));
+      new Setting(containerEl)
+        .setName(t('cycleFix'))
+        .setDesc(t('cycleFixDesc'))
+        .setClass('ctt-setting-holidays')
+        .addTextArea((x) => {
+          x.inputEl.rows = 3;
+          x.setPlaceholder('2027-01-12 Day 3').setValue(s.cycleFix || '')
+            .onChange((v) => { s.cycleFix = v; save(); describe(); });
+        });
+    }
 
     /* ── 노트 ── */
     heading(t('notesSection'));
