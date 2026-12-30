@@ -276,7 +276,7 @@ After you update Class Timetable, the first time you open the timetable yourself
 
 ## Support
 
-Class Timetable is free, and every feature works without paying. If it helps you, you can [buy me a coffee](https://buymeacoffee.com/elliottpark).
+Class Timetable is free, and every feature works without paying. If it helps you, you can [buy me a coffee](https://buymeacoffee.com/elliottpark). The same link is a button at the very bottom of the plugin's settings. It opens the page in your browser only when you press it, and nothing in the plugin changes if you do.
 
 ## More from the same author
 
@@ -330,7 +330,7 @@ cancelled:
 
 화면 언어는 처음에 옵시디언 언어를 따라 정해지고, 설정에서 한국어, English, 中文, 日本語 중에 바꿀 수 있습니다. 파일에 저장되는 요일 표기는 언어와 상관없이 항상 `월 화 수 목 금 토 일`입니다.
 
-버그나 필요한 기능은 설정 맨 아래 **의견 보내기**로 알려 주세요.
+버그나 필요한 기능은 설정 아래쪽 **의견 보내기**로 알려 주세요. 모든 기능은 무료이고, 도움이 되었다면 설정 맨 아래 단추로 [커피 한 잔을 후원](https://buymeacoffee.com/elliottpark)할 수 있습니다.
 
 ## License
 

@@ -36,6 +36,9 @@ const REPO_URL = 'https://github.com/elliott-json-park/obsidian-class-timetable'
 const FEEDBACK_BUG_URL = REPO_URL + '/issues/new?template=bug_report.yml';
 const FEEDBACK_IDEA_URL = REPO_URL + '/issues/new?template=feature_request.yml';
 
+// 후원 페이지. manifest.json 의 fundingUrl 과 같은 주소다. 단추를 누를 때만 브라우저로 연다.
+const SUPPORT_URL = 'https://buymeacoffee.com/elliottpark';
+
 // 격주 수업. 파일에는 언어와 무관하게 odd · even 으로 적는다. 읽을 때는 너그럽게.
 const PARITY_ALIASES = {};
 [
@@ -1113,6 +1116,9 @@ const I18N_V20 = {
     feedbackDesc: '버그나 필요한 기능을 알려 주세요. GitHub 이슈 화면이 브라우저에서 열립니다. 플러그인이 보내는 것은 없습니다.',
     feedbackBug: '버그 신고',
     feedbackIdea: '기능 제안',
+    support: 'Class Timetable 후원하기',
+    supportDesc: '모든 기능은 무료입니다. 이번 학기에 도움이 되었다면 커피 한 잔으로 응원해 주세요. 후원 페이지가 브라우저에서 열립니다.',
+    supportButton: '커피 한 잔 후원하기',
     emptyFeedback: '쓰다가 막히면 알려 주세요',
     sampleExam: '중간고사',
     sampleDue: '과제 1',
@@ -1175,6 +1181,9 @@ const I18N_V20 = {
     feedbackDesc: 'Found a bug, or missing something? This opens a GitHub issue in your browser. The plugin itself sends nothing.',
     feedbackBug: 'Report a bug',
     feedbackIdea: 'Suggest a feature',
+    support: 'Support Class Timetable',
+    supportDesc: 'Every feature is free. If it helped you this semester, you can buy me a coffee. The page opens in your browser.',
+    supportButton: 'Buy me a coffee',
     emptyFeedback: 'Stuck? Tell me what is missing',
     sampleExam: 'Midterm',
     sampleDue: 'Problem set 1',
@@ -1237,6 +1246,9 @@ const I18N_V20 = {
     feedbackDesc: '发现问题或缺少功能？会在浏览器中打开 GitHub issue。插件本身不发送任何内容。',
     feedbackBug: '报告问题',
     feedbackIdea: '功能建议',
+    support: '支持 Class Timetable',
+    supportDesc: '所有功能都免费。如果这学期它帮到了你，可以请我喝杯咖啡。页面会在浏览器中打开。',
+    supportButton: '请我喝杯咖啡',
     emptyFeedback: '用着不顺手？告诉我缺了什么',
     sampleExam: '期中考试',
     sampleDue: '作业 1',
@@ -1299,6 +1311,9 @@ const I18N_V20 = {
     feedbackDesc: '不具合や欲しい機能を教えてください。ブラウザで GitHub の issue 画面が開きます。プラグイン自体は何も送信しません。',
     feedbackBug: '不具合を報告',
     feedbackIdea: '機能を提案',
+    support: 'Class Timetable を応援',
+    supportDesc: 'すべての機能は無料です。今学期お役に立てたなら、コーヒー1杯で応援していただけるとうれしいです。ページはブラウザで開きます。',
+    supportButton: 'コーヒーをおごる',
     emptyFeedback: '困ったことがあれば教えてください',
     sampleExam: '中間試験',
     sampleDue: '課題 1',
@@ -9483,7 +9498,7 @@ class TimetableSettingTab extends PluginSettingTab {
   constructor(app, plugin) { super(app, plugin); this.plugin = plugin; }
 
   // 설정은 처음 쓰는 사람이 위에서부터 읽어 내려가면 되는 순서로 둔다:
-  // 시작하기 → 학기 → 노트 → 알림과 표시 → (몰라도 되는) 고급 → 도움말 → 의견.
+  // 시작하기 → 학기 → 노트 → 알림과 표시 → (몰라도 되는) 고급 → 도움말 → 의견 → 후원.
   display() {
     const { containerEl } = this;
     containerEl.empty();
@@ -9769,12 +9784,18 @@ class TimetableSettingTab extends PluginSettingTab {
     more.createEl('pre', { text: t('helpTodo').join('\n') });
     more.createEl('p', { cls: 'ctt-help-note', text: t('helpTodoNote') });
 
-    // 의견 보내기 — 맨 아래. 쓰다가 아쉬운 것이 생겼을 때 찾아오는 자리다.
+    // 의견 보내기 — 쓰다가 아쉬운 것이 생겼을 때 찾아오는 자리다.
     new Setting(containerEl)
       .setName(t('feedback'))
       .setDesc(t('feedbackDesc'))
       .addButton((b) => b.setButtonText(t('feedbackBug')).onClick(() => window.open(FEEDBACK_BUG_URL)))
       .addButton((b) => b.setButtonText(t('feedbackIdea')).onClick(() => window.open(FEEDBACK_IDEA_URL)));
+
+    // 후원 — 맨 끝에 조용히 하나. 권하는 창이나 알림은 띄우지 않고, 후원해도 달라지는 기능은 없다.
+    new Setting(containerEl)
+      .setName(t('support'))
+      .setDesc(t('supportDesc'))
+      .addButton((b) => b.setButtonText(t('supportButton')).onClick(() => window.open(SUPPORT_URL)));
   }
 }
 
