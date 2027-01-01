@@ -5119,21 +5119,8 @@ function keepState(el, draw) {
   // 메모 · 시험/과제를 적는 중이면 지금은 그리지 않고, 손을 뗄 때 그린다 (keepField)
   if (active && el.contains(active) && active.classList.contains('ctt-keep')) { KEEP_SKIPPED = true; return; }
   const scrolls = KEEP_SCROLL.map((c) => { const x = el.querySelector('.' + c); return x ? x.scrollTop : 0; });
-  const inputs = [...el.querySelectorAll('input.ctt-tadd-input')].map((i) => ({
-    value: i.value, focused: i === active, s: i.selectionStart, e: i.selectionEnd,
-  }));
   draw();
   KEEP_SCROLL.forEach((c, k) => { const x = el.querySelector('.' + c); if (x && scrolls[k]) x.scrollTop = scrolls[k]; });
-  const now = [...el.querySelectorAll('input.ctt-tadd-input')];
-  inputs.forEach((st, k) => {
-    const i = now[k];
-    if (!i) return;
-    if (st.value && !i.value) { i.value = st.value; i.closest('.ctt-tadd') && i.closest('.ctt-tadd').addClass('is-open'); }
-    if (st.focused && document.activeElement !== i) {
-      i.focus();
-      try { i.setSelectionRange(st.s, st.e); } catch (e) { /* 없음 */ }
-    }
-  });
 }
 
 function renderTimetable(plugin, containerEl, opts) {
