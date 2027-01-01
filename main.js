@@ -3432,7 +3432,7 @@ class ClassTimetablePlugin extends Plugin {
     if (!this.nav) this.nav = { weekOffset: 0, navAt: 0, upcomingOpen: false };
     if (!this.embeds) this.embeds = new Set();
     if (!this.mode) this.mode = 'view';
-    this.ui = { dayOffset: 0, lastTab: '', anim: '', widgetOpen: false, memoOpen: {}, memoEdit: '', memoDraft: null, trashOpen: false, examDraft: null };
+    this.ui = { dayOffset: 0, lastTab: '', anim: '', widgetOpen: false, memoOpen: {}, memoEdit: '', memoDraft: null, trashOpen: false, examDrafts: {} };
     this.reminded = new Set();
     this.lastUndo = null;
   }
@@ -6355,18 +6355,24 @@ function renderExamPanel(plugin, parent, o) {
   }
 }
 
-// 더하는 칸. 접혀 있다가 누르면 펼쳐진다. 고른 것은 ui.examDraft 에 맡겨, 다시 그려져도 남는다.
+// 더하는 칸. 접혀 있다가 누르면 펼쳐진다. 고른 것은 ui.examDrafts 에 맡겨, 다시 그려져도 남는다.
+// 칸마다(사이드바 · 수업마다의 책장) 따로 맡긴다. 하나를 같이 쓰면 둘 다 열려 있을 때 그릴 때마다 서로의 것을 지운다.
 function renderExamInput(plugin, parent, o) {
   const ui = plugin.ui || {};
   const ctx = o.ctx;
-  if (!ui.examDraft || ui.examDraft.ctx !== ctx) {
+  const where = ctx + (o.course ? '|' + o.course.key : '');
+  const drafts = ui.examDrafts || (ui.examDrafts = {});
+  // 하루가 지났는데 적던 제목이 없으면 새로 시작한다. 켜 둔 채 다음 날이 되면 어제 날짜로 더해진다
+  const today = ymd(new Date());
+  if (!drafts[where] || (drafts[where].day !== today && !drafts[where].title.trim())) {
     const hit = plugin.classNow();
-    ui.examDraft = {
-      ctx, open: false, kind: 'due', title: '', date: ymd(new Date()), time: '', note: null,
+    drafts[where] = {
+      day: today,
+      open: false, kind: 'due', title: '', date: today, time: '', note: null,
       courseKey: o.course ? o.course.key : (hit && hit.gap < 0 ? hit.course.key : ''),
     };
   }
-  const st = ui.examDraft;
+  const st = drafts[where];
   if (o.course) st.courseKey = o.course.key;
 
   const box = parent.createDiv({ cls: 'ctt-exadd' + (st.open ? ' is-open' : '') });
