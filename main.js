@@ -1438,6 +1438,13 @@ const I18N_V40 = {
     importTitle: '시간표 한 번에 등록', importCmd: '시간표 한 번에 등록 (붙여넣기 · .ics)',
     importIntro: '학교 포털 · 엑셀 · 메모에서 복사해 붙여넣거나, 캘린더에서 내보낸 .ics 파일을 고르세요. 만들기 전에 미리 보여 줍니다.',
     importPaste: '붙여넣기', importIcs: '.ics 파일',
+    importDated: '일회성 .ics', importDatedCourse: '기존 수업 선택', importDatedPickCourse: '수업을 선택하세요',
+    importDatedHint: '이 수업의 일정만 담긴 파일을 고르세요. 같은 날의 시작·종료 시각(분 단위)만 추가합니다. 지역 시각과 UTC만 지원하며, TZID·종일·반복·취소 일정은 제외합니다. 기존 일정은 수정하지 않습니다.',
+    importDatedZone: 'UTC 시각은 현재 기기의 시간대({zone})로 변환됩니다.', importDatedSkipped: '지원하지 않는 일정 {n}개를 제외했습니다.',
+    importDatedDuplicate: '이미 있는 시간 또는 중복 {n}개는 추가하지 않습니다.', importDatedInvalid: '파일이 잘못되었거나 제한을 넘었습니다. 다른 파일을 고르세요.',
+    importDatedGo: '선택한 수업에 {n}회 추가', importDatedNone: '추가할 일정이 없습니다', importDatedChanged: '수업이 변경되었습니다. 다시 확인하세요.',
+    importDatedDone: '{n}회 추가했습니다.', importDatedRead: '파일 읽는 중…',
+
     importPastePh: '통계학 월,수 10:30-12:00 301호\n선형대수 화 9:00-10:15 @ 공학관 204\n심리학개론 | 목 13:00-15:00 | 인문관 101',
     importPasteHint: '한 줄에 수업 하나: 이름 · 요일 · 시간 · 강의실. 요일은 월수 · 월,수 · Mon/Wed 모두 됩니다.',
     importIcsHint: '매주 반복하는 일정만 수업으로 읽습니다. 격주 일정은 홀수·짝수 주가 됩니다.',
@@ -1517,6 +1524,13 @@ const I18N_V40 = {
     importTitle: 'Add your whole timetable', importCmd: 'Add your whole timetable (paste · .ics)',
     importIntro: 'Paste rows copied from your school portal, a spreadsheet or a note — or pick an .ics file exported from a calendar. You see the result before anything is created.',
     importPaste: 'Paste', importIcs: '.ics file',
+    importDated: 'One-time .ics', importDatedCourse: 'Select an existing class', importDatedPickCourse: 'Choose a class',
+    importDatedHint: 'Choose a file containing sessions for this class only. Same-day, minute-precision start/end times are added. Floating local time and UTC are supported; TZID, all-day, recurring and cancelled events are excluded. Existing sessions are never replaced.',
+    importDatedZone: 'UTC times are converted to this device’s time zone ({zone}).', importDatedSkipped: '{n} unsupported events excluded.',
+    importDatedDuplicate: '{n} existing or duplicate sessions will not be added.', importDatedInvalid: 'Invalid file or import limit exceeded. Choose another file.',
+    importDatedGo: 'Add {n} sessions to selected class', importDatedNone: 'No sessions to add', importDatedChanged: 'The class changed. Review again.',
+    importDatedDone: 'Added {n} sessions.', importDatedRead: 'Reading file…',
+
     importPastePh: 'Statistics Mon,Wed 10:30-12:00 Room 301\nLinear Algebra Tue 9:00-10:15 @ Hall B\nPsychology | Thu 13:00-15:00 | Room 101',
     importPasteHint: 'One class per line: name · days · time · room. Days can be Mon/Wed, Mon,Wed or MW.',
     importIcsHint: 'Only weekly repeating events become classes. Every-other-week events become odd or even weeks.',
@@ -1592,6 +1606,13 @@ const I18N_V40 = {
     importTitle: '一次录入课程表', importCmd: '一次录入课程表（粘贴 · .ics）',
     importIntro: '粘贴从教务系统、表格或备忘录复制的内容，或选择日历导出的 .ics 文件。创建前会先预览。',
     importPaste: '粘贴', importIcs: '.ics 文件',
+    importDated: '单次 .ics', importDatedCourse: '选择已有课程', importDatedPickCourse: '请选择课程',
+    importDatedHint: '请选择只包含该课程的日程文件。仅添加当天起止、精确到分钟的时段。支持本地浮动时间和 UTC；排除 TZID、全天、重复及已取消的日程。不替换已有时段。',
+    importDatedZone: 'UTC 时间转换为当前设备时区（{zone}）。', importDatedSkipped: '已排除 {n} 个不支持的日程。',
+    importDatedDuplicate: '不添加 {n} 个已有或重复时段。', importDatedInvalid: '文件无效或超出导入限制。请选择其他文件。',
+    importDatedGo: '向所选课程添加 {n} 个时段', importDatedNone: '没有可添加的时段', importDatedChanged: '课程已发生变化，请重新确认。',
+    importDatedDone: '已添加 {n} 个时段。', importDatedRead: '正在读取文件…',
+
     importPastePh: '统计学 一,三 10:30-12:00 301教室\n线性代数 二 9:00-10:15 @ 工学楼 204\n心理学导论 | 四 13:00-15:00 | 文科楼 101',
     importPasteHint: '每行一门课：名称 · 星期 · 时间 · 教室。星期可写 一三、一,三 或 Mon/Wed。',
     importIcsHint: '只把每周重复的日程读作课程。隔周的日程会成为单周或双周。',
@@ -1667,6 +1688,13 @@ const I18N_V40 = {
     importTitle: '時間割をまとめて登録', importCmd: '時間割をまとめて登録（貼り付け · .ics）',
     importIntro: '学校のポータル・表計算・メモからコピーして貼り付けるか、カレンダーから書き出した .ics ファイルを選んでください。作る前にプレビューします。',
     importPaste: '貼り付け', importIcs: '.ics ファイル',
+    importDated: '単発 .ics', importDatedCourse: '既存の授業を選択', importDatedPickCourse: '授業を選んでください',
+    importDatedHint: 'この授業だけの予定ファイルを選択してください。同日内の分単位の開始・終了時刻を追加します。ローカル時刻と UTC のみをサポートし、TZID・終日・繰り返し・取消済みの予定は除外します。既存の時刻は置き換えません。',
+    importDatedZone: 'UTC 時刻は現在の端末のタイムゾーン（{zone}）に変換されます。', importDatedSkipped: '未対応の予定 {n} 件を除外しました。',
+    importDatedDuplicate: '既存または重複する {n} 件は追加しません。', importDatedInvalid: '無効なファイルか、インポート上限を超えています。別のファイルを選んでください。',
+    importDatedGo: '選択した授業に {n} 件追加', importDatedNone: '追加する予定はありません', importDatedChanged: '授業が変更されました。再確認してください。',
+    importDatedDone: '{n} 件を追加しました。', importDatedRead: 'ファイルを読み込み中…',
+
     importPastePh: '統計学 月,水 10:30-12:00 301教室\n線形代数 火 9:00-10:15 @ 工学棟 204\n心理学入門 | 木 13:00-15:00 | 文学棟 101',
     importPasteHint: '1 行に授業 1 つ：名前 · 曜日 · 時間 · 教室。曜日は 月水、月,水、Mon/Wed のどれでも読めます。',
     importIcsHint: '毎週繰り返す予定だけを授業として読みます。隔週の予定は奇数週・偶数週になります。',
@@ -3075,6 +3103,132 @@ function parseIcs(text, settings) {
     addImported(map, title, days.map((day) => ({ day, start: start.minutes, end: endMin, location, parity })));
   }
   return { courses: [...map.values()], errors: [], skipped };
+}
+
+
+// Separate, opt-in dated import. Do not reinterpret the established weekly importer.
+const DATED_ICS_MAX_BYTES = 2 * 1024 * 1024;
+const DATED_ICS_MAX_EVENTS = 200;
+function datedIcsWhen(prop) {
+  if (!prop || !/^(?:DTSTART|DTEND)(?:;VALUE=DATE-TIME)?$/i.test(prop.head)) return null;
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})00(Z?)$/.exec(prop.val);
+  if (!m) return null;
+  const [,y,mo,d,h,mi,z] = m;
+  const date = y+'-'+mo+'-'+d;
+  if (+y < 1900 || +y > 9999 || !parseYmd(date) || +h > 23 || +mi > 59) return null;
+  if (!z) return { date, minutes: +h*60 + +mi, utc: false };
+  const time = new Date(Date.UTC(+y,+mo-1,+d,+h,+mi));
+  // A dated slot stores local wall time, not an offset: exclude clock-transition days.
+  if (new Date(time.getTime()-86400000).getTimezoneOffset() !== time.getTimezoneOffset()
+    || new Date(time.getTime()+86400000).getTimezoneOffset() !== time.getTimezoneOffset()) return null;
+  return { date: ymd(time), minutes: time.getHours()*60+time.getMinutes(), utc: true };
+}
+
+// Decode TEXT once, without reinterpreting literal backslashes. Parameterized
+// SUMMARY/LOCATION (including quoted ALTREP URIs) are not interpreted.
+function datedIcsText(prop, key) {
+  if (!prop) return '';
+  if (prop.head.toUpperCase()!==key) return null;
+  let invalid=false;
+  const value=prop.val.replace(/\\([\s\S]|$)/g,(_,c)=>{
+    if(c==='n'||c==='N')return '\n';
+    if(c===','||c===';'||c==='\\')return c;
+    invalid=true;return '';
+  });
+  return invalid?null:value.replace(/\s+/g,' ').trim();
+}
+
+function parseDatedIcs(text) {
+  const bad = () => ({ events: [], excluded: [], skipped: 0, invalid: true });
+  if (typeof text !== 'string' || new TextEncoder().encode(text).length > DATED_ICS_MAX_BYTES || /[\0]/.test(text)) return bad();
+  const lines = text.replace(/^\uFEFF/,'').replace(/\r?\n[ \t]/g,'').split(/\r?\n/);
+  const stack = [], events = [];
+  let calendar = false, ended = false, cur = null, method = null, version = null, prodId = null;
+  for (const line of lines) {
+    if (!line) continue;
+    const m = /^(BEGIN|END):([A-Z0-9-]+)$/i.exec(line);
+    if (m) {
+      const token = m[2].toUpperCase();
+      if (m[1].toUpperCase() === 'BEGIN') {
+        if (!stack.length) {
+          if (token !== 'VCALENDAR' || calendar || ended) return bad();
+          calendar = true;
+        } else if (token === 'VCALENDAR' || (token === 'VEVENT' && (stack.length !== 1 || stack[0] !== 'VCALENDAR'))) return bad();
+        stack.push(token);
+        if (token === 'VEVENT') cur = { props: Object.create(null), duplicate: false };
+        if (stack.length > 8) return bad();
+      } else {
+        if (stack.pop() !== token) return bad();
+        if (token === 'VEVENT') {
+          events.push(cur); cur = null;
+          if (events.length > DATED_ICS_MAX_EVENTS) return bad();
+        }
+        if (token === 'VCALENDAR') ended = true;
+      }
+      continue;
+    }
+    if (!stack.length) return bad();
+    const colon = line.indexOf(':');
+    if (colon < 1) return bad();
+    const head = line.slice(0,colon), key = head.split(';')[0].toUpperCase(), val = line.slice(colon+1);
+    if (!/^[A-Z0-9-]+$/.test(key)) return bad();
+    if (stack.length === 1) {
+      if (key === 'METHOD') { if (method!==null || head.toUpperCase()!=='METHOD' || !val) return bad(); method=val.toUpperCase(); }
+      if (key === 'VERSION') { if (version!==null || head.toUpperCase()!=='VERSION') return bad(); version=val; }
+      if (key === 'PRODID') { if (prodId!==null || head.toUpperCase()!=='PRODID' || !val.trim()) return bad(); prodId=val; }
+    }
+    if (stack.length === 2 && cur && stack[1] === 'VEVENT') {
+      const singular = ['UID','SUMMARY','DTSTART','DTEND','DURATION','LOCATION','STATUS','RRULE','RDATE','EXDATE','EXRULE','RECURRENCE-ID'];
+      if (!singular.includes(key)) continue;
+      if (cur.props[key]) cur.duplicate = true;
+      else cur.props[key] = { head, val };
+    }
+  }
+  if (!calendar || !ended || stack.length || version!=='2.0' || prodId===null || (method!==null && method!=='PUBLISH')) return bad();
+  const uids = new Map();
+  for (const e of events) {
+    const uid = e.props.UID && e.props.UID.val;
+    if (uid) uids.set(uid,(uids.get(uid)||0)+1);
+  }
+  const out = [], excluded = [], clean = (prop) => icsUnescape(prop && prop.val).replace(/\s+/g,' ').trim();
+  const reject=(ev)=>excluded.push({title:clean(ev.SUMMARY).slice(0,300),start:clean(ev.DTSTART).slice(0,80)});
+  for (const e of events) {
+    const ev=e.props, uid=ev.UID && ev.UID.val, title=datedIcsText(ev.SUMMARY,'SUMMARY'), location=datedIcsText(ev.LOCATION,'LOCATION');
+    const start=datedIcsWhen(ev.DTSTART), end=datedIcsWhen(ev.DTEND);
+    if (e.duplicate || !uid || ev.UID.head.toUpperCase() !== 'UID' || uids.get(uid)!==1 || !title || location===null ||
+        ['RRULE','RDATE','EXDATE','EXRULE','RECURRENCE-ID','DURATION'].some(k=>ev[k]) ||
+        (ev.STATUS && (ev.STATUS.head.toUpperCase() !== 'STATUS' || ev.STATUS.val.toUpperCase()!=='CONFIRMED')) ||
+        !start || !end || start.utc!==end.utc || start.date!==end.date || end.minutes<=start.minutes ||
+        title.length>300 || location.length>300 || /[\x00-\x1f\x7f]/.test(title+location)) { reject(ev); continue; }
+    const slot = {day: weekdayOfDate(start.date), date:start.date,start:start.minutes,end:end.minutes,parity:'',location};
+    // Use the existing storage parser as an exact round-trip guard.
+    const round=parseSlot(formatSlot(slot));
+    if (!round || formatSlot(round)!==formatSlot(slot)) {reject(ev); continue;}
+    out.push({title,slot});
+  }
+  return { events:out, excluded, skipped:excluded.length, invalid:false };
+}
+
+// Preserve original raw rows, even an old row the current parser does not understand.
+function datedScheduleSnapshot(fm) {
+  if (!fm || fm.schedule==null) return null;
+  const raw=Array.isArray(fm.schedule)?fm.schedule:[fm.schedule];
+  if (!raw.every(v=>typeof v==='string')) return null;
+  return JSON.stringify([fm.schedule, fm.semester==null?null:String(fm.semester), fm.title==null?null:String(fm.title)]);
+}
+function planDatedAppend(fm, events) {
+  const snapshot=datedScheduleSnapshot(fm);
+  if (snapshot==null) return null;
+  const raw=Array.isArray(fm.schedule)?fm.schedule.slice():[fm.schedule];
+  const seen=new Set(raw.map(parseSlot).filter(Boolean).map(formatSlot)), adding=[];
+  let duplicates=0;
+  for (const ev of events) {
+    const formatted=formatSlot(ev.slot);
+    if (seen.has(formatted)) {duplicates++; continue;}
+    seen.add(formatted);adding.push(ev);
+    raw.push(formatted);
+  }
+  return { snapshot, raw, adding, duplicates };
 }
 
 function icsLocal(date, minutes) {
@@ -9124,6 +9278,8 @@ class ImportModal extends Modal {
     this.text = '';
     this.parsed = { courses: [], errors: [], skipped: 0 };
     this.fileName = '';
+    this.datedFileName = ''; this.datedParsed = null; this.datedTarget = ''; this.datedPlan = null;
+    this.datedRead = 0; this.datedBusy = false; this.datedReading = false; this.closed = false;
     this.base = plugin.importBase();
   }
 
@@ -9137,15 +9293,15 @@ class ImportModal extends Modal {
 
     const seg = contentEl.createDiv({ cls: 'ctt-seg' });
     this.segBtns = {};
-    for (const [id, label] of [['paste', t('importPaste')], ['ics', t('importIcs')]]) {
+    for (const [id, label] of [['paste', t('importPaste')], ['ics', t('importIcs')], ['dated', t('importDated')]]) {
       const b = seg.createEl('button', { cls: 'ctt-seg-btn', text: label });
-      b.onclick = () => { this.mode = id; this.draw(); };
+      b.onclick = () => { if (this.datedBusy) return; if (this.mode !== id) { this.datedRead++; this.datedReading = false; } this.mode = id; this.draw(); };
       this.segBtns[id] = b;
     }
     this.body = contentEl.createDiv({ cls: 'ctt-import-body' });
     this.preview = contentEl.createDiv({ cls: 'ctt-import-preview' });
 
-    const dest = contentEl.createDiv({ cls: 'ctt-field' });
+    const dest = this.dest = contentEl.createDiv({ cls: 'ctt-field' });
     dest.createDiv({ cls: 'ctt-field-label', text: t('importWhere') });
     this.destBtn = dest.createEl('button', { cls: 'ctt-folder-btn is-set' });
     this.destBtn.onclick = () => new FolderPickModal(this.plugin, {
@@ -9167,6 +9323,9 @@ class ImportModal extends Modal {
     for (const [id, b] of Object.entries(this.segBtns)) b.toggleClass('is-on', id === this.mode);
     const el = this.body;
     el.empty();
+    this.dest.toggleClass('is-hidden', this.mode === 'dated');
+    this.contentEl.toggleClass('ctt-import-dated', this.mode === 'dated');
+    if (this.mode === 'dated') { this.drawDated(el); this.paintDatedPreview(); return; }
     if (this.mode === 'paste') {
       const ta = el.createEl('textarea', { cls: 'ctt-import-text' });
       ta.rows = 7;
@@ -9190,6 +9349,7 @@ class ImportModal extends Modal {
         if (!f) return;
         try {
           const text = await f.text();
+          if (this.closed || this.mode !== 'ics') return;
           this.fileName = f.name;
           this.parsed = parseIcs(text, this.plugin.settings);
         } catch (e) { failNotice('icsFail', {}, e); return; }
@@ -9199,6 +9359,107 @@ class ImportModal extends Modal {
       if (!this.fileName) this.parsed = { courses: [], errors: [], skipped: 0 };
     }
     this.paintPreview();
+  }
+
+  drawDated(el) {
+    const field=el.createDiv({cls:'ctt-field'});
+    field.createDiv({cls:'ctt-field-label',text:t('importDatedCourse')});
+    const select=field.createEl('select',{cls:'dropdown ctt-select ctt-dated-target'});
+    select.setAttr('aria-label',t('importDatedCourse'));
+    select.createEl('option',{text:t('importDatedPickCourse')}).value='';
+    const courses=this.plugin.getCourses().courses;
+    for (const c of courses) select.createEl('option',{text:c.name+' — '+c.key}).value=c.key;
+    select.value=courses.some(c=>c.key===this.datedTarget)?this.datedTarget:'';
+    this.datedTarget=select.value;
+    select.disabled=this.datedBusy;
+    select.onchange=()=>{this.datedTarget=select.value;this.paintDatedPreview();};
+    const pick=el.createDiv({cls:'ctt-import-file'});
+    const input=pick.createEl('input',{type:'file',cls:'ctt-dated-file'});
+    input.accept='.ics,text/calendar'; input.style.display='none'; input.disabled=this.datedBusy;
+    const btn=pick.createEl('button',{cls:'ctt-pill is-primary'});
+    btn.createSpan({text:this.datedReading?t('importDatedRead'):this.datedFileName||t('importPick')});
+    btn.disabled=this.datedBusy; btn.onclick=()=>input.click();
+    input.onchange=async()=>{
+      const f=input.files&&input.files[0];if(!f||this.datedBusy)return;
+      const read=++this.datedRead;this.datedReading=true;this.datedParsed=null;this.datedFileName='';this.paintDatedPreview();
+      let parsed;
+      try {
+        if(f.size>DATED_ICS_MAX_BYTES) throw Error('limit');
+        const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+        parsed=parseDatedIcs(text);
+      } catch(e) {parsed={events:[],skipped:0,invalid:true};}
+      if(this.closed||this.mode!=='dated'||read!==this.datedRead)return;
+      this.datedReading=false;this.datedParsed=parsed;this.datedFileName=f.name;this.draw();
+    };
+    el.createDiv({cls:'ctt-field-hint',text:t('importDatedHint')});
+    el.createDiv({cls:'ctt-field-hint',text:t('importDatedZone',{zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'local'})});
+  }
+
+  paintDatedPreview() {
+    const el=this.preview;el.empty();this.datedPlan=null;
+    this.go.disabled=true;this.go.setText(t('importDatedNone'));
+    const parsed=this.datedParsed;
+    if (this.datedReading) {el.createDiv({cls:'ctt-field-hint',text:t('importDatedRead')});return;}
+    if (!parsed) return;
+    if (parsed.invalid) {el.createDiv({cls:'ctt-import-err',text:t('importDatedInvalid')});return;}
+    const course=this.plugin.courseByKey(this.datedTarget);
+    let additions=parsed.events;
+    if (course && course.file) {
+      el.createDiv({cls:'ctt-field-hint ctt-dated-targetpath',text:course.key});
+      const cache=this.plugin.app.metadataCache.getFileCache(course.file);
+      const pending=this.plugin.pending&&this.plugin.pending.get(course.file.path);
+      if (!pending) {
+        const plan=planDatedAppend(cache&&cache.frontmatter,parsed.events);
+        if (plan) {
+          this.datedPlan={...plan,file:course.file,path:course.key};
+          additions=plan.adding;
+          if(plan.duplicates)el.createDiv({cls:'ctt-field-hint ctt-dated-duplicate',text:t('importDatedDuplicate',{n:plan.duplicates})});
+        }
+      }
+      if(!this.datedPlan)el.createDiv({cls:'ctt-import-err',text:t('importDatedChanged')});
+    }
+    if(parsed.skipped){
+      const details=el.createEl('details',{cls:'ctt-dated-exclusions'});
+      details.createEl('summary',{cls:'ctt-field-hint ctt-dated-skipped',text:t('importDatedSkipped',{n:parsed.skipped})});
+      for(const e of parsed.excluded)details.createDiv({cls:'ctt-field-hint ctt-dated-excluded',text:[e.title,e.start].filter(Boolean).join(' — ')||'—'});
+    }
+    const list=el.createDiv({cls:'ctt-import-list'});
+    for(const ev of additions) {
+      const row=list.createDiv({cls:'ctt-import-row ctt-dated-row'});
+      const main=row.createDiv({cls:'ctt-import-main'});
+      main.createDiv({cls:'ctt-import-name',text:ev.title});
+      main.createDiv({cls:'ctt-import-when',text:formatSlot(ev.slot)});
+    }
+    if(this.datedPlan&&additions.length&&!this.datedBusy) {
+      this.go.setText(t('importDatedGo',{n:additions.length}));this.go.disabled=false;
+    }
+  }
+
+  async commitDated() {
+    const plan=this.datedPlan;
+    if(this.datedBusy||!plan||!plan.adding.length)return;
+    this.datedBusy=true;this.go.disabled=true;
+    const path=plan.path, file=plan.file;
+    try {
+      const course=this.plugin.courseByKey(path);
+      if (!course||course.file!==file||file.path!==path||this.plugin.app.vault.getAbstractFileByPath(path)!==file) throw Error(t('importDatedChanged'));
+      let saved=false;
+      await this.plugin.app.fileManager.processFrontMatter(file,(fm)=>{
+        if (file.path!==path||this.plugin.app.vault.getAbstractFileByPath(path)!==file||datedScheduleSnapshot(fm)!==plan.snapshot) throw Error(t('importDatedChanged'));
+        fm.schedule=plan.raw.slice();saved=true;
+      });
+      if(!saved)throw Error(t('importDatedChanged'));
+      this.plugin.markPending(path,{schedule:plan.raw.slice()});
+      this.plugin.refreshAll();
+      new Notice(t('importDatedDone',{n:plan.adding.length}));
+      this.close();
+      if(this.plugin.settings.tab!=='week')this.plugin.setTab('week');
+      this.plugin.activateView();
+    } catch(e) {
+      failNotice('errSaveCourse',{},e);
+      this.datedBusy=false;
+      if(!this.closed)this.draw();
+    }
   }
 
   paintPreview() {
@@ -9236,6 +9497,7 @@ class ImportModal extends Modal {
   }
 
   async commit() {
+    if(this.mode==='dated')return this.commitDated();
     const list = this.parsed.courses;
     if (!list.length) return;
     this.close();
@@ -9244,7 +9506,7 @@ class ImportModal extends Modal {
     this.plugin.activateView();
   }
 
-  onClose() { this.contentEl.empty(); }
+  onClose() { this.closed=true;this.datedRead++;this.contentEl.empty(); }
 }
 
 /* ── 새 학기 ──

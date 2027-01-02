@@ -832,6 +832,9 @@ function showNote(file) {
   viewHost.createEl('pre', { text: shown });
 }
 
+// The demo already renders the timetable sidebar. Represent that existing leaf
+// so activating it follows the real plugin's existing-view branch.
+const timetableLeaf = { view: null };
 const mainLeaf = {
   view: null,
   async setViewState(st) {
@@ -909,7 +912,7 @@ const app = {
     },
   },
   workspace: {
-    getLeavesOfType: (t) => (t === FOLDER_VIEW_TYPE && folderView ? [mainLeaf] : []),
+    getLeavesOfType: (t) => (t === VIEW_TYPE ? [timetableLeaf] : t === FOLDER_VIEW_TYPE && folderView ? [mainLeaf] : []),
     getLeaf: () => mainLeaf,
     getMostRecentLeaf: () => mainLeaf,
     revealLeaf: () => {},

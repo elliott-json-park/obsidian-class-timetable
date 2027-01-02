@@ -157,6 +157,28 @@ Days can be `Mon/Wed`, `Mon,Wed`, `MWF`, `TTh`, `MoWeFr`, `월수` or `月水`; 
 
 The `.ics` tab reads weekly repeating events from a calendar export; every-other-week events become odd or even weeks. Nothing is fetched; you pick a file.
 
+For irregular or block schedules, use **One-time .ics** instead. Choose a class
+that already exists, then select a calendar file containing only that class's
+sessions. Review each dated row, the exact destination note, and any excluded
+events before you add the sessions. The event summary is shown for review but
+does not rename the class. The date, start/end time and location become dated
+`schedule:` rows. Existing rows and other properties are preserved; equivalent
+date/time/location rows are skipped on reimport. This is an append, not a
+calendar synchronizer: changed times or locations are not automatically
+replacements and should be reviewed in the existing class.
+
+This opt-in importer accepts complete UTF-8 iCalendar 2.0 files (VERSION and PRODID required) up to 2 MiB and 200
+VEVENTs, explicit same-local-day DTSTART/DTEND with minute precision, floating
+wall times (the class timetable stores wall-clock slots rather than instants)
+and UTC times (converted to the current device's time zone). It
+excludes named TZID time zones, all-day events, midnight/overnight spans,
+non-zero seconds, UTC events near local clock transitions, DURATION-only
+events, parameterized SUMMARY/LOCATION and invalid TEXT escapes, recurrence rules/dates/exceptions and repeated UIDs, cancelled or
+tentative events, invalid or ambiguous timestamps, and non-PUBLISH calendar
+methods. Exclusions are listed in the preview. No existing class is chosen
+automatically and no new class or notes are created. The weekly .ics importer
+and its existing time semantics are unchanged.
+
 ## Export to a calendar
 
 Settings → *Export to calendar (.ics)*, or the command. The file goes to your attachments folder: the semester's classes as weekly events from the semester start to its end (16 weeks if no end is set), with cancelled days and days without classes left out, plus every exam and unfinished assignment with a reminder the day before. Import it in Google Calendar, Apple Calendar or Outlook.
