@@ -2805,7 +2805,7 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 /* 그래도 칸이 좁으면 아이콘이 먼저 줄어들지 않게 */
 :is(.ctt-root, .ctf-root, .ctt-modal, .ctt-settings) :is(.ctt-add, .ctt-iconbtn, .ctt-weekbtn) .svg-icon { flex-shrink: 0; }
 
-/* The request to star the repository (star window). It takes the theme's own
+/* The request for a star or a coffee (star window). It takes the theme's own
    accent and colors, so it fits whatever theme is in use. */
 .modal.star-ask-modal {
   width: min(340px, calc(100vw - 32px));
@@ -2854,17 +2854,8 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 }
 .star-ask-cta-icon { display: flex; }
 .star-ask-cta-icon svg { width: 15px; height: 15px; fill: currentColor; }
-.star-ask .star-ask-later {
-  margin-top: 6px;
-  background: none;
-  box-shadow: none;
-  border: none;
-  color: var(--text-faint);
-  font-size: var(--font-ui-small);
-  padding: 6px;
-  height: auto;
-}
-.star-ask .star-ask-later:hover { color: var(--text-muted); background: none; }
+.star-ask .star-ask-cta + .star-ask-cta { margin-top: 8px; }
+.star-ask-cta-icon.is-coffee svg { fill: none; }
 @keyframes star-ask-pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes star-ask-glow { 50% { transform: scale(1.15); opacity: 0.6; } }
 @keyframes star-ask-twinkle { 50% { transform: scale(1.08) rotate(8deg); } }
