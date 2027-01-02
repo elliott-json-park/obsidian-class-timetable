@@ -3440,7 +3440,7 @@ class ClassTimetablePlugin extends Plugin {
     if (!this.nav) this.nav = { weekOffset: 0, navAt: 0, upcomingOpen: false };
     if (!this.embeds) this.embeds = new Set();
     if (!this.mode) this.mode = 'view';
-    this.ui = { dayOffset: 0, lastTab: '', anim: '', widgetOpen: false, memoOpen: {}, memoEdit: '', memoDraft: null, trashOpen: false, examDraft: null };
+    this.ui = { dayOffset: 0, lastTab: '', anim: '', widgetOpen: false, memoOpen: {}, memoEdit: '', memoDraft: null, trashOpen: false, examDrafts: {} };
     this.reminded = new Set();
     this.lastUndo = null;
   }
@@ -5125,21 +5125,8 @@ function keepState(el, draw) {
   // 메모 · 시험/과제를 적는 중이면 지금은 그리지 않고, 손을 뗄 때 그린다 (keepField)
   if (active && el.contains(active) && active.classList.contains('ctt-keep')) { KEEP_SKIPPED = true; return; }
   const scrolls = KEEP_SCROLL.map((c) => { const x = el.querySelector('.' + c); return x ? x.scrollTop : 0; });
-  const inputs = [...el.querySelectorAll('input.ctt-tadd-input')].map((i) => ({
-    value: i.value, focused: i === active, s: i.selectionStart, e: i.selectionEnd,
-  }));
   draw();
   KEEP_SCROLL.forEach((c, k) => { const x = el.querySelector('.' + c); if (x && scrolls[k]) x.scrollTop = scrolls[k]; });
-  const now = [...el.querySelectorAll('input.ctt-tadd-input')];
-  inputs.forEach((st, k) => {
-    const i = now[k];
-    if (!i) return;
-    if (st.value && !i.value) { i.value = st.value; i.closest('.ctt-tadd') && i.closest('.ctt-tadd').addClass('is-open'); }
-    if (st.focused && document.activeElement !== i) {
-      i.focus();
-      try { i.setSelectionRange(st.s, st.e); } catch (e) { /* 없음 */ }
-    }
-  });
 }
 
 function renderTimetable(plugin, containerEl, opts) {
@@ -6374,18 +6361,24 @@ function renderExamPanel(plugin, parent, o) {
   }
 }
 
-// 더하는 칸. 접혀 있다가 누르면 펼쳐진다. 고른 것은 ui.examDraft 에 맡겨, 다시 그려져도 남는다.
+// 더하는 칸. 접혀 있다가 누르면 펼쳐진다. 고른 것은 ui.examDrafts 에 맡겨, 다시 그려져도 남는다.
+// 칸마다(사이드바 · 수업마다의 책장) 따로 맡긴다. 하나를 같이 쓰면 둘 다 열려 있을 때 그릴 때마다 서로의 것을 지운다.
 function renderExamInput(plugin, parent, o) {
   const ui = plugin.ui || {};
   const ctx = o.ctx;
-  if (!ui.examDraft || ui.examDraft.ctx !== ctx) {
+  const where = ctx + (o.course ? '|' + o.course.key : '');
+  const drafts = ui.examDrafts || (ui.examDrafts = {});
+  // 하루가 지났는데 적던 제목이 없으면 새로 시작한다. 켜 둔 채 다음 날이 되면 어제 날짜로 더해진다
+  const today = ymd(new Date());
+  if (!drafts[where] || (drafts[where].day !== today && !drafts[where].title.trim())) {
     const hit = plugin.classNow();
-    ui.examDraft = {
-      ctx, open: false, kind: 'due', title: '', date: ymd(new Date()), time: '', note: null,
+    drafts[where] = {
+      day: today,
+      open: false, kind: 'due', title: '', date: today, time: '', note: null,
       courseKey: o.course ? o.course.key : (hit && hit.gap < 0 ? hit.course.key : ''),
     };
   }
-  const st = ui.examDraft;
+  const st = drafts[where];
   if (o.course) st.courseKey = o.course.key;
 
   const box = parent.createDiv({ cls: 'ctt-exadd' + (st.open ? ' is-open' : '') });
