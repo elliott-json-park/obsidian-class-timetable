@@ -270,9 +270,9 @@ The plugin makes no network requests and collects nothing. It only writes to the
 
 Something broken, or something your semester needs that is not here? [Report a bug](https://github.com/elliott-json-park/obsidian-class-timetable/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/elliott-json-park/obsidian-class-timetable/issues/new?template=feature_request.yml). The same two links are at the bottom of the plugin's settings. Questions and setups go in [Discussions](https://github.com/elliott-json-park/obsidian-class-timetable/discussions). 한국어로 적으셔도 됩니다.
 
-## One-time message
+## Message after an update
 
-After you update Class Timetable, the first time you open the timetable yourself, a small window asks you to star this repository on GitHub if you find the plugin useful. It appears **once**, only for people who updated (never on a fresh install), never at start-up, and never again after that. Its button opens the repository in your browser only when you press it, and nothing in the plugin depends on it. There are no other messages or ads.
+After you update Class Timetable, the first time you open the timetable yourself, a small window asks for a GitHub star or a [coffee](https://buymeacoffee.com/elliottpark) if you find the plugin useful. It appears once per new version, only for people who updated (never on a fresh install) and never at start-up. Close it with the ✕ or Esc. Once you press the star button, the window no longer asks for a star. Its buttons open a page in your browser only when you press them, and nothing in the plugin depends on it. There are no other messages or ads.
 
 ## Support
 
