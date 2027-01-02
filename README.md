@@ -110,7 +110,8 @@ You rarely type any of this. Add exams and assignments in the **Coursework** tab
 
 - **Exam or assignment.** An exam can have a time (`13:00` or `13:00-15:00`); an assignment is a date and a title.
 - **Link a note.** Create one or pick an existing one when you add or edit an item, or write `[[the note]]` at the end of the line yourself (a QuickAdd macro can do it too). Clicking the item then opens that note, and renaming the note updates the line. A new note goes where the class's lecture notes go.
-- **Click one to edit it** (if it has a note, *Edit* is in the right-click menu), right-click for *Mark as done* and *Delete*. Done adds a `✓` to the end of the line, so the record stays.
+- **Click one to edit it** (if it has a note, *Edit* is in the right-click menu), right-click for *Mark as done* and *Delete*. The edit window has a *Remove* button too. Done adds a `✓` to the end of the line, so the record stays.
+- **A new item lights up.** It glows in its class color for a moment and scrolls into view. The form folds and keeps the class, type and date for the next one. The form warns you if the class already has an item with the same type, date, start time and title. It ignores capitalization and extra spaces.
 - **Missed assignments stay.** An unfinished one that has passed stays in red (*2d late*) until you tick it.
 - **Done items step back.** They stay struck through with a ✓, and leave the list 7 days after their date.
 - **The order is yours.** Drag the handle in the Coursework tab to reorder a class's items. The order is kept in the plugin's settings, not in your notes.

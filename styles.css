@@ -3273,3 +3273,18 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 
 .ctt-tplline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ctt-tpl-file { flex: 1 1 100%; word-break: break-all; font-size: var(--font-ui-smaller); }
+
+/* 칸 아래의 잘못 안내 */
+.ctt-field-error { color: var(--text-error); font-size: var(--font-ui-smaller); margin: 6px 0 2px; line-height: 1.4; }
+.ctt-field-error.is-hidden { display: none; }
+
+/* 새로 더한 시험·과제: 수업 색으로 잠깐 빛났다가 사라진다 */
+@keyframes ctt-flash {
+  0%, 70% { background: color-mix(in srgb, var(--ctt-color) 28%, transparent); box-shadow: 0 0 0 1px var(--ctt-color); }
+  100% { background: transparent; box-shadow: 0 0 0 1px transparent; }
+}
+.ctt-trow.is-flash { animation: ctt-flash 3000ms ease-out var(--flash-at, 0ms) both; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .ctt-trow.is-flash { animation: none; outline: 1px solid var(--ctt-color); } }
+
+/* 고치는 창의 지우기 단추는 왼쪽 끝에 */
+.ctt-modal-buttons .ctt-modal-delete { margin-right: auto; }
