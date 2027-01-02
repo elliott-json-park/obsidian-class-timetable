@@ -3647,7 +3647,6 @@ class ClassTimetablePlugin extends Plugin {
 
     if (this.ribbonEl) {
       this.ribbonEl.setAttr('aria-label', t('timetable'));
-      this.ribbonEl.setAttr('title', t('timetable'));
     }
 
     this.registerCommands();
@@ -5199,7 +5198,6 @@ function renderTimetableNow(plugin, containerEl, opts) {
     // 일정을 끌어 그리는 중이면 같은 버튼이 "끝내기"가 된다.
     const addBtn = bar.createEl('button', { cls: 'ctt-add' });
     if (mode === 'plan') addBtn.addClass('is-active');
-    addBtn.setAttr('title', mode === 'plan' ? t('planOff') : t('addMenu'));
     addBtn.setAttr('aria-label', mode === 'plan' ? t('planOff') : t('addMenu'));
     icon(addBtn, mode === 'plan' ? 'check' : 'plus', '+');
     addBtn.onclick = (e) => {
@@ -5211,7 +5209,6 @@ function renderTimetableNow(plugin, containerEl, opts) {
     if (tab === 'week') {
       const editBtn = bar.createEl('button', { cls: 'ctt-iconbtn' });
       if (mode === 'edit') editBtn.addClass('is-active');
-      editBtn.setAttr('title', mode === 'edit' ? t('editOff') : t('editOn'));
       editBtn.setAttr('aria-label', mode === 'edit' ? t('editOff') : t('editOn'));
       editBtn.setAttr('aria-pressed', mode === 'edit' ? 'true' : 'false');
       icon(editBtn, mode === 'edit' ? 'check' : 'pencil', '✎');
@@ -5220,7 +5217,6 @@ function renderTimetableNow(plugin, containerEl, opts) {
 
     // 톱니 — 플러그인 설정 탭을 바로 연다. 맨 오른쪽에 둔다.
     const gear = bar.createEl('button', { cls: 'ctt-iconbtn' });
-    gear.setAttr('title', t('settingsOpen'));
     gear.setAttr('aria-label', t('settingsOpen'));
     icon(gear, 'settings', '⚙');
     gear.onclick = () => plugin.openSettings();
@@ -5285,7 +5281,6 @@ function renderTimetableNow(plugin, containerEl, opts) {
     if (offset) wb.addClass('is-away');
 
     const prev = wb.createEl('button', { cls: 'ctt-weekbtn' });
-    prev.setAttr('title', t('weekPrev'));
     prev.setAttr('aria-label', t('weekPrev'));
     icon(prev, 'chevron-left', '‹');
     prev.onclick = () => go(-1);
@@ -5304,7 +5299,6 @@ function renderTimetableNow(plugin, containerEl, opts) {
     }
 
     const next = wb.createEl('button', { cls: 'ctt-weekbtn' });
-    next.setAttr('title', t('weekNext'));
     next.setAttr('aria-label', t('weekNext'));
     icon(next, 'chevron-right', '›');
     next.onclick = () => go(1);
@@ -5478,7 +5472,6 @@ function renderCycleHead(plugin, head, date, n, embed) {
   head.addClass('is-cycle');
   head.setAttr('role', 'button');
   head.setAttr('tabindex', '0');
-  head.setAttr('title', t('cycleHeadTip'));
   head.setAttr('aria-label', [dateLabel(date), n ? cycleName(n) : '', t('cycleHeadTip')].filter(Boolean).join(' · '));
   head.onclick = (e) => cycleMenu(plugin, date, n).showAtMouseEvent(e);
   head.onkeydown = (e) => {
@@ -5657,7 +5650,6 @@ function noteChoice(plugin, parent, st, getCourse, onChange) {
 
 // 노트를 이어 두었으면 그 노트를 열고, 아니면 고치는 창. 우클릭하면 메뉴. 칩과 목록 줄이 같은 규칙을 쓴다.
 function bindDeadline(plugin, el, dl) {
-  el.setAttr('title', deadlineTip(dl));
   el.setAttr('aria-label', deadlineTip(dl));
   el.addEventListener('pointerdown', (e) => { if (!e.target.closest || !e.target.closest('.ctt-trow-grip')) e.stopPropagation(); });
   el.addEventListener('click', (e) => {
@@ -5692,7 +5684,6 @@ function renderUpcoming(plugin, parent, list, o) {
     renderUpcomingRows(plugin, box, rows1, today);
     if (list.length > limit) {
       const more = box.createEl('button', { cls: 'ctt-up-more is-pill', text: '+' + (list.length - limit) });
-      more.setAttr('title', t('seeAllTodo'));
       more.setAttr('aria-label', t('seeAllTodo'));
       more.onclick = (e) => { e.preventDefault(); e.stopPropagation(); o.onMore(); };
     }
@@ -5887,7 +5878,6 @@ function renderAgenda(plugin, parent, o) {
   const head = wrap.createDiv({ cls: 'ctt-dayrow' + (offset ? ' is-away' : '') });
   const prev = head.createEl('button', { cls: 'ctt-weekbtn' });
   prev.setAttr('aria-label', t('dayPrev'));
-  prev.setAttr('title', t('dayPrev'));
   icon(prev, 'chevron-left', '‹');
   prev.onclick = () => go(-1);
   const rel = isToday ? t('dToday') : (offset === 1 ? t('dTomorrow') : (offset === -1 ? t('dYesterday') : ''));
@@ -5900,7 +5890,6 @@ function renderAgenda(plugin, parent, o) {
   if (offset) { label.setAttr('title', t('backToday')); label.onclick = () => go(0); } else label.disabled = true;
   const next = head.createEl('button', { cls: 'ctt-weekbtn' });
   next.setAttr('aria-label', t('dayNext'));
-  next.setAttr('title', t('dayNext'));
   icon(next, 'chevron-right', '›');
   next.onclick = () => go(1);
   if (offset) head.createEl('button', { cls: 'ctt-weekback', text: t('backToday') }).onclick = () => go(0);
@@ -6603,7 +6592,6 @@ function renderDeadlineRow(plugin, list, dl, o) {
   if (o.drag) {
     const grip = row.createSpan({ cls: 'ctt-trow-grip' });
     grip.setAttr('aria-label', t('exDragHint'));
-    grip.setAttr('title', t('exDragHint'));
     icon(grip, 'grip-vertical', '⋮⋮');
   }
   bindDeadline(plugin, row, dl);
@@ -6823,7 +6811,6 @@ function renderBlock(plugin, col, item, geo) {
     tip.push(names.filter((n, i, a) => a.indexOf(n) === i).join(', '));
   }
   el.setAttr('aria-label', tip.join('\n'));
-  el.setAttr('title', tip.join('\n'));
 
   if (geo.mode === 'edit') {
     el.addClass('is-editable');
@@ -7017,7 +7004,6 @@ function renderPlanBlock(plugin, col, item, geo) {
   if (plan.once && plan.date) tip.push(t('onceOn', { date: plan.date }));
   if (plan.note) tip.push(plan.note);
   el.setAttr('aria-label', tip.join('\n'));
-  el.setAttr('title', tip.join('\n'));
 
   if (geo.mode !== 'view') {
     el.addClass('is-editable');
@@ -7824,7 +7810,6 @@ class FolderView extends ItemView {
     const head = el.createDiv({ cls: 'ctf-head' });
 
     const back = head.createEl('button', { cls: 'ctf-back' });
-    back.setAttr('title', this.rel ? t('backUp') : t('backCourses'));
     back.setAttr('aria-label', this.rel ? t('backUp') : t('backCourses'));
     icon(back, 'arrow-left', '←');
     back.onclick = () => this.up();
@@ -8707,7 +8692,6 @@ class CourseEditModal extends Modal {
     };
 
     const auto = swatches.createEl('button', { cls: 'ctt-swatch is-auto' });
-    auto.setAttr('title', t('colorAuto'));
     auto.setAttr('aria-label', t('colorAuto'));
     if (!this.color) auto.addClass('is-on');
     auto.onclick = () => { this.color = ''; paintOn(auto); };
@@ -8717,7 +8701,7 @@ class CourseEditModal extends Modal {
     for (const c of own.concat(PALETTE)) {
       const sw = swatches.createEl('button', { cls: 'ctt-swatch' });
       sw.style.background = c;
-      if (own.includes(c)) { sw.setAttr('title', t('colorCustom') + ' ' + c); sw.setAttr('aria-label', t('colorCustom') + ' ' + c); }
+      if (own.includes(c)) sw.setAttr('aria-label', t('colorCustom') + ' ' + c);
       if (String(c).toLowerCase() === String(this.color).toLowerCase()) sw.addClass('is-on');
       sw.onclick = () => { this.color = c; paintOn(sw); };
     }
