@@ -961,8 +961,12 @@ plugin.initRuntime();
 plugin.saveData = async () => {};
 plugin.refreshAll = () => paint();
 plugin.refreshTimetables = () => paint();
-plugin.saveSettings = async () => { LANG = I18N[plugin.settings.lang] ? plugin.settings.lang : 'en'; paint(); };
-LANG = plugin.settings.lang;
+function applyDisplaySettings() {
+  LANG = I18N[plugin.settings.lang] ? plugin.settings.lang : 'en';
+  CLOCK12 = resolveClock12(plugin.settings.timeFormat);
+}
+plugin.saveSettings = async () => { applyDisplaySettings(); paint(); };
+applyDisplaySettings();
 
 const host = document.getElementById('ctt-host');
 function paint() {

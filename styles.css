@@ -2018,6 +2018,10 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 .ctt-arow-start { font-size: var(--font-ui-smaller); font-weight: 700; color: var(--text-normal); }
 .ctt-arow-end { font-size: 10px; color: var(--text-faint); }
 
+/* 12시간제: 오늘 탭의 시각 칸을 넓힌다 (10:30 AM) */
+.ctt-arow.is-12h { grid-template-columns: 58px minmax(0, 1fr); }
+.ctt-arow.is-12h .ctt-arow-start, .ctt-arow.is-12h .ctt-arow-end { white-space: nowrap; }
+
 .ctt-arow-card {
   position: relative;
   min-width: 0;

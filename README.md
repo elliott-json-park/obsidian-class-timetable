@@ -55,6 +55,8 @@ Nothing is migrated or deleted. Old `todo:` and `checked:` lines stay in your no
 
 **Share your week as an image.** *Save as PNG* or *Copy image* from the view's ⋯ menu or the command palette. The whole week is drawn at full size in your current theme, ready to send to a group chat. Saved images go to your attachments folder.
 
+**12-hour or 24-hour times.** Under Settings → *Time format*, choose Automatic to follow your device, 24-hour (13:30) or 12-hour (1:30 PM). Type times in 24-hour format in the editor. Notes keep that format whichever display you choose.
+
 **Four languages.** English, 한국어, 中文, 日本語, picked from Obsidian's own language on first run and switchable in settings without a restart. What gets written to your files never changes with the language: weekdays are always stored as `월 화 수 목 금 토 일`.
 
 ## How a class is defined

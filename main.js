@@ -1909,6 +1909,31 @@ const I18N_320 = {
 };
 for (const code of Object.keys(I18N_320)) Object.assign(I18N[code], I18N_320[code]);
 
+// 12시간제 · 24시간제
+const I18N_CLOCK = {
+  ko: {
+    clock12: '{p} {t}', clockAm: '오전', clockPm: '오후',
+    timeFormat: '시각 표기', timeFormatDesc: '화면에 보이는 시각만 바뀝니다. 노트에는 언제나 24시간제(13:30)로 적습니다.',
+    timeFormatAuto: '자동 — 기기 설정 ({v})', timeFormat24: '24시간제 ({v})', timeFormat12: '12시간제 ({v})',
+  },
+  en: {
+    clock12: '{t} {p}', clockAm: 'AM', clockPm: 'PM',
+    timeFormat: 'Time format', timeFormatDesc: 'Only changes how times look. Notes always store 24-hour times (13:30).',
+    timeFormatAuto: 'Automatic — follow the device ({v})', timeFormat24: '24-hour ({v})', timeFormat12: '12-hour ({v})',
+  },
+  zh: {
+    clock12: '{p}{t}', clockAm: '上午', clockPm: '下午',
+    timeFormat: '时间格式', timeFormatDesc: '只改变时间的显示方式。笔记中始终以 24 小时制（13:30）保存。',
+    timeFormatAuto: '自动 — 跟随设备（{v}）', timeFormat24: '24 小时制（{v}）', timeFormat12: '12 小时制（{v}）',
+  },
+  ja: {
+    clock12: '{p}{t}', clockAm: '午前', clockPm: '午後',
+    timeFormat: '時刻の表示', timeFormatDesc: '画面の表示だけが変わります。ノートには常に 24 時間制（13:30）で書きます。',
+    timeFormatAuto: '自動 — 端末の設定（{v}）', timeFormat24: '24 時間制（{v}）', timeFormat12: '12 時間制（{v}）',
+  },
+};
+for (const code of Object.keys(I18N_CLOCK)) Object.assign(I18N[code], I18N_CLOCK[code]);
+
 /* v3.5 — Day 순환 시간표 (#18). 'Day 1' 은 학교가 쓰는 이름 그대로라 옮기지 않는다. */
 const I18N_350 = {
   ko: {
@@ -2059,6 +2084,7 @@ const DEFAULT_SETTINGS = {
   semesterStart: '',
   semesterEnd: '',                    // 비어 있으면 끝이 없다
   upcomingDays: 7,                    // 다가오는 시험·과제를 며칠 앞까지 보여 줄지. 0 이면 안 보인다
+  timeFormat: 'auto',                 // 화면의 시각: auto(기기 설정) · 24 · 12. 파일에는 늘 24시간제로 쓴다
   holidays: '',                       // 모든 수업이 쉬는 날. 한 줄에 날짜 하나나 기간 하나
   cycleDays: 0,                       // 0 이면 요일마다(기본). 2~10 이면 Day 1~N 이 수업일마다 돌아간다 (#18)
   cycleStart: '',                     // Day 1 인 날. 비어 있으면 학기 시작일
@@ -2158,7 +2184,7 @@ function parseTime(raw) {
   let m = /^(\d{1,2}):(\d{1,2})$/.exec(s);
   if (m) {
     const h = +m[1], mi = +m[2];
-    if (h > 24 || mi > 59) return null;
+    if (h > 24 || mi > 59 || (h === 24 && mi !== 0)) return null;
     return h * 60 + mi;
   }
   m = /^(\d{1,2})$/.exec(s);
@@ -2170,7 +2196,7 @@ function parseTime(raw) {
   m = /^(\d{2})(\d{2})$/.exec(s);
   if (m) {
     const h = +m[1], mi = +m[2];
-    if (h > 24 || mi > 59) return null;
+    if (h > 24 || mi > 59 || (h === 24 && mi !== 0)) return null;
     return h * 60 + mi;
   }
   return null;
@@ -2179,6 +2205,52 @@ function parseTime(raw) {
 function hhmm(mins) {
   const h = Math.floor(mins / 60), m = mins % 60;
   return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+/* ── 화면에 보이는 시각: 24시간제 · 12시간제 ──
+ * hhmm 은 파일에 쓰는 표기라 늘 24시간제다(09:00-10:30). 화면에만 clock · clockRange 를 쓴다.
+ * 설정의 timeFormat: 'auto'(기기 지역 설정을 따른다) · '24' · '12'.
+ */
+let CLOCK12 = false;
+
+function resolveClock12(setting) {
+  if (setting === '12') return true;
+  if (setting === '24') return false;
+  try {
+    const o = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions();
+    return o.hour12 === true || o.hourCycle === 'h12' || o.hourCycle === 'h11';
+  } catch (e) { return false; }
+}
+
+// 12시간제의 한 쪽: { t: '1:30', p: 'PM' }. 24:00 은 밤 12시다.
+function clockParts(mins) {
+  const h = Math.floor(mins / 60) % 24, m = mins % 60;
+  return { t: (h % 12 || 12) + ':' + pad2(m), pm: h >= 12 };
+}
+
+function clockJoin(text, pm) {
+  return t('clock12', { t: text, p: t(pm ? 'clockPm' : 'clockAm') });
+}
+
+function clock(mins) {
+  if (mins == null) return '';
+  if (!CLOCK12) return hhmm(mins);
+  const c = clockParts(mins);
+  return clockJoin(c.t, c.pm);
+}
+
+// 범위. 오전·오후가 같으면 한 번만 붙인다: 10:30–11:45 AM · 오전 10:30–11:45
+function clockRange(a, b, sep) {
+  sep = sep || '–';
+  if (!CLOCK12) return hhmm(a) + sep + hhmm(b);
+  const x = clockParts(a), y = clockParts(b);
+  if (x.pm === y.pm) return clockJoin(x.t + sep + y.t, x.pm);
+  return clockJoin(x.t, x.pm) + sep + clockJoin(y.t, y.pm);
+}
+
+// 격자 왼쪽의 시 숫자. 12시간제면 1 … 12 로만 적는다 (칸이 좁다)
+function clockHour(h) {
+  return CLOCK12 ? String(h % 12 || 12) : String(h);
 }
 
 function parseSlot(raw) {
@@ -2291,7 +2363,7 @@ function scheduleSummary(course) {
     g.days.push(slotDayLabel(s));
   }
   return groups.map((g) => {
-    let time = g.days.join('·') + ' ' + hhmm(g.slot.start) + '~' + hhmm(g.slot.end);
+    let time = g.days.join('·') + ' ' + clockRange(g.slot.start, g.slot.end, '~');
     if (g.slot.parity) time += ' (' + parityLabel(g.slot.parity) + ')';
     return g.slot.location ? time + ' · ' + g.slot.location : time;
   }).join('   ');
@@ -2311,7 +2383,7 @@ function nextSession(settings, course) {
     for (const slot of course.slots) {
       if (!meetsOn(settings, slot, date, course) || isCancelled(course, slot, ymd(date))) continue;
       if (d === 0 && now >= slot.start && now < slot.end) {
-        return { slot, date, live: true, label: t('liveSession', { time: hhmm(slot.end) }) };
+        return { slot, date, live: true, label: t('liveSession', { time: clock(slot.end) }) };
       }
       if (d === 0 && slot.start <= now) continue;
       if (!best || slot.start < best.slot.start) best = { slot, date, d };
@@ -2328,10 +2400,10 @@ function nextSession(settings, course) {
     }
   }
   if (!best) return null;
-  let when = dayLabel((best.date.getDay() + 6) % 7) + ' ' + hhmm(best.slot.start);
+  let when = dayLabel((best.date.getDay() + 6) % 7) + ' ' + clock(best.slot.start);
   if (best.d >= 7) when = shortMD(best.date) + ' ' + when; // 한 주를 건너뛰면 요일만으로는 헷갈린다
   const label = best.d === 0
-    ? t('todaySession', { time: hhmm(best.slot.start) })
+    ? t('todaySession', { time: clock(best.slot.start) })
     : t('nextSession', { when });
   return { slot: best.slot, date: best.date, live: false, label };
 }
@@ -2803,7 +2875,7 @@ function dueLabel(days) {
 function deadlineWhen(dl) {
   const d = parseYmd(dl.date);
   let out = d ? dateLabel(d) : dl.date;
-  if (dl.time != null) out += ' ' + hhmm(dl.time) + (dl.end != null ? '~' + hhmm(dl.end) : '');
+  if (dl.time != null) out += ' ' + (dl.end != null ? clockRange(dl.time, dl.end, '~') : clock(dl.time));
   return out;
 }
 
@@ -3361,6 +3433,7 @@ class ClassTimetablePlugin extends Plugin {
     if (!this.settings.roots.length) this.settings.roots = [{ path: '', label: '' }];
     if (!I18N[this.settings.lang]) this.settings.lang = detectLang();
     LANG = this.settings.lang;
+    CLOCK12 = resolveClock12(this.settings.timeFormat);
     if (!Array.isArray(this.settings.templates) || !this.settings.templates.length) {
       this.settings.templates = defaultTemplates();
     }
@@ -3540,7 +3613,7 @@ class ClassTimetablePlugin extends Plugin {
     dot.style.setProperty('--ctt-color', color(it));
     el.createSpan({ text: live
       ? label(it) + ' · ' + t('nowLeft', { v: humanGap(it.slot.end - now) })
-      : t('statusNext', { name: label(it), time: hhmm(it.slot.start) }) });
+      : t('statusNext', { name: label(it), time: clock(it.slot.start) }) });
     el.setAttr('aria-label', t('openTimetable'));
   }
 
@@ -3682,6 +3755,7 @@ class ClassTimetablePlugin extends Plugin {
 
   async saveSettings() {
     LANG = I18N[this.settings.lang] ? this.settings.lang : 'en';
+    CLOCK12 = resolveClock12(this.settings.timeFormat);
     syncSemester(this.settings);
     this.applyLanguage();
     this.refreshAll();                  // 화면부터 바꾼다. 디스크 쓰기를 기다리지 않는다.
@@ -4963,7 +5037,7 @@ class ClassTimetablePlugin extends Plugin {
     const file = course.file;
     const save = async () => {
       await this.saveCourse({ file }, slots);
-      this.offerUndo(t('movedClass', { name: course.name, v: (slots[idx].cycle ? cycleName(slots[idx].cycle) : dayLabel(slots[idx].day)) + ' ' + hhmm(slots[idx].start) }),
+      this.offerUndo(t('movedClass', { name: course.name, v: (slots[idx].cycle ? cycleName(slots[idx].cycle) : dayLabel(slots[idx].day)) + ' ' + clock(slots[idx].start) }),
         () => this.saveCourse({ file }, before));
     };
 
@@ -5393,7 +5467,7 @@ function renderTimetableNow(plugin, containerEl, opts) {
 
   const gutter = body.createDiv({ cls: 'ctt-gutter' });
   for (let h = startHour; h <= endHour; h++) {
-    const lab = gutter.createDiv({ cls: 'ctt-hour', text: String(h) });
+    const lab = gutter.createDiv({ cls: 'ctt-hour', text: clockHour(h) });
     lab.style.top = (h - startHour) * hourH + 'px';
     if (h === startHour) lab.style.transform = 'translateY(0)';
     else if (h === endHour) lab.style.transform = 'translateY(-100%)';
@@ -6015,12 +6089,12 @@ function renderWidget(plugin, parent, res, now, animate) {
     svg.appendChild(fg);
     row.appendChild(svg);
   } else {
-    row.createSpan({ cls: 'ctt-widget-left', text: (when ? when + ' ' : '') + hhmm(it.slot.start) });
+    row.createSpan({ cls: 'ctt-widget-left', text: (when ? when + ' ' : '') + clock(it.slot.start) });
   }
 
   const more = cap.createDiv({ cls: 'ctt-widget-more' });
   const inner = more.createDiv();
-  const meta = [hhmm(it.slot.start) + ' – ' + hhmm(it.slot.end), it.slot.location,
+  const meta = [clockRange(it.slot.start, it.slot.end, ' – '), it.slot.location,
     course.subtitle ? String(course.subtitle).split(/\r?\n/)[0] : ''].filter((x, k, a) => x && a.indexOf(x) === k);
   inner.createDiv({ cls: 'ctt-widget-meta', text: meta.join(' · ') });
   if (live) {
@@ -6069,7 +6143,7 @@ function renderAgendaGap(list, mins, i) {
 function renderAgendaRow(plugin, list, it, o) {
   const isPlan = it.kind === 'plan';
   const color = isPlan ? (it.plan.color || PLAN_COLOR) : it.course.color;
-  const row = list.createDiv({ cls: 'ctt-arow' + (isPlan ? ' is-plan' : '') });
+  const row = list.createDiv({ cls: 'ctt-arow' + (isPlan ? ' is-plan' : '') + (CLOCK12 ? ' is-12h' : '') });
   row.style.setProperty('--ctt-color', color);
   row.style.setProperty('--i', String(Math.min(o.i, 12)));
   if (it.cancelled) row.addClass('is-cancelled');
@@ -6079,8 +6153,8 @@ function renderAgendaRow(plugin, list, it, o) {
   }
 
   const time = row.createDiv({ cls: 'ctt-arow-time' });
-  time.createDiv({ cls: 'ctt-arow-start', text: hhmm(it.slot.start) });
-  time.createDiv({ cls: 'ctt-arow-end', text: hhmm(it.slot.end) });
+  time.createDiv({ cls: 'ctt-arow-start', text: clock(it.slot.start) });
+  time.createDiv({ cls: 'ctt-arow-end', text: clock(it.slot.end) });
 
   const card = row.createDiv({ cls: 'ctt-arow-card' });
   const main = card.createDiv({ cls: 'ctt-arow-main' });
@@ -6125,7 +6199,7 @@ function nextAfter(plugin, courses, date) {
         if (!best || slot.start < best.slot.start) best = { c, slot };
       }
     }
-    if (best) return (d === 1 ? t('dTomorrow') : dateLabel(day)) + ' ' + hhmm(best.slot.start) + ' · ' + best.c.name;
+    if (best) return (d === 1 ? t('dTomorrow') : dateLabel(day)) + ' ' + clock(best.slot.start) + ' · ' + best.c.name;
   }
   return '';
 }
@@ -6175,7 +6249,9 @@ function renderMemos(plugin, parent) {
 }
 
 function memoTag(m) {
-  return [m.course, m.time].filter(Boolean).join(' · ');
+  // 메모에는 24시간제로 적혀 있다. 보일 때만 바꾼다
+  const at = m.time ? parseTime(m.time) : null;
+  return [m.course, at != null ? clock(at) : m.time].filter(Boolean).join(' · ');
 }
 
 // 마크다운으로 그린다. 옵시디언의 그리개가 없으면(데모) 글 그대로.
@@ -6207,7 +6283,7 @@ function renderMemoComposer(plugin, group) {
   area.rows = 4;
   const live = plugin.liveClass();
   const foot = more.createDiv({ cls: 'ctt-memo-new-foot' });
-  if (live) foot.createSpan({ cls: 'ctt-memo-tag', text: live.course.name + ' · ' + hhmm(nowMinutes()) });
+  if (live) foot.createSpan({ cls: 'ctt-memo-tag', text: live.course.name + ' · ' + clock(nowMinutes()) });
   const cancel = foot.createEl('button', { cls: 'ctt-memo-btn', text: t('cancel') });
   const save = foot.createEl('button', { cls: 'ctt-memo-btn is-primary', text: t('memoSave') });
 
@@ -6436,7 +6512,7 @@ function renderExamInput(plugin, parent, o) {
       const parts = raw.split(/\s*[-~–—]\s*/);
       tm = parseTime(parts[0]);
       end = parts.length > 1 ? parseTime(parts[1]) : null;
-      if (tm === null || parts.length > 2 || (parts.length > 1 && (end === null || end <= tm))) { failNotice('errTime', { v: raw }); return; }
+      if (tm === null || tm >= 1440 || parts.length > 2 || (parts.length > 1 && (end === null || end <= tm))) { failNotice('errTime', { v: raw }); return; }
     }
     const tt = String(st.title || '').replace(/\s+/g, ' ').trim();
     if (!tt) { title.focus(); return; }
@@ -6584,7 +6660,7 @@ function renderDeadlineRow(plugin, list, dl, o) {
   if (dl.link) icon(title.createSpan({ cls: 'ctt-trow-note' }), 'file-text', '');
   const meta = main.createDiv({ cls: 'ctt-trow-meta' });
   if (!o.hideCourse) { meta.createSpan({ cls: 'ctt-trow-dot' }); meta.createSpan({ text: dl.course.name }); }
-  const when = o.full ? deadlineWhen(dl) : (dl.time != null ? hhmm(dl.time) + (dl.end != null ? '–' + hhmm(dl.end) : '') : '');
+  const when = o.full ? deadlineWhen(dl) : (dl.time != null ? (dl.end != null ? clockRange(dl.time, dl.end) : clock(dl.time)) : '');
   if (when) meta.createSpan({ text: (o.hideCourse ? '' : ' · ') + when });
   if (!dl.done && d) row.createSpan({ cls: 'ctt-trow-when' + (gap < 0 ? ' is-late' : (gap === 0 ? ' is-today' : '')), text: dueLabel(gap) });
   if (o.drag) {
@@ -6800,7 +6876,7 @@ function renderBlock(plugin, col, item, geo) {
   }
   if (fit.subLines) addSubLines(el, sub, fit.subLines);
 
-  const tip = [course.name, slotDayLabel(slot) + ' ' + hhmm(slot.start) + '~' + hhmm(slot.end)
+  const tip = [course.name, slotDayLabel(slot) + ' ' + clockRange(slot.start, slot.end, '~')
     + (slot.parity ? ' · ' + parityLabel(slot.parity) : '')];
   if (sub) tip.push(sub);
   tip.push(course.notesPath ? t('notesTo', { path: course.notesPath }) : t('notesUnset'));
@@ -6998,7 +7074,7 @@ function renderPlanBlock(plugin, col, item, geo) {
   }
   if (fit.subLines) addSubLines(el, plan.note, fit.subLines);
 
-  const tip = [plan.title, dayLabel(plan.day) + ' ' + hhmm(plan.start) + '~' + hhmm(plan.end)];
+  const tip = [plan.title, dayLabel(plan.day) + ' ' + clockRange(plan.start, plan.end, '~')];
   if (plan.once && plan.date) tip.push(t('onceOn', { date: plan.date }));
   if (plan.note) tip.push(plan.note);
   el.setAttr('aria-label', tip.join('\n'));
@@ -7066,7 +7142,7 @@ function attachBlockDrag(plugin, el, item, geo) {
       if (ghost.parentElement !== target.el) target.el.appendChild(ghost);
       ghost.style.top = (cur.start - geo.originMin) * geo.pxPerMin + 'px';
       ghost.style.height = Math.max(11, (cur.end - cur.start) * geo.pxPerMin) + 'px';
-      label.setText(hhmm(cur.start) + '–' + hhmm(cur.end));
+      label.setText(clockRange(cur.start, cur.end));
     };
     place();
 
@@ -7107,7 +7183,7 @@ function attachBlockDrag(plugin, el, item, geo) {
         if (item.plan.once && geo.week) next.date = ymd(geo.week.dates[cur.day]);
         const before = Object.assign({}, item.plan);
         plugin.savePlan(Object.assign({}, item.plan, next)).then(() => {
-          plugin.offerUndo(t('movedClass', { name: item.plan.title, v: dayLabel(cur.day) + ' ' + hhmm(cur.start) }),
+          plugin.offerUndo(t('movedClass', { name: item.plan.title, v: dayLabel(cur.day) + ' ' + clock(cur.start) }),
             () => plugin.savePlan(before));
         });
       } else {
@@ -7147,7 +7223,7 @@ function attachDragCreate(plugin, col, day, geo) {
       const a = Math.min(y0, y1), b = Math.max(y0, y1);
       ghost.style.top = a + 'px';
       ghost.style.height = Math.max(2, b - a) + 'px';
-      ghost.setText(hhmm(minAt(a)) + '–' + hhmm(minAt(b)));
+      ghost.setText(clockRange(minAt(a), minAt(b)));
     };
     paint();
 
@@ -7323,7 +7399,7 @@ function drawTimetableImage(plugin) {
   for (let h = startHour; h <= endHour; h++) {
     const y = gridTop + (h - startHour) * IMG.hourH;
     ctx.fillStyle = faint;
-    ctx.fillText(pad2(h) + ':00', gridLeft - 10, y + 4);
+    ctx.fillText(clock(h * 60), gridLeft - 10, y + 4);
     ctx.strokeStyle = border;
     ctx.globalAlpha = h === startHour || h === endHour ? 0.9 : 0.55;
     ctx.lineWidth = 1;
@@ -7388,7 +7464,7 @@ function drawTimetableImage(plugin) {
       const sub = isPlan
         ? (it.plan.note || '')
         : ((it.course.subtitle != null && it.course.subtitle !== '') ? it.course.subtitle : it.slot.location);
-      const time = hhmm(it.slot.start) + '–' + hhmm(it.slot.end)
+      const time = clockRange(it.slot.start, it.slot.end)
         + (it.slot.parity ? ' · ' + parityLabel(it.slot.parity) : '');
 
       let cy = y + 8;
@@ -9095,7 +9171,7 @@ class DeadlineModal extends Modal {
       const parts = raw.split(/\s*[-~–—]\s*/);
       time = parseTime(parts[0]);
       end = parts.length > 1 ? parseTime(parts[1]) : null;
-      if (time === null || parts.length > 2 || (parts.length > 1 && (end === null || end <= time))) {
+      if (time === null || time >= 1440 || parts.length > 2 || (parts.length > 1 && (end === null || end <= time))) {
         failNotice('errTime', { v: raw });
         return;
       }
@@ -9649,12 +9725,24 @@ class TimetableSettingTab extends PluginSettingTab {
 
     /* ── 화면 — 3.0 에서 환경설정 창의 것들을 여기로 모았다 ── */
     heading(t('viewSection'));
+    new Setting(containerEl)
+      .setName(t('timeFormat'))
+      .setDesc(t('timeFormatDesc'))
+      .addDropdown((d) => {
+        const now = 13 * 60 + 30;
+        const sample = (v) => { const keep = CLOCK12; CLOCK12 = resolveClock12(v); const out = clock(now); CLOCK12 = keep; return out; };
+        d.addOption('auto', t('timeFormatAuto', { v: sample('auto') }));
+        d.addOption('24', t('timeFormat24', { v: sample('24') }));
+        d.addOption('12', t('timeFormat12', { v: sample('12') }));
+        d.setValue(['auto', '24', '12'].includes(s.timeFormat) ? s.timeFormat : 'auto')
+          .onChange((v) => { s.timeFormat = v; save(); this.display(); });
+      });
     const hourSetting2 = new Setting(containerEl)
       .setName(t('hourRange'))
       .setDesc(t('hourRangeHint'));
     const hourDrop = (value, lo, hi, set) => hourSetting2.addDropdown((d) => {
       d.addOption('', t('autoHour'));
-      for (let h = lo; h <= hi; h++) d.addOption(String(h), pad2(h) + ':00');
+      for (let h = lo; h <= hi; h++) d.addOption(String(h), clock(h * 60));
       const cur = hourSetting(value, lo, hi);
       d.setValue(cur == null ? '' : String(cur)).onChange((v) => {
         set(v === '' ? null : Number(v));
