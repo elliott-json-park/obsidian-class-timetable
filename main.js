@@ -2761,6 +2761,14 @@ function sameDeadline(raw, dl) {
   return !!d && d.date === dl.date && d.time === dl.time && d.title === dl.rawTitle && (d.title !== '' || d.link === dl.link);
 }
 
+// 그 시험·과제가 적힌 줄의 자리. 똑같은 줄이 둘이면 완료 표시까지 같은 줄을 고른다 —
+// 늘 첫 줄을 고르면, 하나를 끝낸 뒤 다른 하나를 눌러도 이미 끝낸 줄만 다시 표시된다.
+function findDeadlineLine(list, dl) {
+  const hits = list.map((raw, i) => i).filter((i) => sameDeadline(list[i], dl));
+  const exact = hits.find((i) => parseDeadline(list[i]).done === !!dl.done);
+  return exact !== undefined ? exact : (hits.length ? hits[0] : -1);
+}
+
 // 줄 하나의 완료 표시만 바꾼다. 사람이 쓴 모양은 되도록 그대로 둔다.
 function markDeadlineLine(raw, done) {
   if (typeof raw !== 'string') {
@@ -4219,11 +4227,10 @@ class ClassTimetablePlugin extends Plugin {
   // 지우지 않으므로 무엇을 언제 냈는지가 남는다.
   async setDeadlineDone(dl, done) {
     if (!dl || !dl.file) return;
-    const same = (x) => sameDeadline(x, dl);
     if (dl.own) {
       const key = dl.kind === 'exam' ? 'exam' : 'due';
       const next = (dl.kind === 'exam' ? dl.course.examRaw : dl.course.dueRaw).slice();
-      const i = next.findIndex(same);
+      const i = findDeadlineLine(next, dl);
       if (i !== -1) next[i] = markDeadlineLine(next[i], done);
       this.markPending(dl.file.path, { [key]: next });
     } else {
@@ -4238,7 +4245,7 @@ class ClassTimetablePlugin extends Plugin {
         }
         const field = dl.kind === 'exam' ? (fm.exam != null ? 'exam' : 'exams') : 'due';
         const list = listOf(fm[field]).slice();
-        const i = list.findIndex(same);
+        const i = findDeadlineLine(list, dl);
         if (i === -1) return;
         list[i] = markDeadlineLine(list[i], done);
         fm[field] = Array.isArray(fm[field]) ? list : list[0];
@@ -4255,7 +4262,7 @@ class ClassTimetablePlugin extends Plugin {
         if (!dl.own) { fm.done = true; return; }
         const name = dl.kind === 'exam' ? (fm.exam != null ? 'exam' : 'exams') : 'due';
         const list = listOf(fm[name]).slice();
-        const i = list.findIndex((x) => sameDeadline(x, dl));
+        const i = findDeadlineLine(list, dl);
         if (i === -1) return;
         list.splice(i, 1);
         if (list.length) fm[name] = list; else delete fm[name];
@@ -4286,17 +4293,16 @@ class ClassTimetablePlugin extends Plugin {
       await this.addDeadline(course, kind, entry);
     } else {
       const line = formatDeadline(entry);
-      const same = (x) => sameDeadline(x, dl);
       const key = kind === 'exam' ? 'exam' : 'due';
       const list = (kind === 'exam' ? course.examRaw : course.dueRaw).slice();
-      const i = list.findIndex(same);
+      const i = findDeadlineLine(list, dl);
       if (i !== -1) list[i] = line;
       this.markPending(course.file.path, { [key]: list });
       try {
         await this.app.fileManager.processFrontMatter(course.file, (fm) => {
           const field = kind === 'exam' ? (fm.exam == null && fm.exams != null ? 'exams' : 'exam') : 'due';
           const cur = listOf(fm[field]).slice();
-          const k = cur.findIndex(same);
+          const k = findDeadlineLine(cur, dl);
           if (k === -1) return;
           cur[k] = line;
           fm[field] = cur;
