@@ -3273,3 +3273,15 @@ select.ctt-select.dropdown { padding-right: 1.8em; }
 
 .ctt-tplline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ctt-tpl-file { flex: 1 1 100%; word-break: break-all; font-size: var(--font-ui-smaller); }
+
+/* Dated imports: keep the exact note path and full date visible on narrow screens. */
+.ctt-import .ctt-dated-target { width: 100%; min-width: 0; max-width: 100%; }
+.ctt-import .ctt-dated-row { --ctt-color: var(--text-accent); padding-left: 10px; }
+.ctt-import .ctt-dated-row :is(.ctt-import-name,.ctt-import-when) { overflow-wrap: anywhere; }
+.ctt-import .ctt-import-file .ctt-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.ctt-import .ctt-seg { max-width: 100%; flex-wrap: wrap; }
+
+.ctt-import :is(.ctt-dated-targetpath,.ctt-dated-excluded) { overflow-wrap: anywhere; }
+.ctt-import .ctt-dated-exclusions summary { cursor: pointer; }
+.ctt-import-dated .ctt-modal-buttons { flex-wrap: wrap; }
+.ctt-import-dated .ctt-modal-buttons button { min-width: 0; max-width: 100%; white-space: normal; height: auto; min-height: 28px; }
