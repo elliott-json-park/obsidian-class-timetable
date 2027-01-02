@@ -1962,6 +1962,15 @@ const I18N_350 = {
 };
 for (const code of Object.keys(I18N_350)) Object.assign(I18N[code], I18N_350[code]);
 
+// 똑같은 시험 · 과제를 두 번 적지 않게
+const I18N_DUP = {
+  ko: { exDuplicate: '이 수업에는 같은 날 “{v}”이(가) 이미 있습니다.', exDuplicateNotice: '추가하지 않았습니다 — {name}에 같은 날 “{v}”이(가) 이미 있습니다.' },
+  en: { exDuplicate: 'This class already has “{v}” on that date.', exDuplicateNotice: 'Not added — {name} already has “{v}” on that date.' },
+  zh: { exDuplicate: '该课程在这一天已经有“{v}”。', exDuplicateNotice: '未添加 — {name} 在这一天已经有“{v}”。' },
+  ja: { exDuplicate: 'この授業には同じ日に「{v}」がすでにあります。', exDuplicateNotice: '追加しませんでした — {name} には同じ日に「{v}」がすでにあります。' },
+};
+for (const code of Object.keys(I18N_DUP)) Object.assign(I18N[code], I18N_DUP[code]);
+
 
 
 
@@ -2080,6 +2089,9 @@ const DEFAULT_SETTINGS = {
 
 // 끝낸 시험·과제는 그 날짜로부터 이만큼 지나면 목록에서 빠진다 (frontmatter 의 ✓ 기록은 남는다)
 const EXAM_DONE_KEEP_DAYS = 7;
+
+// 새로 더한 시험·과제를 빛내는 시간
+const FLASH_MS = 3000;
 
 // 업데이트 뒤 별 요청 창을 잠시 멈추는 스위치. 3.0 에서 멈췄다가 3.1.0 에서 다시 켰다.
 const STAR_PAUSED = false;
@@ -2764,9 +2776,24 @@ function sameDeadline(raw, dl) {
 // 그 시험·과제가 적힌 줄의 자리. 똑같은 줄이 둘이면 완료 표시까지 같은 줄을 고른다 —
 // 늘 첫 줄을 고르면, 하나를 끝낸 뒤 다른 하나를 눌러도 이미 끝낸 줄만 다시 표시된다.
 function findDeadlineLine(list, dl) {
+  // 시작 시각과 제목이 같아도 끝 시각이나 연결한 노트가 다를 수 있다.
+  const original = list.indexOf(dl.rawLine);
+  if (original !== -1) return original;
   const hits = list.map((raw, i) => i).filter((i) => sameDeadline(list[i], dl));
   const exact = hits.find((i) => parseDeadline(list[i]).done === !!dl.done);
   return exact !== undefined ? exact : (hits.length ? hits[0] : -1);
+}
+
+// 같은 수업에 같은 날 · 같은 시각 · 같은 이름의 시험·과제가 이미 있는가.
+function deadlineTitleKey(v) {
+  return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function hasDeadline(course, kind, entry) {
+  return (kind === 'exam' ? course.examRaw : course.dueRaw).some((raw) => {
+    const d = parseDeadline(raw);
+    return !!d && d.date === entry.date && d.time === entry.time && deadlineTitleKey(d.title) === deadlineTitleKey(entry.title);
+  });
 }
 
 // 줄 하나의 완료 표시만 바꾼다. 사람이 쓴 모양은 되도록 그대로 둔다.
@@ -3457,6 +3484,9 @@ class ClassTimetablePlugin extends Plugin {
     this.ui.anim = 'tab';
     this.settings.tab = tab;
     if (tab !== 'week') this.mode = 'view';     // 끌어서 고치는 것은 주간 격자에서만
+    // 탭을 떠나면 사이드바의 더하는 칸을 접는다. 적던 제목이 있으면 펼쳐 둔다 (수업 · 종류 · 날짜는 남는다)
+    const draft = this.ui.examDrafts.side;
+    if (draft && !draft.title.trim()) draft.open = false;
     this.saveSettings();
   }
 
@@ -4071,7 +4101,7 @@ class ClassTimetablePlugin extends Plugin {
       const d = parseDeadline(raw);
       if (!d) return;
       out.push({
-        kind, course, file: course.file, own: true,
+        kind, course, file: course.file, own: true, rawLine: raw,
         id: deadlineId(kind, d),
         date: d.date, time: d.time, end: d.end,
         rawTitle: d.title,
@@ -4111,6 +4141,8 @@ class ClassTimetablePlugin extends Plugin {
     const line = formatDeadline(entry);
     const key = kind === 'exam' ? 'exam' : 'due';
     const current = kind === 'exam' ? course.examRaw : course.dueRaw;
+    // 더한 줄을 목록에서 잠깐 빛낸다
+    this.ui.flash = { key: course.key, id: deadlineId(key, entry), until: Date.now() + FLASH_MS };
     this.markPending(course.file.path, { [key]: current.concat(line) });
     try {
       await this.app.fileManager.processFrontMatter(course.file, (fm) => {
@@ -4254,6 +4286,7 @@ class ClassTimetablePlugin extends Plugin {
   // 수업 노트에 적은 줄을 지운다. 노트 자체는 건드리지 않는다.
   async removeDeadline(dl) {
     if (!dl || !dl.file) return;
+    let remaining;
     try {
       await this.app.fileManager.processFrontMatter(dl.file, (fm) => {
         if (!dl.own) { fm.done = true; return; }
@@ -4262,8 +4295,13 @@ class ClassTimetablePlugin extends Plugin {
         const i = findDeadlineLine(list, dl);
         if (i === -1) return;
         list.splice(i, 1);
+        remaining = list;
         if (list.length) fm[name] = list; else delete fm[name];
       });
+      if (remaining) {
+        this.markPending(dl.file.path, { [dl.kind]: remaining });
+        return;
+      }
     } catch (e) { failNotice('errSaveCourse', {}, e); }
     this.refreshAll();
   }
@@ -6415,6 +6453,7 @@ function renderExamInput(plugin, parent, o) {
   // 고르는 창이 떠 있는 사이 목록이 다시 그려졌을 수 있다
   noteChoice(plugin, fields, st, () => plugin.courseByKey(st.courseKey), () => plugin.refreshAll());
 
+  const err = form.createDiv({ cls: 'ctt-field-error is-hidden' });
   const foot = form.createDiv({ cls: 'ctt-exadd-foot' });
   const cancel = foot.createEl('button', { cls: 'ctt-memo-btn', text: t('cancel') });
   const add = foot.createEl('button', { cls: 'ctt-memo-btn is-primary', text: t('exAddBtn') });
@@ -6440,11 +6479,20 @@ function renderExamInput(plugin, parent, o) {
     }
     const tt = String(st.title || '').replace(/\s+/g, ' ').trim();
     if (!tt) { title.focus(); return; }
+    // 더해졌다고 믿지 않게 칸 아래와 알림 두 곳에 알린다. 적던 글은 그대로 둔다
+    if (hasDeadline(course, st.kind, { date: ymd(d), time: tm, title: tt })) {
+      err.setText(t('exDuplicate', { v: tt }));
+      err.removeClass('is-hidden');
+      new Notice(t('exDuplicateNotice', { v: tt, name: course.name }));
+      title.focus();
+      return;
+    }
     // 이어서 같은 수업 · 같은 종류를 적기 쉽게 그것은 남기고, 제목과 시각, 노트만 비운다
     const note = st.note, kind = st.kind;
     st.title = '';
     st.time = '';
     st.note = null;
+    st.open = false;
     releaseFocus();
     const entry = { date: ymd(d), time: tm, end, title: tt };
     entry.link = await plugin.resolveNoteChoice(course, entry, note);
@@ -6569,6 +6617,17 @@ function renderDeadlineRow(plugin, list, dl, o) {
   row.dataset.id = dl.id;
   if (o.i != null) row.style.setProperty('--i', String(Math.min(o.i, 14)));
   row.style.setProperty('--ctt-color', dl.course.color);
+  // 새로 더한 줄: 그 수업이 보이도록 굴려 가서 빛낸다. 더한 직후에는 목록이 몇 번 다시 그려져 굴리던 것이 끊기므로,
+  // 빛나는 동안에는 그릴 때마다 다시 굴리고, 빛은 처음부터가 아니라 이어서 보여 준다
+  const fl = plugin.ui && plugin.ui.flash;
+  const left = fl && fl.key === dl.course.key && fl.id === dl.id ? fl.until - Date.now() : 0;
+  if (left > 0) {
+    row.addClass('is-flash');
+    row.style.setProperty('--flash-at', (left - FLASH_MS) + 'ms');
+    window.setTimeout(() => row.removeClass('is-flash'), left);
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(() => { if (row.isConnected) row.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, 0);
+  }
 
   const box = checkBox(row, dl.done, dl.title);
   box.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -9077,7 +9136,15 @@ class DeadlineModal extends Modal {
     noteChoice(this.plugin, noteField, this.state, () => this.plugin.courseByKey(this.courseKey));
     noteField.createDiv({ cls: 'ctt-field-hint', text: t('exNoteHint') });
 
+    this.errEl = el.createDiv({ cls: 'ctt-field-error is-hidden' });
     const buttons = el.createDiv({ cls: 'ctt-modal-buttons' });
+    // 지우기는 오른쪽 클릭 메뉴에만 있어 찾기 어려웠다
+    buttons.createEl('button', { cls: 'mod-warning ctt-modal-delete', text: t('deadlineRemove') }).onclick = () => new ConfirmModal(this.app, {
+      title: t('deadlineRemove'),
+      body: t('deadlineRemoveBody', { name: this.dl.title }),
+      cta: t('deadlineRemove'),
+      onConfirm: () => { this.close(); this.plugin.removeDeadline(this.dl); },
+    }).open();
     buttons.createEl('button', { cls: 'mod-cta', text: t('save') }).onclick = () => this.trySave();
     buttons.createEl('button', { text: t('cancel') }).onclick = () => this.close();
 
@@ -9102,8 +9169,18 @@ class DeadlineModal extends Modal {
     }
     // 줄바꿈이 들어가면 한 줄 표기가 깨진다
     const title = this.state.title.replace(/\s+/g, ' ').trim();
-    this.close();
     const course = this.plugin.courseByKey(this.courseKey) || this.dl.course;
+    // 이미 있는 것과 같게 고치는 것만 막는다. 수업 · 종류 · 날짜 · 시각 · 이름이 그대로면 노트만 고치는 것이다
+    const was = this.dl;
+    const moved = course.key !== was.course.key || this.state.kind !== was.kind || ymd(d) !== was.date || time !== was.time
+      || deadlineTitleKey(title) !== deadlineTitleKey(was.rawTitle);
+    if (moved && hasDeadline(course, this.state.kind, { date: ymd(d), time, title })) {
+      this.errEl.setText(t('exDuplicate', { v: title }));
+      this.errEl.removeClass('is-hidden');
+      new Notice(t('exDuplicateNotice', { v: title, name: course.name }));
+      return;
+    }
+    this.close();
     const link = await this.plugin.resolveNoteChoice(course, { title, date: ymd(d) }, this.state.note);
     await this.plugin.updateDeadline(this.dl, { courseKey: this.courseKey, kind: this.state.kind, date: ymd(d), time, end, title, link });
   }
